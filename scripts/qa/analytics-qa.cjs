@@ -14,6 +14,8 @@ const fs = require("fs");
 
 const BASE = (process.argv[2] || "http://localhost:3100").replace(/\/$/, "");
 const SHOTS = process.argv[3] || "docs/staging/analytics";
+// A hostname that must never run analytics: 127.0.0.1 locally, the netlify.app address in production.
+const OTHER = (process.argv[4] || (BASE.includes("localhost") ? BASE.replace("localhost", "127.0.0.1") : "https://capitalsites-websites.netlify.app")).replace(/\/$/, "");
 fs.mkdirSync(SHOTS, { recursive: true });
 const KEY = "cs-analytics-consent-v1";
 const COLLECT = /^https:\/\/([a-z0-9-]+\.)*(google-analytics\.com|analytics\.google\.com)\/g\/collect/;
@@ -49,7 +51,8 @@ async function session(browser, vp = { w: 1440, h: 900 }, consent) {
     return route.fulfill({ status: 204, body: "" });
   });
   // Stand-in for FormSubmit: accept the POST and send the browser on to /thanks, as FormSubmit's _next does.
-  await ctx.route(/formsubmit\.co/, (route) => {
+  // Anchored to the host: on https, GA hits from /thanks carry formsubmit.co as the referrer (dr=...).
+  await ctx.route(/^https:\/\/formsubmit\.co\//, (route) => {
     s.formPosts++;
     return route.fulfill({ status: 200, contentType: "text/html", body: `<script>location.replace(${JSON.stringify(BASE + "/thanks")})</script>` });
   });
@@ -58,6 +61,20 @@ async function session(browser, vp = { w: 1440, h: 900 }, consent) {
     if (/googletagmanager\.com\/gtag\/js/.test(r.url())) s.scripts++;
   });
   s.page = await ctx.newPage();
+  // Live sites rarely go fully network-idle with analytics running: wait for load, then idle for at most 5 s.
+  const rawGoto = s.page.goto.bind(s.page);
+  const rawReload = s.page.reload.bind(s.page);
+  const settle = () => s.page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
+  s.page.goto = async (url, opts = {}) => {
+    const r = await rawGoto(url, { ...opts, waitUntil: "load" });
+    await settle();
+    return r;
+  };
+  s.page.reload = async (opts = {}) => {
+    const r = await rawReload({ ...opts, waitUntil: "load" });
+    await settle();
+    return r;
+  };
   s.count = (name, pred = () => true) => s.events.filter((e) => e.name === name && pred(e)).length;
   s.waitFor = async (name, pred = () => true, n = 1, ms = 10000) => {
     const t = Date.now();
@@ -265,7 +282,7 @@ async function fillContact(page) {
   /* 10. Another hostname (stands in for netlify.app and previews): no banner, nothing from Google. */
   {
     const s = await session(browser);
-    await s.page.goto(BASE.replace("localhost", "127.0.0.1") + "/", { waitUntil: "networkidle" });
+    await s.page.goto(OTHER + "/", { waitUntil: "networkidle" });
     await wait(2000);
     check("non-production host: no banner, no Google requests", !(await banner(s.page).isVisible()) && s.google.length === 0);
     await s.ctx.close();

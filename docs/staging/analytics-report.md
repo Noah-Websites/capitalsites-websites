@@ -49,6 +49,26 @@ visitor has allowed analytics (also if they allow it on /thanks). If they declin
 - **Not included, by the owner's decision:** the netlify.app → www redirect. The test address stays unchanged until
   the migration has been stable for 48 hours; the redirect is then one more deploy (see `netlify-migration.md`, E).
 
+## Production verification (2026-11-28, after the deploy)
+
+Commits 2080147 (GA4), 85860aa (HSTS) and de015e1 (docs) were pushed, and www served the new build about 80 s later.
+- `analytics-qa.cjs` against https://www.capitalsites.ca: **33/33**. Every GA hit was intercepted and FormSubmit was
+  stubbed, so no test data reached GA4 and no email was sent. Same results as locally (see the next section).
+  netlify.app shows no banner and loads nothing from Google.
+- `prod-check.cjs`: all 14 pages 200 from Netlify, with no X-Robots-Tag; HSTS on pages is now `max-age=63072000`.
+  - All 8 redirects OK.
+  - SEO identical to the test address; sitemap 12/12.
+  - Logos and images OK at both widths; all 15 sales links 200.
+  - The only flags were the deliberate noindex on `/thanks` and a check that ran before the demo finished loading.
+    The demo itself was exercised by the analytics test.
+- The Netlify test address is unchanged, as the owner asked: 200 with `X-Robots-Tag: noindex, nofollow`, no redirect.
+- **The one approved real TEST contact submission** (`scripts/qa/lead-e2e.cjs`, analytics allowed, GA hits
+  intercepted), sent 04:39:00 UTC:
+  - it landed on /thanks ("Thanks. It's sent.");
+  - `generate_lead` fired with `form_type=contact`, `service=fix` and no personal data in any hit;
+  - Gmail received "New Project Inquiry - CapitalSites" at 04:39:01 in the **Inbox** (Important, not Spam:
+    the owner's filter works).
+
 ## Test results (local production build, every Google Analytics hit intercepted, nothing sent to the property)
 
 `scripts/qa/analytics-qa.cjs`: **33/33 passed** (`docs/staging/analytics/analytics-qa-results.json`).
