@@ -49,14 +49,14 @@ export default function PrivacyPage() {
               ))}
             </ul>
             <p id="campaign-tags">
-              If you came to the site through a link with campaign tags, such as one of our ads, the contact form also
-              sends those tags with your enquiry. They&apos;re short labels in the link that say which ad or link it was (
-              <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code> and{" "}
-              <code>utm_term</code>), for example &ldquo;facebook&rdquo; and the campaign&apos;s name. The form adds
-              nothing else from the link: Meta&apos;s click ID (<code>fbclid</code>), for example, is ignored. The form says
-              when it includes tags. They&apos;re kept in that browser tab&apos;s session storage, not in a cookie, so they
-              still apply if you look at other pages first. They&apos;re gone when you close the tab, and after 7 days at
-              most.
+              If you came to the site through a link with campaign tags, such as one of our ads, the contact form collects
+              those tags and includes them in the enquiry email we receive. They&apos;re short labels in the link that say
+              which ad or link it was (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>,{" "}
+              <code>utm_content</code> and <code>utm_term</code>), for example &ldquo;meta&rdquo; and the campaign&apos;s
+              name. The form adds nothing else from the link: Meta&apos;s click ID (<code>fbclid</code>), for example, is
+              ignored. The form says when it includes tags. So that they still apply if you look at other pages first, your
+              browser keeps them temporarily in that tab&apos;s session storage, not in a cookie. They&apos;re deleted when
+              you close the tab and are never used after 7 days.
             </p>
           </Block>
           <Block title="Where it goes">

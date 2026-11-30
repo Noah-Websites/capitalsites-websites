@@ -27,7 +27,7 @@ const TEST = {
   name: "TEST - CapitalSites lead tracking check",
   business: "TEST (please ignore)",
   email: "capitalsitesottawa@gmail.com",
-  message: `TEST ONLY: post-deploy check of the contact form and lead tracking, sent ${stamp} from ${BASE}. No action needed.`,
+  message: `TEST ONLY: post-deploy check of the contact form and lead tracking, sent ${stamp} from ${BASE}. Not a customer: exclude from all lead, revenue and conversion reporting. No action needed.`,
 };
 
 (async () => {

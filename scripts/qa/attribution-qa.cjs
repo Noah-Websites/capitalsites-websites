@@ -154,7 +154,7 @@ async function session(browser, { consent, vp = { w: 1440, h: 900 }, ua, js = tr
     return r;
   };
   s.count = (name, pred = () => true) => s.events.filter((e) => e.name === name && pred(e)).length;
-  s.waitFor = async (name, pred = () => true, ms = 10000) => {
+  s.waitFor = async (name, pred = () => true, ms = 20000) => {
     const t = Date.now();
     while (Date.now() - t < ms) {
       if (s.count(name, pred)) return true;

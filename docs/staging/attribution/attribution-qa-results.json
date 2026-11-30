@@ -1,14 +1,13 @@
 {
  "base": "http://localhost:3100",
- "metaUrl": "https://www.capitalsites.ca/contact?service=fix&utm_source=facebook&utm_medium=paid_social&utm_campaign=website-fix-dec-2026&utm_content=ad-a&utm_term=contractors-canada",
- "metaUrlIsPlaceholder": true,
- "landing": "http://localhost:3100/contact?service=fix&utm_source=facebook&utm_medium=paid_social&utm_campaign=website-fix-dec-2026&utm_content=ad-a&utm_term=contractors-canada&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid",
+ "metaUrl": "https://www.capitalsites.ca/contact?service=fix&utm_source=meta&utm_medium=paid_social&utm_campaign=fix_test_dec2026&utm_content=ad_a",
+ "metaUrlIsPlaceholder": false,
+ "landing": "http://localhost:3100/contact?service=fix&utm_source=meta&utm_medium=paid_social&utm_campaign=fix_test_dec2026&utm_content=ad_a&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid",
  "expectedTags": {
-  "utm_source": "facebook",
+  "utm_source": "meta",
   "utm_medium": "paid_social",
-  "utm_campaign": "website-fix-dec-2026",
-  "utm_content": "ad-a",
-  "utm_term": "contractors-canada"
+  "utm_campaign": "fix_test_dec2026",
+  "utm_content": "ad_a"
  },
  "passed": 37,
  "failed": 0,
@@ -105,7 +104,7 @@
    "name": "Meta URL: page loads (200)",
    "ok": true,
    "detail": {
-    "url": "http://localhost:3100/contact?service=fix&utm_source=facebook&utm_medium=paid_social&utm_campaign=website-fix-dec-2026&utm_content=ad-a&utm_term=contractors-canada&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid",
+    "url": "http://localhost:3100/contact?service=fix&utm_source=meta&utm_medium=paid_social&utm_campaign=fix_test_dec2026&utm_content=ad_a&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid",
     "status": 200
    }
   },
@@ -114,18 +113,16 @@
    "ok": true,
    "detail": {
     "tags": {
-     "utm_source": "facebook",
+     "utm_source": "meta",
      "utm_medium": "paid_social",
-     "utm_campaign": "website-fix-dec-2026",
-     "utm_content": "ad-a",
-     "utm_term": "contractors-canada"
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
     },
     "expected": {
-     "utm_source": "facebook",
+     "utm_source": "meta",
      "utm_medium": "paid_social",
-     "utm_campaign": "website-fix-dec-2026",
-     "utm_content": "ad-a",
-     "utm_term": "contractors-canada"
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
     }
    }
   },
@@ -157,15 +154,13 @@
      "utm_source",
      "utm_medium",
      "utm_campaign",
-     "utm_content",
-     "utm_term"
+     "utm_content"
     ],
     "tags": {
-     "utm_source": "facebook",
+     "utm_source": "meta",
      "utm_medium": "paid_social",
-     "utm_campaign": "website-fix-dec-2026",
-     "utm_content": "ad-a",
-     "utm_term": "contractors-canada"
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
     }
    }
   },
@@ -197,12 +192,7 @@
      "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45",
      "https://www.googletagmanager.com/gtag/js?id=G-C5722KERH0",
      "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45",
-     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45",
-     "https://www.googletagmanager.com/a?id=G-C5722KERH0&v=3&t=t&pid=1740061",
-     "https://www.googletagmanager.com/a?id=G-C5722KERH0&v=3&t=t&pid=1740061",
-     "https://www.googletagmanager.com/a?id=G-C5722KERH0&v=3&t=t&pid=1740061",
-     "https://www.googletagmanager.com/a?id=G-C5722KERH0&v=3&t=t&pid=1740061",
-     "https://www.googletagmanager.com/a?id=G-C5722KERH0&v=3&t=t&pid=1740061"
+     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45"
     ]
    }
   },
@@ -215,7 +205,7 @@
    "name": "Meta URL, allowed on landing: GA4 sees the campaign from the page address itself",
    "ok": true,
    "detail": {
-    "landingDl": "http://localhost/contact?service=fix&utm_source=facebook&utm_medium=paid_social&utm_campaign=website-fix-dec-2026&utm_content=ad-a&utm_term=contractors-canada&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid"
+    "landingDl": "http://localhost/contact?service=fix&utm_source=meta&utm_medium=paid_social&utm_campaign=fix_test_dec2026&utm_content=ad_a&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid"
    }
   },
   {
@@ -241,11 +231,10 @@
    "ok": true,
    "detail": {
     "afterNav": {
-     "utm_source": "facebook",
+     "utm_source": "meta",
      "utm_medium": "paid_social",
-     "utm_campaign": "website-fix-dec-2026",
-     "utm_content": "ad-a",
-     "utm_term": "contractors-canada"
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
     }
    }
   },
@@ -254,11 +243,10 @@
    "ok": true,
    "detail": {
     "afterReload": {
-     "utm_source": "facebook",
+     "utm_source": "meta",
      "utm_medium": "paid_social",
-     "utm_campaign": "website-fix-dec-2026",
-     "utm_content": "ad-a",
-     "utm_term": "contractors-canada"
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
     }
    }
   },
@@ -267,11 +255,10 @@
    "ok": true,
    "detail": {
     "tags": {
-     "utm_source": "facebook",
+     "utm_source": "meta",
      "utm_medium": "paid_social",
-     "utm_campaign": "website-fix-dec-2026",
-     "utm_content": "ad-a",
-     "utm_term": "contractors-canada"
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
     }
    }
   },
@@ -295,11 +282,10 @@
    "ok": true,
    "detail": {
     "tags": {
-     "utm_source": "facebook",
+     "utm_source": "meta",
      "utm_medium": "paid_social",
-     "utm_campaign": "website-fix-dec-2026",
-     "utm_content": "ad-a",
-     "utm_term": "contractors-canada"
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
     }
    }
   },
@@ -327,11 +313,10 @@
    "ok": true,
    "detail": {
     "first": {
-     "utm_source": "facebook",
+     "utm_source": "meta",
      "utm_medium": "paid_social",
-     "utm_campaign": "website-fix-dec-2026",
-     "utm_content": "ad-a",
-     "utm_term": "contractors-canada"
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
     },
     "otherTab": {},
     "laterVisit": {}
@@ -394,11 +379,10 @@
    "ok": true,
    "detail": {
     "here": {
-     "utm_source": "facebook",
+     "utm_source": "meta",
      "utm_medium": "paid_social",
-     "utm_campaign": "website-fix-dec-2026",
-     "utm_content": "ad-a",
-     "utm_term": "contractors-canada"
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
     }
    }
   },
@@ -470,7 +454,7 @@
    "name": "privacy: explains the five tags, fbclid ignored, session storage, 7 days",
    "ok": true,
    "detail": {
-    "para": "If you came to the site through a link with campaign tags, such as one of our ads, the contact form also sends those tags with your enquiry. They're short labels in the link that say which ad or link it was (utm_source, utm_medium, utm_campaign, utm_content and utm_term), for example “facebook” and the campaign's name. The form adds nothing else from the link: Meta's click ID (fbclid), for example, is ignored. The form says when it includes tags. They're kept in that browser tab's session storage, not in a cookie, so they still apply if you look at other pages first. They're gone when you close the tab, and after 7 days at most."
+    "para": "If you came to the site through a link with campaign tags, such as one of our ads, the contact form collects those tags and includes them in the enquiry email we receive. They're short labels in the link that say which ad or link it was (utm_source, utm_medium, utm_campaign, utm_content and utm_term), for example “meta” and the campaign's name. The form adds nothing else from the link: Meta's click ID (fbclid), for example, is ignored. The form says when it includes tags. So that they still apply if you look at other pages first, your browser keeps them temporarily in that tab's session storage, not in a cookie. They're deleted when you close the tab and are never used after 7 days."
    }
   },
   {
@@ -494,7 +478,7 @@
    "ok": true,
    "detail": {
     "found": [],
-    "requests": 706
+    "requests": 704
    }
   },
   {
