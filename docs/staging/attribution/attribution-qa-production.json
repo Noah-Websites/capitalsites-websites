@@ -1,0 +1,310 @@
+{
+ "base": "https://www.capitalsites.ca",
+ "metaUrl": "https://www.capitalsites.ca/contact?service=fix&utm_source=meta&utm_medium=paid_social&utm_campaign=fix_test_dec2026&utm_content=ad_a",
+ "metaUrlIsPlaceholder": false,
+ "landing": "https://www.capitalsites.ca/contact?service=fix&utm_source=meta&utm_medium=paid_social&utm_campaign=fix_test_dec2026&utm_content=ad_a&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid",
+ "expectedTags": {
+  "utm_source": "meta",
+  "utm_medium": "paid_social",
+  "utm_campaign": "fix_test_dec2026",
+  "utm_content": "ad_a"
+ },
+ "passed": 25,
+ "failed": 0,
+ "results": [
+  {
+   "name": "no tags, declined: form posts exactly the fields it always did, in the same order",
+   "ok": true,
+   "detail": {
+    "keys": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "_honey",
+     "service",
+     "package",
+     "name",
+     "business_name",
+     "email",
+     "current_website",
+     "message"
+    ]
+   }
+  },
+  {
+   "name": "no tags: no attribution fields, footnote unchanged, no note",
+   "ok": true,
+   "detail": {
+    "hidden": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "service"
+    ],
+    "foot": "Your enquiry is sent through FormSubmit, a third-party form service, to our inbox. We only use it to reply to you. Privacy"
+   }
+  },
+  {
+   "name": "no tags, declined: nothing from Google, no cookies, nothing kept for attribution",
+   "ok": true,
+   "detail": {
+    "google": 0,
+    "cookies": [],
+    "storage": {
+     "local": [
+      "cs-analytics-consent-v1"
+     ],
+     "session": []
+    }
+   }
+  },
+  {
+   "name": "Meta URL: page loads (200)",
+   "ok": true,
+   "detail": {
+    "url": "https://www.capitalsites.ca/contact?service=fix&utm_source=meta&utm_medium=paid_social&utm_campaign=fix_test_dec2026&utm_content=ad_a&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid",
+    "status": 200
+   }
+  },
+  {
+   "name": "Meta URL: the form carries the ad's tags",
+   "ok": true,
+   "detail": {
+    "tags": {
+     "utm_source": "meta",
+     "utm_medium": "paid_social",
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
+    },
+    "expected": {
+     "utm_source": "meta",
+     "utm_medium": "paid_social",
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
+    }
+   }
+  },
+  {
+   "name": "Meta URL: note shown under the form, no horizontal scroll at 390",
+   "ok": true,
+   "detail": {
+    "note": true,
+    "overflow": false
+   }
+  },
+  {
+   "name": "Meta URL: FormSubmit gets the usual fields plus the tags, last",
+   "ok": true,
+   "detail": {
+    "keys": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "_honey",
+     "service",
+     "package",
+     "name",
+     "business_name",
+     "email",
+     "current_website",
+     "message",
+     "utm_source",
+     "utm_medium",
+     "utm_campaign",
+     "utm_content"
+    ],
+    "tags": {
+     "utm_source": "meta",
+     "utm_medium": "paid_social",
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
+    }
+   }
+  },
+  {
+   "name": "Meta URL: fbclid and the other link details are never sent with the form",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "Meta URL: _next and the other hidden fields are unchanged",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "Meta URL, allowed: generate_lead once, still only form_type and service (no tags added to GA)",
+   "ok": true,
+   "detail": {
+    "params": {
+     "form_type": "contact",
+     "service": "fix"
+    },
+    "events": [
+     "page_view",
+     "page_view",
+     "generate_lead"
+    ],
+    "google": [
+     "https://www.googletagmanager.com/gtag/js?id=G-C5722KERH0",
+     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45",
+     "https://www.googletagmanager.com/gtag/js?id=G-C5722KERH0",
+     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45",
+     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45"
+    ]
+   }
+  },
+  {
+   "name": "Meta URL, allowed: no event carries a tag as a parameter",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "Meta URL, allowed on landing: GA4 sees the campaign from the page address itself",
+   "ok": true,
+   "detail": {
+    "landingDl": "https://www.capitalsites.ca/contact?service=fix&utm_source=meta&utm_medium=paid_social&utm_campaign=fix_test_dec2026&utm_content=ad_a&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid"
+   }
+  },
+  {
+   "name": "Meta URL, allowed: only the _ga cookies; tags only in this tab's sessionStorage",
+   "ok": true,
+   "detail": {
+    "cookies": [
+     "_ga",
+     "_ga_C5722KERH0"
+    ],
+    "storage": {
+     "local": [
+      "cs-analytics-consent-v1"
+     ],
+     "session": [
+      "cs-attribution-v1"
+     ]
+    }
+   }
+  },
+  {
+   "name": "across pages: tags kept from the home page to /contact (in-app links)",
+   "ok": true,
+   "detail": {
+    "afterNav": {
+     "utm_source": "meta",
+     "utm_medium": "paid_social",
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
+    }
+   }
+  },
+  {
+   "name": "across pages: tags kept after a full page load in the same tab",
+   "ok": true,
+   "detail": {
+    "afterReload": {
+     "utm_source": "meta",
+     "utm_medium": "paid_social",
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
+    }
+   }
+  },
+  {
+   "name": "across pages, declined: the enquiry still carries the tags",
+   "ok": true,
+   "detail": {
+    "tags": {
+     "utm_source": "meta",
+     "utm_medium": "paid_social",
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
+    }
+   }
+  },
+  {
+   "name": "across pages, declined: nothing from Google and no cookies at all",
+   "ok": true,
+   "detail": {
+    "google": 0,
+    "cookies": []
+   }
+  },
+  {
+   "name": "undecided: no Google request before the choice; banner still offered on /thanks",
+   "ok": true,
+   "detail": {
+    "before": 0
+   }
+  },
+  {
+   "name": "undecided: the enquiry carries the tags",
+   "ok": true,
+   "detail": {
+    "tags": {
+     "utm_source": "meta",
+     "utm_medium": "paid_social",
+     "utm_campaign": "fix_test_dec2026",
+     "utm_content": "ad_a"
+    }
+   }
+  },
+  {
+   "name": "undecided then Allow on /thanks: generate_lead once, form_type and service only",
+   "ok": true,
+   "detail": {
+    "params": {
+     "form_type": "contact",
+     "service": "fix"
+    },
+    "events": [
+     "page_view",
+     "generate_lead"
+    ],
+    "google": [
+     "https://www.googletagmanager.com/gtag/js?id=G-C5722KERH0",
+     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45",
+     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45"
+    ]
+   }
+  },
+  {
+   "name": "privacy: explains the five tags, fbclid ignored, session storage, 7 days",
+   "ok": true,
+   "detail": {
+    "para": "If you came to the site through a link with campaign tags, such as one of our ads, the contact form collects those tags and includes them in the enquiry email we receive. They're short labels in the link that say which ad or link it was (utm_source, utm_medium, utm_campaign, utm_content and utm_term), for example “meta” and the campaign's name. The form adds nothing else from the link: Meta's click ID (fbclid), for example, is ignored. The form says when it includes tags. So that they still apply if you look at other pages first, your browser keeps them temporarily in that tab's session storage, not in a cookie. They're deleted when you close the tab and are never used after 7 days."
+   }
+  },
+  {
+   "name": "axe: no violations on /privacy and on the contact form with the note",
+   "ok": true,
+   "detail": {
+    "privacy": [],
+    "contact": []
+   }
+  },
+  {
+   "name": "no names, emails, messages or '@' in any Google Analytics hit",
+   "ok": true,
+   "detail": {
+    "found": [],
+    "hits": 5
+   }
+  },
+  {
+   "name": "no form data in any address the browser requested",
+   "ok": true,
+   "detail": {
+    "found": [],
+    "requests": 353
+   }
+  },
+  {
+   "name": "no console errors or page errors in any run",
+   "ok": true,
+   "detail": {
+    "errors": []
+   }
+  }
+ ]
+}

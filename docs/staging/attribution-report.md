@@ -2,8 +2,10 @@
 
 **Owner approval, 2026-11-29:** one production deploy, no other spend. Wording approved in principle. Meta
 destination URL supplied. Exactly one clearly labelled TEST enquiry authorised after the deploy, excluded from
-all lead, revenue and conversion reporting. Deployed from `netlify-migration-prep`. The deployment record and
-production results are at the end (added after the deploy, in a local commit that ships with the next deploy).
+all lead, revenue and conversion reporting. **Deployed 2026-11-30 01:48 UTC** (29 November, 20:48 Ottawa) from
+`netlify-migration-prep`, commit 857a1e9, and verified on production; the one TEST enquiry arrived in the Inbox
+with the right tags. Deployment record and production results at the end (added after the deploy, in a local
+commit that ships with the next deploy).
 
 Meta destination URL (tested exactly, before the deploy):
 `https://www.capitalsites.ca/contact?service=fix&utm_source=meta&utm_medium=paid_social&utm_campaign=fix_test_dec2026&utm_content=ad_a`
@@ -100,3 +102,41 @@ itself was correct: once, `form_type` + `service`). GA events now get 20 s; re-r
   GA4 Admin → Data streams → the web stream → Redact data → turn on query parameter redaction and add `fbclid`.
 - A real send can't be tested before the deploy: FormSubmit is activated for www.capitalsites.ca only, so a
   send from a local build would get FormSubmit's "activate form" email instead.
+
+## Deployment record
+
+- **Pushed** 2026-11-30 01:48:36 UTC: `de015e1..857a1e9` to `origin/netlify-migration-prep`, a fast-forward
+  from the `lead-attribution` worktree. It shipped 07e04dc (GA4 verification docs, waiting since 28 November),
+  973fea6 and 857a1e9. One production deploy, 15 credits; the owner confirmed 50 or more credits left first.
+- **Live** by 01:49:47 UTC (the new privacy text was served 71 s after the push).
+- **Not included**: the netlify.app → www redirect (not verified; see the conditions above).
+- **Rollback** if ever needed: Netlify → Deploys → the previous deploy → Publish deploy (instant, no credits).
+- **Git state**: the shared checkout's local `netlify-migration-prep` stayed at 07e04dc. Run
+  `git merge --ff-only origin/netlify-migration-prep` there before the next commit. This report's post-deploy
+  update is a local commit on `lead-attribution`, not pushed (a push is a deploy): merge it into
+  `netlify-migration-prep` before the next deploy so it ships then.
+
+## Production verification (2026-11-30, after the deploy)
+
+Every Google Analytics hit intercepted and FormSubmit stubbed, except the one TEST send below.
+
+| Check | Result |
+|---|---|
+| `prod-check.cjs` | 14/14 pages 200 from Netlify with 2-year HSTS; canonicals, sitemap (12, all 200), robots, 404, 8 redirects, images and logos, 15 sales links 200. Flags: the deliberate noindex on /thanks, and "demo did not mount", the check running before the demo loads, as on 28 November (the demo itself passes in `analytics-qa.cjs`) |
+| `analytics-qa.cjs` (GA4 consent) | 33/33 (`attribution/analytics-qa-production.json`) |
+| `attribution-qa.cjs`, exact Meta URL, scenarios 1, 3, 4, 5, 11 and 12 (declined, allowed, undecided; no tags, tags, across pages; privacy; no personal data) | 25/25 (`attribution/attribution-qa-production.json`) |
+| `lead-e2e.cjs --dry-run`, Meta URL + made-up `fbclid` | four tags posted, no `fbclid`; /thanks; `generate_lead` with `form_type=contact`, `service=fix` |
+| `/portfolio/fade-and-co`, 6 paced loads at 1440 and 390 | no errors |
+
+## Live TEST enquiry (owner-authorised, exactly one)
+
+- Sent 2026-11-30 01:55:12 UTC with `lead-e2e.cjs` through the exact Meta URL plus a made-up `fbclid` (as a
+  real ad click adds one). Analytics allowed in the test browser; all 4 GA hits intercepted, so GA4 never saw it.
+  The URL was opened directly, not from an ad, and the site has no Meta Pixel, so Meta's reports don't see it.
+- Arrived 01:55:13 UTC in the **Inbox** (Important, Updates tab; not Spam): "New Project Inquiry -
+  CapitalSites". Last rows: `utm_source` meta, `utm_medium` paid_social, `utm_campaign` fix_test_dec2026,
+  `utm_content` ad_a. No `fbclid` row.
+- **Exclude it from all lead, revenue and conversion reporting.** Name "TEST - CapitalSites lead tracking check",
+  business "TEST (please ignore)", the business address as the email, message starting "TEST ONLY" and saying to
+  exclude it. Same for the earlier TEST of 2026-11-28 04:39 UTC. Nothing in this repo, the Delivery Kit or the
+  Leads folder reads enquiry emails automatically (searched).
