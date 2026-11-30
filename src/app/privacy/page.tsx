@@ -31,16 +31,16 @@ export default function PrivacyPage() {
           <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 leading-[1.45]">
             What happens to the information you send through this website. It describes how the site works today.
           </p>
-          <p className="text-[14px] text-ink-2 mt-4">Last updated 27 November 2026.</p>
+          <p className="text-[14px] text-ink-2 mt-4">Last updated 29 November 2026.</p>
         </div>
       </section>
       <section className="bg-white px-6 pb-24 md:pb-32">
         <div className="max-w-[720px] mx-auto border-t border-line">
           <Block title="What the forms collect">
             <p>
-              Only what you type in. The contact form asks for your name, business name, email, current website
-              (optional), a message and the service you&apos;re asking about. The audit form asks for your name, email and
-              website address.
+              What you type in. The contact form asks for your name, business name, email, current website (optional), a
+              message and the service you&apos;re asking about. The audit form asks for your name, email and website
+              address.
             </p>
             <p>The service you pick on the contact form can be any of these:</p>
             <ul className="list-disc pl-6 space-y-1">
@@ -48,6 +48,16 @@ export default function PrivacyPage() {
                 <li key={t}>{t}</li>
               ))}
             </ul>
+            <p id="campaign-tags">
+              If you came to the site through a link with campaign tags, such as one of our ads, the contact form also
+              sends those tags with your enquiry. They&apos;re short labels in the link that say which ad or link it was (
+              <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code> and{" "}
+              <code>utm_term</code>), for example &ldquo;facebook&rdquo; and the campaign&apos;s name. The form adds
+              nothing else from the link: Meta&apos;s click ID (<code>fbclid</code>), for example, is ignored. The form says
+              when it includes tags. They&apos;re kept in that browser tab&apos;s session storage, not in a cookie, so they
+              still apply if you look at other pages first. They&apos;re gone when you close the tab, and after 7 days at
+              most.
+            </p>
           </Block>
           <Block title="Where it goes">
             <p>
@@ -59,7 +69,7 @@ export default function PrivacyPage() {
             <p>
               To reply to your enquiry. If you registered interest in a service that isn&apos;t available yet, or asked
               us to tell you when one is ready, we use your email to contact you about that service. There is no mailing
-              list on this site.
+              list on this site. Campaign tags sent with an enquiry tell us which of our ads and links bring enquiries.
             </p>
           </Block>
           <Block title="Analytics and cookies">
@@ -73,10 +83,10 @@ export default function PrivacyPage() {
               , also at the bottom of every page.
             </p>
             <p>
-              If you allow it, Google Analytics records the pages you view, the site that sent you here, your browser,
-              device, screen size and language, an approximate location (such as your city) that Google works out from your
-              IP address, and events such as a main button or an email link being clicked, the demo being used or a form
-              being sent. It never receives your name, email address, phone number or anything you type into the forms or
+              If you allow it, Google Analytics records the pages you view (with any campaign tags in their address), the
+              site that sent you here, your browser, device, screen size and language, an approximate location (such as
+              your city) that Google works out from your IP address, and events such as a main button or an email link
+              being clicked, the demo being used or a form being sent. It never receives your name, email address, phone number or anything you type into the forms or
               the demo.
             </p>
             <p>
@@ -92,7 +102,11 @@ export default function PrivacyPage() {
             <p>
               The site remembers your choice in your browser&apos;s local storage. When you send a form, it also keeps a
               short note in that browser tab saying which form was sent, so a sent form is counted once. The note holds
-              nothing you typed.
+              nothing you typed. The campaign tags kept for the contact form (see{" "}
+              <a href="#campaign-tags" className="text-ink underline underline-offset-3 hover:text-red">
+                What the forms collect
+              </a>
+              ) don&apos;t depend on this choice: they&apos;re only sent with an enquiry you send.
             </p>
           </Block>
           <Block title="The demo">

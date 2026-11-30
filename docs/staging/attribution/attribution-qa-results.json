@@ -1,0 +1,508 @@
+{
+ "base": "http://localhost:3100",
+ "metaUrl": "https://www.capitalsites.ca/contact?service=fix&utm_source=facebook&utm_medium=paid_social&utm_campaign=website-fix-dec-2026&utm_content=ad-a&utm_term=contractors-canada",
+ "metaUrlIsPlaceholder": true,
+ "landing": "http://localhost:3100/contact?service=fix&utm_source=facebook&utm_medium=paid_social&utm_campaign=website-fix-dec-2026&utm_content=ad-a&utm_term=contractors-canada&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid",
+ "expectedTags": {
+  "utm_source": "facebook",
+  "utm_medium": "paid_social",
+  "utm_campaign": "website-fix-dec-2026",
+  "utm_content": "ad-a",
+  "utm_term": "contractors-canada"
+ },
+ "passed": 37,
+ "failed": 0,
+ "results": [
+  {
+   "name": "no tags, declined: form posts exactly the fields it always did, in the same order",
+   "ok": true,
+   "detail": {
+    "keys": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "_honey",
+     "service",
+     "package",
+     "name",
+     "business_name",
+     "email",
+     "current_website",
+     "message"
+    ]
+   }
+  },
+  {
+   "name": "no tags: no attribution fields, footnote unchanged, no note",
+   "ok": true,
+   "detail": {
+    "hidden": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "service"
+    ],
+    "foot": "Your enquiry is sent through FormSubmit, a third-party form service, to our inbox. We only use it to reply to you. Privacy"
+   }
+  },
+  {
+   "name": "no tags, declined: nothing from Google, no cookies, nothing kept for attribution",
+   "ok": true,
+   "detail": {
+    "google": 0,
+    "cookies": [],
+    "storage": {
+     "local": [
+      "cs-analytics-consent-v1"
+     ],
+     "session": []
+    }
+   }
+  },
+  {
+   "name": "no tags, allowed: form fields unchanged",
+   "ok": true,
+   "detail": {
+    "keys": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "_honey",
+     "service",
+     "package",
+     "name",
+     "business_name",
+     "email",
+     "current_website",
+     "message"
+    ]
+   }
+  },
+  {
+   "name": "no tags, allowed: generate_lead once, with form_type and service only",
+   "ok": true,
+   "detail": {
+    "params": {
+     "form_type": "contact",
+     "service": "fix"
+    }
+   }
+  },
+  {
+   "name": "no tags, allowed: only the _ga cookies",
+   "ok": true,
+   "detail": {
+    "cookies": [
+     "_ga",
+     "_ga_C5722KERH0"
+    ]
+   }
+  },
+  {
+   "name": "Meta URL: page loads (200)",
+   "ok": true,
+   "detail": {
+    "url": "http://localhost:3100/contact?service=fix&utm_source=facebook&utm_medium=paid_social&utm_campaign=website-fix-dec-2026&utm_content=ad-a&utm_term=contractors-canada&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid",
+    "status": 200
+   }
+  },
+  {
+   "name": "Meta URL: the form carries the ad's tags",
+   "ok": true,
+   "detail": {
+    "tags": {
+     "utm_source": "facebook",
+     "utm_medium": "paid_social",
+     "utm_campaign": "website-fix-dec-2026",
+     "utm_content": "ad-a",
+     "utm_term": "contractors-canada"
+    },
+    "expected": {
+     "utm_source": "facebook",
+     "utm_medium": "paid_social",
+     "utm_campaign": "website-fix-dec-2026",
+     "utm_content": "ad-a",
+     "utm_term": "contractors-canada"
+    }
+   }
+  },
+  {
+   "name": "Meta URL: note shown under the form, no horizontal scroll at 390",
+   "ok": true,
+   "detail": {
+    "note": true,
+    "overflow": false
+   }
+  },
+  {
+   "name": "Meta URL: FormSubmit gets the usual fields plus the tags, last",
+   "ok": true,
+   "detail": {
+    "keys": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "_honey",
+     "service",
+     "package",
+     "name",
+     "business_name",
+     "email",
+     "current_website",
+     "message",
+     "utm_source",
+     "utm_medium",
+     "utm_campaign",
+     "utm_content",
+     "utm_term"
+    ],
+    "tags": {
+     "utm_source": "facebook",
+     "utm_medium": "paid_social",
+     "utm_campaign": "website-fix-dec-2026",
+     "utm_content": "ad-a",
+     "utm_term": "contractors-canada"
+    }
+   }
+  },
+  {
+   "name": "Meta URL: fbclid and the other link details are never sent with the form",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "Meta URL: _next and the other hidden fields are unchanged",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "Meta URL, allowed: generate_lead once, still only form_type and service (no tags added to GA)",
+   "ok": true,
+   "detail": {
+    "params": {
+     "form_type": "contact",
+     "service": "fix"
+    },
+    "events": [
+     "page_view",
+     "page_view",
+     "generate_lead"
+    ],
+    "google": [
+     "https://www.googletagmanager.com/gtag/js?id=G-C5722KERH0",
+     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45",
+     "https://www.googletagmanager.com/gtag/js?id=G-C5722KERH0",
+     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45",
+     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45",
+     "https://www.googletagmanager.com/a?id=G-C5722KERH0&v=3&t=t&pid=1740061",
+     "https://www.googletagmanager.com/a?id=G-C5722KERH0&v=3&t=t&pid=1740061",
+     "https://www.googletagmanager.com/a?id=G-C5722KERH0&v=3&t=t&pid=1740061",
+     "https://www.googletagmanager.com/a?id=G-C5722KERH0&v=3&t=t&pid=1740061",
+     "https://www.googletagmanager.com/a?id=G-C5722KERH0&v=3&t=t&pid=1740061"
+    ]
+   }
+  },
+  {
+   "name": "Meta URL, allowed: no event carries a tag as a parameter",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "Meta URL, allowed on landing: GA4 sees the campaign from the page address itself",
+   "ok": true,
+   "detail": {
+    "landingDl": "http://localhost/contact?service=fix&utm_source=facebook&utm_medium=paid_social&utm_campaign=website-fix-dec-2026&utm_content=ad-a&utm_term=contractors-canada&fbclid=IwZXh0bgNhZW0CMTEAAR0testonlyfbclid"
+   }
+  },
+  {
+   "name": "Meta URL, allowed: only the _ga cookies; tags only in this tab's sessionStorage",
+   "ok": true,
+   "detail": {
+    "cookies": [
+     "_ga",
+     "_ga_C5722KERH0"
+    ],
+    "storage": {
+     "local": [
+      "cs-analytics-consent-v1"
+     ],
+     "session": [
+      "cs-attribution-v1"
+     ]
+    }
+   }
+  },
+  {
+   "name": "across pages: tags kept from the home page to /contact (in-app links)",
+   "ok": true,
+   "detail": {
+    "afterNav": {
+     "utm_source": "facebook",
+     "utm_medium": "paid_social",
+     "utm_campaign": "website-fix-dec-2026",
+     "utm_content": "ad-a",
+     "utm_term": "contractors-canada"
+    }
+   }
+  },
+  {
+   "name": "across pages: tags kept after a full page load in the same tab",
+   "ok": true,
+   "detail": {
+    "afterReload": {
+     "utm_source": "facebook",
+     "utm_medium": "paid_social",
+     "utm_campaign": "website-fix-dec-2026",
+     "utm_content": "ad-a",
+     "utm_term": "contractors-canada"
+    }
+   }
+  },
+  {
+   "name": "across pages, declined: the enquiry still carries the tags",
+   "ok": true,
+   "detail": {
+    "tags": {
+     "utm_source": "facebook",
+     "utm_medium": "paid_social",
+     "utm_campaign": "website-fix-dec-2026",
+     "utm_content": "ad-a",
+     "utm_term": "contractors-canada"
+    }
+   }
+  },
+  {
+   "name": "across pages, declined: nothing from Google and no cookies at all",
+   "ok": true,
+   "detail": {
+    "google": 0,
+    "cookies": []
+   }
+  },
+  {
+   "name": "undecided: no Google request before the choice; banner still offered on /thanks",
+   "ok": true,
+   "detail": {
+    "before": 0
+   }
+  },
+  {
+   "name": "undecided: the enquiry carries the tags",
+   "ok": true,
+   "detail": {
+    "tags": {
+     "utm_source": "facebook",
+     "utm_medium": "paid_social",
+     "utm_campaign": "website-fix-dec-2026",
+     "utm_content": "ad-a",
+     "utm_term": "contractors-canada"
+    }
+   }
+  },
+  {
+   "name": "undecided then Allow on /thanks: generate_lead once, form_type and service only",
+   "ok": true,
+   "detail": {
+    "params": {
+     "form_type": "contact",
+     "service": "fix"
+    },
+    "events": [
+     "page_view",
+     "generate_lead"
+    ],
+    "google": [
+     "https://www.googletagmanager.com/gtag/js?id=G-C5722KERH0",
+     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45",
+     "https://www.google-analytics.com/g/collect?v=2&tid=G-C5722KERH0&gtm=45"
+    ]
+   }
+  },
+  {
+   "name": "tab scope: a new tab and a later visit have no tags",
+   "ok": true,
+   "detail": {
+    "first": {
+     "utm_source": "facebook",
+     "utm_medium": "paid_social",
+     "utm_campaign": "website-fix-dec-2026",
+     "utm_content": "ad-a",
+     "utm_term": "contractors-canada"
+    },
+    "otherTab": {},
+    "laterVisit": {}
+   }
+  },
+  {
+   "name": "odd values: cleaned to plain text, capped at 100, email-like value dropped",
+   "ok": true,
+   "detail": {
+    "tags": {
+     "utm_source": "script alert(1) script",
+     "utm_campaign": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "utm_content": "line break tab",
+     "utm_term": "img src x"
+    }
+   }
+  },
+  {
+   "name": "odd values: no other keys from the link (utm_id, fbclid, gclid, email, UTM_SOURCE)",
+   "ok": true,
+   "detail": {
+    "keys": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "_honey",
+     "service",
+     "package",
+     "name",
+     "business_name",
+     "email",
+     "current_website",
+     "message",
+     "utm_source",
+     "utm_campaign",
+     "utm_content",
+     "utm_term"
+    ],
+    "hidden": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "service",
+     "utm_source",
+     "utm_campaign",
+     "utm_content",
+     "utm_term"
+    ]
+   }
+  },
+  {
+   "name": "odd values: the only '@' sent is the email the visitor typed",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "storage blocked: tags still go with the form on the landing page",
+   "ok": true,
+   "detail": {
+    "here": {
+     "utm_source": "facebook",
+     "utm_medium": "paid_social",
+     "utm_campaign": "website-fix-dec-2026",
+     "utm_content": "ad-a",
+     "utm_term": "contractors-canada"
+    }
+   }
+  },
+  {
+   "name": "storage blocked: later pages simply have no tags, and the form still sends",
+   "ok": true,
+   "detail": {
+    "later": {},
+    "keys": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "_honey",
+     "service",
+     "package",
+     "name",
+     "business_name",
+     "email",
+     "current_website",
+     "message"
+    ]
+   }
+  },
+  {
+   "name": "storage blocked: no errors from the attribution code",
+   "ok": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "JavaScript off: the form still posts the usual fields (no tags without the script)",
+   "ok": true,
+   "detail": {
+    "keys": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "_honey",
+     "service",
+     "package",
+     "name",
+     "business_name",
+     "email",
+     "current_website",
+     "message"
+    ]
+   }
+  },
+  {
+   "name": "audit form: fields unchanged",
+   "ok": true,
+   "detail": {
+    "keys": [
+     "_captcha",
+     "_subject",
+     "_template",
+     "_next",
+     "_honey",
+     "name",
+     "email",
+     "website_url"
+    ]
+   }
+  },
+  {
+   "name": "privacy: explains the five tags, fbclid ignored, session storage, 7 days",
+   "ok": true,
+   "detail": {
+    "para": "If you came to the site through a link with campaign tags, such as one of our ads, the contact form also sends those tags with your enquiry. They're short labels in the link that say which ad or link it was (utm_source, utm_medium, utm_campaign, utm_content and utm_term), for example “facebook” and the campaign's name. The form adds nothing else from the link: Meta's click ID (fbclid), for example, is ignored. The form says when it includes tags. They're kept in that browser tab's session storage, not in a cookie, so they still apply if you look at other pages first. They're gone when you close the tab, and after 7 days at most."
+   }
+  },
+  {
+   "name": "axe: no violations on /privacy and on the contact form with the note",
+   "ok": true,
+   "detail": {
+    "privacy": [],
+    "contact": []
+   }
+  },
+  {
+   "name": "no names, emails, messages or '@' in any Google Analytics hit",
+   "ok": true,
+   "detail": {
+    "found": [],
+    "hits": 9
+   }
+  },
+  {
+   "name": "no form data in any address the browser requested",
+   "ok": true,
+   "detail": {
+    "found": [],
+    "requests": 706
+   }
+  },
+  {
+   "name": "no console errors or page errors in any run",
+   "ok": true,
+   "detail": {
+    "errors": []
+   }
+  }
+ ]
+}

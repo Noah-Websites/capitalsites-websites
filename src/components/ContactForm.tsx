@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ChevLink } from "@/components/ui";
 import { AvailabilityBadge } from "@/components/offers";
+import { ATTRIBUTION_KEYS, captureAttribution, hasAttribution, type Attribution } from "@/lib/attribution";
 import {
   availabilityInfo,
   contactOptions,
@@ -31,6 +32,13 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
   const picked = getContactOption(value);
   const offer = picked?.offer;
   const interestOnly = offer && offer.availability !== "available";
+  // Campaign tags of the link that brought the visitor (src/lib/attribution.ts). Read after hydration, so the
+  // prerendered form and a visit without tags send exactly the fields they always did.
+  const [attribution, setAttribution] = useState<Attribution>({});
+  useEffect(() => {
+    setAttribution(captureAttribution());
+  }, []);
+  const tagged = hasAttribution(attribution);
 
   return (
     <div className="max-w-[1024px] mx-auto grid lg:grid-cols-[1fr_560px] gap-10 lg:gap-16 items-start">
@@ -173,11 +181,23 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
             className="field resize-none leading-[1.5]"
           />
         </div>
+        {/* Only the tags the link carried; none at all without them. Last, so they're the last rows of the email. */}
+        {ATTRIBUTION_KEYS.map((k) =>
+          attribution[k] ? <input key={k} type="hidden" name={k} value={attribution[k]} data-testid="attribution-field" /> : null,
+        )}
         <button type="submit" className="pill pill-red w-full">
           Send message
         </button>
         <p className="text-center text-[13px] text-ink-2 leading-[1.5]">
-          Your enquiry is sent through FormSubmit, a third-party form service, to our inbox. We only use it to reply to you.{" "}
+          Your enquiry is sent through FormSubmit, a third-party form service, to our inbox.{" "}
+          {tagged ? (
+            <span data-testid="attribution-note">
+              We use it to reply to you. It also includes the campaign tags of the link you followed here, so we know which
+              ad or link it came from.
+            </span>
+          ) : (
+            "We only use it to reply to you."
+          )}{" "}
           <Link href="/privacy" className="text-ink underline underline-offset-3 hover:text-red">
             Privacy
           </Link>
