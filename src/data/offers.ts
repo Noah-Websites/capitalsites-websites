@@ -364,7 +364,7 @@ export const availabilityInfo: Record<Availability, { badge: string; status: str
   discovery: {
     badge: "Discovery enquiries open",
     status: "Discovery enquiries open",
-    note: "Tell us which tools you use. We quote paid work only for connections we've already validated; if yours isn't one of them, we'll say so.",
+    note: "Tell us which tools you use, for example your job software and your accounting software (such as Jobber and QuickBooks). We quote paid work only for connections we've already validated; if yours isn't one of them, we'll say so.",
   },
   "coming-soon": {
     badge: "Coming soon",
