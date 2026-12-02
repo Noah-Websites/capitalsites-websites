@@ -108,8 +108,8 @@ export default function ServicesPage() {
           <Rise className="tile tile-snow card-tile p-8 md:p-14 min-h-[300px]">
             <h3 className="headline text-[36px] md:text-[48px]">We stay after launch.</h3>
             <p className="text-[17px] md:text-[19px] text-ink-2 mt-3 max-w-[440px] leading-[1.45]">
-              Hosting, security updates, uptime monitoring, routine content updates and email support are part of the
-              Website Plan.
+              Hosting, security updates, uptime monitoring, up to 30 minutes of minor content changes a month and email
+              support are part of the Website Plan.
             </p>
           </Rise>
         </div>

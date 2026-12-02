@@ -110,7 +110,14 @@ export const offers: Offer[] = [
       "Google Business Profile setup (new sites)",
       "Rebuilds launch in 7 days · new sites in 10–14 days",
     ],
-    monthlyIncludes: ["Hosting", "Domain renewal", "Security updates", "Monthly content changes", "Uptime monitoring", "Email support"],
+    monthlyIncludes: [
+      "Hosting",
+      "Domain renewal",
+      "Security updates",
+      "Up to 30 minutes of minor content changes a month (no rollover; more is quoted)",
+      "Uptime monitoring",
+      "Email support",
+    ],
     price: { kind: "plan", upfront: 0, monthly: 99, months: 12, after: 79 },
     payment: "", // derived below from the price, so the numbers live in one place
     contactLabel: "Website Plan",
@@ -213,7 +220,7 @@ export const offers: Offer[] = [
     availability: "coming-soon",
     summary: "Ongoing care for the operations systems we set up.",
     description:
-      "Care for the operations systems we set up: forms, request lists, reminders and integrations. Health checks, fixing broken connections and small settings changes, within limits set out in your written scope. Not unlimited, and not 24/7. Website hosting, maintenance and routine content updates are already part of the Website Plan, so Digital Care doesn't repeat them.",
+      "Care for the operations systems we set up: forms, request lists, reminders and integrations. Health checks, fixing broken connections and small settings changes, within limits set out in your written scope. Not unlimited, and not 24/7. Website hosting, maintenance and up to 30 minutes of minor content changes a month are already part of the Website Plan, so Digital Care doesn't repeat them.",
     includes: [
       "Health checks on your forms, lists, reminders and integrations",
       "Fixing broken connections",
@@ -314,7 +321,7 @@ export function priceNote(o: Offer): string {
     case "monthly":
       return `per month.${planned}`;
     case "from":
-      return `setup. Complex integrations start with a ${cad(p.discovery)} discovery, credited toward the setup if you proceed.${planned}`;
+      return `setup. Complex integrations start with a ${cad(p.discovery)} discovery (where a meaningful standalone assessment can be delivered), credited toward the setup if you proceed.${planned}`;
   }
 }
 

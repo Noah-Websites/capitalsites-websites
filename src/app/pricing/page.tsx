@@ -67,11 +67,11 @@ const faqs = [
   },
   {
     q: "What's included in the monthly fee?",
-    a: `Hosting, domain renewal, security updates, uptime monitoring, monthly content changes (text, images, prices, hours), and email support. ${premium.name} also includes product updates and order troubleshooting.`,
+    a: `Hosting, domain renewal, security updates, uptime monitoring and email support, plus up to 30 minutes of minor content changes a month (text, images, prices, hours), with no rollover; more work is quoted. ${premium.name} also includes product updates and order troubleshooting.`,
   },
   {
     q: "What is the founding pilot?",
-    a: `${listNames(pilots.map((o) => o.name))} start with a founding pilot of up to three businesses. Apply through the contact form; applying doesn't commit you to anything. Installation starts only after the system passes its certification testing, so no payment is taken before then and no date is promised.`,
+    a: `${listNames(pilots.map((o) => o.name))} start with a founding pilot of up to three businesses. Apply through the contact form; applying doesn't commit you to anything. Installation starts only after the system passes its certification testing, so no payment is taken before then and no date is promised. Pilot customers get a check-in two weeks after handover.`,
   },
   {
     q: `What do ${badge("reservations")}, ${badge("discovery")} and ${badge("coming-soon")} mean?`,
