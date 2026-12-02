@@ -15,7 +15,7 @@ import {
   TERMS_NOTE,
   type Offer,
 } from "@/data/offers";
-import { pageMeta, VALUE_PROPOSITION } from "@/lib/seo";
+import { pageMeta, SITE_SUMMARY, VALUE_PROPOSITION } from "@/lib/seo";
 
 const fix = getOffer("fix");
 const estimates = getOffer("estimate-requests");
@@ -23,10 +23,25 @@ const websites = [fix, getOffer("plan"), getOffer("premium")];
 const operations = groups.find((g) => g.id === "operations")!;
 
 export const metadata = pageMeta({
-  title: "CapitalSites — Business automation and digital operations",
-  description: `${VALUE_PROPOSITION} A small Canadian web studio, working with businesses across Canada.`,
+  title: "CapitalSites — AI implementation, business automation and digital operations",
+  description: `${SITE_SUMMARY} A small Canadian web studio.`,
   path: "/",
 });
+
+/** The hero's small links under the main buttons. */
+function HeroLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/40 px-5 py-2.5 text-[16px] md:text-[17px] font-semibold text-white hover:bg-white/20 transition-colors focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-3"
+    >
+      <span className="text-balance">{children}</span>
+      <svg viewBox="0 0 8 14" className="w-2 h-3.5 flex-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M1 1l6 6-6 6" />
+      </svg>
+    </Link>
+  );
+}
 
 const featured: { offer: Offer; secondary: { href: string; label: string }; note: string }[] = [
   {
@@ -61,27 +76,22 @@ export default function Home() {
           <p className="subhead text-[19px] md:text-[24px] mt-6 text-white max-w-[760px] mx-auto">{VALUE_PROPOSITION}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Pill href="/demo" variant="white">
-              See how it works
+              Try the operations demo
             </Pill>
             <Pill href="/pricing" variant="ghost">
               See pricing
             </Pill>
           </div>
-          <div className="mt-6">
-            <Link
-              href={contactHref("fix")}
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/40 px-5 py-2.5 text-[16px] md:text-[17px] font-semibold text-white hover:bg-white/20 transition-colors focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-3"
-            >
-              <span className="text-balance">
-                <span className="hidden sm:inline">Just one thing broken on your website? </span>
-                <span className="sm:hidden">One thing broken? </span>
-                Fix one problem —{" "}
-                <span className="whitespace-nowrap">{priceFigure(fix)}&nbsp;CAD</span>
-              </span>
-              <svg viewBox="0 0 8 14" className="w-2 h-3.5 flex-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M1 1l6 6-6 6" />
-              </svg>
-            </Link>
+          <div className="mt-6 flex flex-col items-center gap-3">
+            <HeroLink href={contactHref("ai-assistant")}>
+              <span className="hidden sm:inline">New: </span>AI Assistant Setup is in validation. Ask about it
+            </HeroLink>
+            <HeroLink href={contactHref("fix")}>
+              <span className="hidden sm:inline">Just one thing broken on your website? </span>
+              <span className="sm:hidden">One thing broken? </span>
+              Fix one problem —{" "}
+              <span className="whitespace-nowrap">{priceFigure(fix)}&nbsp;CAD</span>
+            </HeroLink>
           </div>
         </div>
         <Rise className="mt-14 md:mt-16 px-6">

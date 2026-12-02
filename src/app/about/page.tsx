@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "About CapitalSites — a small Canadian web studio",
   description:
-    "CapitalSites is a small Canadian web studio for business automation, digital operations and websites, helping small businesses in Canada with enquiries, estimates, bookings and the tools in between. We're new; the demo is fictional.",
+    "CapitalSites is a small Canadian web studio for AI implementation, business automation, digital operations and websites, helping small businesses in Canada with enquiries, estimates, bookings and the tools in between. AI Assistant Setup is in validation. We're new; the demo is fictional.",
   path: "/about",
 });
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
       <section className="tile tile-white text-center px-6 pt-20 md:pt-28 pb-16">
         <h1 className="display text-[48px] sm:text-[64px] md:text-[88px]">About CapitalSites.</h1>
         <p className="subhead text-[19px] md:text-[24px] mt-5 text-ink-2 max-w-[680px] mx-auto">
-          A small Canadian web studio for business automation, digital operations and websites.
+          A small Canadian web studio for AI implementation, business automation, digital operations and websites.
         </p>
       </section>
 
@@ -63,7 +63,11 @@ export default function AboutPage() {
             <Steps />
           </Rise>
           <p className="mt-12 text-center text-[17px] md:text-[19px] text-ink leading-[1.5] font-medium max-w-[620px] mx-auto">
-            We use modern tools, including AI, to build and test faster. You get a normal system you own.
+            AI Assistant Setup, now in validation, configures an AI assistant in your own account: nothing is sent
+            automatically, and no customer information goes to the AI service without your authorization and agreed
+            safeguards. Estimate
+            Request Setup, Quote Follow-up, Online Booking, Digital Care and the connections we set up between your tools
+            don&apos;t use AI.
           </p>
         </div>
       </section>

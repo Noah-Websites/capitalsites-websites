@@ -10,10 +10,12 @@
 /**
  * available: buy now. pilot: founding pilot applications, subject to certification. reservations: reserve a
  * setup, subject to successful testing. discovery: discovery enquiries; paid work only for validated
- * connections. coming-soon: waitlist. Only "available" takes payment.
+ * connections. validation: enquiries open while the service is validated. coming-soon: waitlist.
+ * Only "available" takes payment.
  */
-export type Availability = "available" | "pilot" | "reservations" | "discovery" | "coming-soon";
+export type Availability = "available" | "pilot" | "reservations" | "discovery" | "validation" | "coming-soon";
 export type GroupId = "websites" | "operations" | "care";
+/** The eight products. */
 export type OfferSlug =
   | "fix"
   | "plan"
@@ -23,7 +25,10 @@ export type OfferSlug =
   | "booking"
   | "integration"
   | "care";
-export type ContactSlug = OfferSlug | "not-sure";
+/** Services shown as part of a product, with their own enquiry path (see `subServices`). */
+export type SubServiceSlug = "ai-assistant";
+export type ServiceSlug = OfferSlug | SubServiceSlug;
+export type ContactSlug = ServiceSlug | "not-sure";
 
 type Price =
   | { kind: "one-time"; amount: number }
@@ -33,9 +38,11 @@ type Price =
   | { kind: "from"; amount: number; discovery: number };
 
 export type Offer = {
-  slug: OfferSlug;
+  slug: ServiceSlug;
   name: string;
   group: GroupId;
+  /** Set on a service shown as part of a product rather than as a product of its own. */
+  partOf?: OfferSlug;
   availability: Availability;
   /** One line, customer-side. */
   summary: string;
@@ -220,6 +227,33 @@ export const offers: Offer[] = [
   },
 ];
 
+/** Services shown as part of a product (not products of their own), each with its own enquiry path. */
+export const subServices: Offer[] = [
+  {
+    slug: "ai-assistant",
+    name: "AI Assistant Setup",
+    group: "operations",
+    partOf: "integration",
+    availability: "validation",
+    summary: "An AI assistant set up for your business, in your own account.",
+    description:
+      "We configure an AI assistant for your business in your own account, with customized instructions, practical workflows and an organized knowledge pack about your business, then test it with you, train you and hand it over. Nothing is sent automatically, and no customer information goes to the AI service without your authorization and agreed safeguards. You pay any AI subscription directly; supported platforms (for example ChatGPT or Gemini) are confirmed during validation. Complex AI integrations are quoted separately.",
+    includes: [
+      "An AI assistant configured for your business, in your own account",
+      "Customized instructions, practical workflows and an organized business knowledge pack",
+      "Testing, training and handover",
+    ],
+    price: { kind: "one-time", amount: 399 },
+    payment: ONE_TIME_SETUP_PAYMENT,
+    contactLabel: "AI Assistant Setup (in validation)",
+    cta: "Ask about AI Assistant Setup",
+    placeholder: "What would you like an AI assistant to help with, and which AI tools do you use today?",
+  },
+];
+
+/** Every service in display order: each product followed by the services shown as part of it. */
+export const serviceList: Offer[] = offers.flatMap((o) => [o, ...subServices.filter((s) => s.partOf === o.slug)]);
+
 /* ---------- prices ---------- */
 
 function priceOf<K extends Price["kind"]>(slug: OfferSlug, kind: K) {
@@ -331,7 +365,7 @@ export const PAYMENT_RULES = {
 /** Every dollar amount the site is allowed to show. Used by the price-consistency check. */
 export function allPriceAmounts(): string[] {
   const out = new Set<string>();
-  for (const o of offers) {
+  for (const o of serviceList) {
     const p = o.price;
     if (p.kind === "one-time") out.add(cad(p.amount));
     if (p.kind === "plan") [p.upfront, p.monthly, p.after, p.monthly * p.months].forEach((n) => out.add(cad(n)));
@@ -361,6 +395,11 @@ export const availabilityInfo: Record<Availability, { badge: string; status: str
     status: "Reservations open, subject to successful testing",
     note: "Reserve a setup now. We confirm and schedule it only after our booking setup passes its testing. No payment is taken before then, and no date is promised.",
   },
+  validation: {
+    badge: "In validation",
+    status: "In validation: enquiries open",
+    note: "We're validating this service before taking paying customers. Enquiries are open; no payment is taken until it's validated, and no date is promised.",
+  },
   discovery: {
     badge: "Discovery enquiries open",
     status: "Discovery enquiries open",
@@ -387,7 +426,7 @@ export const groups: { id: GroupId; name: string; title: string; intro: string }
     name: "Digital Operations",
     title: "Digital Operations.",
     intro:
-      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Estimate Request Setup and Quote Follow-up are open for founding pilot applications, Online Booking for reservations and Software Integration for discovery enquiries. None of them takes payment before it has passed our testing, and no date is promised.",
+      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Estimate Request Setup and Quote Follow-up are open for founding pilot applications, Online Booking for reservations and Software Integration for discovery enquiries; its AI Assistant Setup is in validation. None of them takes payment before it has passed our testing, and no date is promised.",
   },
   {
     id: "care",
@@ -397,13 +436,26 @@ export const groups: { id: GroupId; name: string; title: string; intro: string }
   },
 ];
 
+/** The products in a group (the eight products only). */
 export function offersIn(group: GroupId): Offer[] {
   return offers.filter((o) => o.group === group);
+}
+
+/** The products in a group, each followed by the services shown as part of it (price tables, service cards). */
+export function rowsIn(group: GroupId): Offer[] {
+  return serviceList.filter((o) => o.group === group);
 }
 
 export function getOffer(slug: OfferSlug): Offer {
   const o = offers.find((x) => x.slug === slug);
   if (!o) throw new Error(`Unknown offer: ${slug}`);
+  return o;
+}
+
+/** A product or a service shown as part of one. */
+export function getService(slug: ServiceSlug): Offer {
+  const o = serviceList.find((x) => x.slug === slug);
+  if (!o) throw new Error(`Unknown service: ${slug}`);
   return o;
 }
 
@@ -417,9 +469,9 @@ export type ContactOption = {
 
 export const NOT_SURE: ContactOption = { slug: "not-sure", label: "Not sure yet" };
 
-/** The contact form's "What do you need?" options, in this order. */
+/** The contact form's "What do you need?" options, in this order (AI Assistant Setup right after Software Integration). */
 export const contactOptions: ContactOption[] = [
-  ...offers.map((o) => ({ slug: o.slug, label: o.contactLabel, offer: o })),
+  ...serviceList.map((o) => ({ slug: o.slug, label: o.contactLabel, offer: o })),
   NOT_SURE,
 ];
 

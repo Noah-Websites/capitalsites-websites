@@ -5,6 +5,7 @@ import {
   availabilityInfo,
   CURRENCY_NOTE,
   getOffer,
+  getService,
   groups,
   offersIn,
   PAYMENT_RULES,
@@ -27,10 +28,11 @@ const setupNames = offersIn("operations").map((o) => o.name);
 const listNames = (names: string[]) => `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 const pilots = offersIn("operations").filter((o) => o.availability === "pilot");
 const badge = (a: Availability) => `"${availabilityInfo[a].badge}"`;
+const ai = getService("ai-assistant");
 
 export const metadata = pageMeta({
   title: "Pricing — CapitalSites",
-  description: `${fix.name}: ${priceLine(fix)}. ${plan.name}: ${priceLine(plan)}. ${premium.name}: ${priceLine(premium)}. Business automation and digital operations for small businesses, with planned prices. ${CURRENCY_NOTE}`,
+  description: `${fix.name}: ${priceLine(fix)}. ${plan.name}: ${priceLine(plan)}. ${premium.name}: ${priceLine(premium)}. AI implementation, business automation and digital operations for small businesses, with planned prices. ${CURRENCY_NOTE}`,
   path: "/pricing",
 });
 
@@ -74,6 +76,10 @@ const faqs = [
   {
     q: `What do ${badge("reservations")}, ${badge("discovery")} and ${badge("coming-soon")} mean?`,
     a: `${getOffer("booking").name}: reserve a setup now. We confirm and schedule it only after our booking setup passes its testing. ${getOffer("integration").name}: tell us which tools you use. We quote paid work only for connections we've already validated; if yours isn't one of them, we'll say so. ${getOffer("care").name} is coming soon: join the waitlist. Prices for services that aren't available yet are planned introductory prices. No payment is taken before a service has passed our testing, and no date is promised.`,
+  },
+  {
+    q: `What is ${ai.name}?`,
+    a: `Part of ${getOffer("integration").name}: we configure an AI assistant for your business in your own account, with customized instructions, practical workflows and an organized knowledge pack, then test it with you, train you and hand it over. It's in validation: enquiries are open, no payment is taken until it's validated, and no date is promised. Nothing is sent automatically, and no customer information goes to the AI service without your authorization and agreed safeguards. You pay any AI subscription directly; complex AI integrations are quoted separately.`,
   },
   {
     q: "Do I own my accounts and data?",

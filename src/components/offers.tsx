@@ -4,24 +4,29 @@ import {
   availabilityInfo,
   contactHref,
   firstYearNote,
+  getOffer,
   groups,
-  offersIn,
   priceFigure,
   priceNote,
+  rowsIn,
   type Availability,
   type GroupId,
   type Offer,
 } from "@/data/offers";
+
+/** "Part of Software Integration" for a service shown as part of a product. */
+const partOfLine = (o: Offer) => (o.partOf ? `Part of ${getOffer(o.partOf).name}` : "");
 
 const badgeStyle: Record<Availability, string> = {
   available: "bg-ink text-white",
   pilot: "bg-red text-white",
   reservations: "bg-red text-white",
   discovery: "bg-white text-ink ring-1 ring-ink",
+  validation: "bg-white text-ink ring-1 ring-ink",
   "coming-soon": "bg-white text-ink-2 ring-1 ring-line",
 };
 
-/** Availability tag, from offers.ts: "Available", "Pilot applications open", "Reservations open", "Discovery enquiries open" or "Coming soon". */
+/** Availability tag, from offers.ts: "Available", "Pilot applications open", "Reservations open", "Discovery enquiries open", "In validation" or "Coming soon". */
 export function AvailabilityBadge({ availability, className = "" }: { availability: Availability; className?: string }) {
   return (
     <span
@@ -65,6 +70,7 @@ export function OfferCard({
   const interest = o.availability !== "available";
   return (
     <div className={`card-tile min-w-0 ${ground === "snow" ? "bg-snow" : "bg-white"} p-7 sm:p-10 flex flex-col ${className}`}>
+      {o.partOf && <p className="text-[14px] font-semibold text-ink-2 mb-2">{partOfLine(o)}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <h3 className="headline text-[32px] md:text-[36px]">{o.name}</h3>
         <AvailabilityBadge availability={o.availability} />
@@ -99,7 +105,8 @@ export function OfferCard({
 /** One price table per group (Pricing page), or several groups in one table (`extra`, home page). A table from md up, stacked rows below. */
 export function PriceTable({ group, extra = [] }: { group: GroupId; extra?: GroupId[] }) {
   const ids = [group, ...extra];
-  const list = ids.flatMap((id) => offersIn(id));
+  const list = ids.flatMap((id) => rowsIn(id));
+  const summary = (o: Offer) => (o.partOf ? `${partOfLine(o)}. ${o.summary}` : o.summary);
   const name = ids.map((id) => groups.find((g) => g.id === id)?.name ?? id).join(" and ");
   const price = (o: Offer) => (
     <>
@@ -136,7 +143,7 @@ export function PriceTable({ group, extra = [] }: { group: GroupId; extra?: Grou
             <tr key={o.slug} className="border-b border-line last:border-b-0 align-top">
               <th scope="row" className="py-6 pr-6 font-normal">
                 <span className="block text-[19px] font-semibold tracking-[-0.015em] text-ink">{o.name}</span>
-                <span className="block text-[15px] text-ink-2 mt-1 leading-[1.45]">{o.summary}</span>
+                <span className="block text-[15px] text-ink-2 mt-1 leading-[1.45]">{summary(o)}</span>
               </th>
               <td className="py-6 pr-6">{price(o)}</td>
               <td className="py-6 pr-4">
@@ -156,7 +163,7 @@ export function PriceTable({ group, extra = [] }: { group: GroupId; extra?: Grou
               <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-ink">{o.name}</h3>
               <AvailabilityBadge availability={o.availability} />
             </div>
-            <p className="text-[15px] text-ink-2 mt-1 leading-[1.45]">{o.summary}</p>
+            <p className="text-[15px] text-ink-2 mt-1 leading-[1.45]">{summary(o)}</p>
             <div className="mt-3">{price(o)}</div>
             <div className="mt-3">
               <ChevLink href={contactHref(o.slug)}>{o.cta}</ChevLink>

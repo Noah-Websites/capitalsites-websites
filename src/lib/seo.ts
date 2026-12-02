@@ -4,7 +4,10 @@ export const SITE_URL = "https://www.capitalsites.ca";
 export const SITE_NAME = "CapitalSites";
 export const SLOGAN = "Better systems. Better business.";
 export const VALUE_PROPOSITION =
-  "Business automation and digital operations for small businesses: we help you manage customer enquiries, organize estimates, schedule appointments and connect your digital systems.";
+  "AI implementation, business automation and digital operations for small businesses: we help you manage customer enquiries, organize estimates, schedule appointments and connect your digital systems.";
+/** Page descriptions: AI first, with its status up front. */
+export const SITE_SUMMARY =
+  "AI implementation, business automation and digital operations for small businesses in Canada. AI Assistant Setup is in validation; website services are available now.";
 
 /** Per-page metadata: title, description, canonical URL, Open Graph and Twitter tags. */
 export function pageMeta({

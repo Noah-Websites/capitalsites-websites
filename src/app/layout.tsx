@@ -4,13 +4,13 @@ import "./globals.css";
 import LayoutShell from "@/components/LayoutShell";
 import Analytics from "@/components/Analytics";
 import AttributionCapture from "@/components/AttributionCapture";
-import { pageMeta, SITE_NAME, SITE_URL, SLOGAN, VALUE_PROPOSITION } from "@/lib/seo";
+import { pageMeta, SITE_NAME, SITE_SUMMARY, SITE_URL, SLOGAN } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-poppins" });
 
-const SITE_TITLE = "CapitalSites — Business automation and digital operations";
-const SITE_DESCRIPTION = `${VALUE_PROPOSITION} A small Canadian web studio.`;
+const SITE_TITLE = "CapitalSites — AI implementation, business automation and digital operations";
+const SITE_DESCRIPTION = `${SITE_SUMMARY} A small Canadian web studio.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
