@@ -87,7 +87,7 @@ const faqs = [
   },
   {
     q: `How is ${getOffer("care").name} different from the ${plan.name}?`,
-    a: `The ${plan.name} already includes hosting, maintenance and routine content updates for your website. ${getOffer("care").name} is for the operations systems we set up: forms, request lists, reminders and integrations. It covers health checks, fixing broken connections and small settings changes, within limits set out in your written scope. It isn't unlimited and it isn't 24/7.`,
+    a: `The ${plan.name} already includes hosting, maintenance and up to 30 minutes of minor content changes a month for your website. ${getOffer("care").name} is for the operations systems we set up: forms, request lists, reminders and integrations. It covers health checks, fixing broken connections and small settings changes, within limits set out in your written scope. It isn't unlimited and it isn't 24/7.`,
   },
   {
     q: "Do I need to provide content and photos?",
