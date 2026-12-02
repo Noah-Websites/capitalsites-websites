@@ -69,7 +69,7 @@ const faqs = [
   },
   {
     q: "What is the founding pilot?",
-    a: `${listNames(pilots.map((o) => o.name))} start with a founding pilot of up to three businesses. Apply through the contact form; applying doesn't commit you to anything. Installation starts only after the system passes its certification testing, so no payment is taken before then and no date is promised. Pilot customers get a check-in two weeks after handover.`,
+    a: `${listNames(pilots.map((o) => o.name))} start with a founding pilot of up to three businesses. Apply through the contact form; applying doesn't commit you to anything. Installation starts only after the system passes its certification testing, so no payment is taken before then and no date is promised.`,
   },
   {
     q: `What do ${badge("reservations")}, ${badge("discovery")} and ${badge("coming-soon")} mean?`,

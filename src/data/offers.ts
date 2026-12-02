@@ -68,7 +68,7 @@ export const UNSETTLED_TERMS = "Terms confirmed in your written scope before any
 
 const DEFAULT_PLACEHOLDER = "Tell us about your business and what you need";
 const ONE_TIME_SETUP_PAYMENT =
-  "50% after the written scope is signed, 50% on successful completion. No payment is taken before the service has passed our testing.";
+  "50% after the written scope is signed, 50% on successful completion. No payment is taken while this service isn't available.";
 
 export const offers: Offer[] = [
   {
@@ -324,7 +324,7 @@ export function paymentOf(o: Offer): string {
 /** Payment structure rules shown on Pricing (no legal terms beyond these). */
 export const PAYMENT_RULES = {
   oneTimeSetups:
-    "50% after the written scope is signed, 50% on successful completion. No payment is taken for any of them before it has passed our testing.",
+    "50% after the written scope is signed, 50% on successful completion. These services take no payment until they're available.",
   monthly: "Billed monthly in advance from the agreed start or launch.",
 };
 
