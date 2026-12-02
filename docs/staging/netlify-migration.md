@@ -88,7 +88,8 @@ Project configuration → General → Visitor access → Public was needed. B: s
 
 ### E. Later
 - [ ] Now: Gmail filter `from:submissions@formsubmit.co` → Never send it to Spam (the TEST emails landed in Spam).
-- [ ] After 48 stable hours: enable the `netlify.app` → www redirect in `netlify.toml` (one deploy).
+- [x] After 48 stable hours: enable the `netlify.app` → www redirect in `netlify.toml` (one deploy). Rule added in
+      `netlify.toml`; it takes effect with the next production deploy.
 - [ ] Optional, with a later deploy: pages send Netlify's 1-year HSTS instead of the 2-year value in
       `netlify.toml`, which only reaches redirects. Setting it in `next.config.ts` headers would restore 2 years.
 - [ ] Netlify → Domain management → HTTPS: turn on "Always use a secure connection" if shown (http → https
