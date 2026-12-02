@@ -4,7 +4,7 @@ export const SITE_URL = "https://www.capitalsites.ca";
 export const SITE_NAME = "CapitalSites";
 export const SLOGAN = "Better systems. Better business.";
 export const VALUE_PROPOSITION =
-  "We help contractors and home-service businesses manage customer enquiries, organize estimates, schedule appointments and connect their digital systems.";
+  "Business automation and digital operations for small businesses: we help you manage customer enquiries, organize estimates, schedule appointments and connect your digital systems.";
 
 /** Per-page metadata: title, description, canonical URL, Open Graph and Twitter tags. */
 export function pageMeta({

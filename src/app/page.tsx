@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Rise from "@/components/Rise";
 import Steps from "@/components/Steps";
-import { AvailabilityBadge } from "@/components/offers";
+import { AvailabilityBadge, PriceTable } from "@/components/offers";
 import { Check, ChevLink, Pill, MacBook, IPhone } from "@/components/ui";
 import {
   availabilityInfo,
@@ -9,6 +9,7 @@ import {
   CURRENCY_NOTE,
   firstYearNote,
   getOffer,
+  groups,
   priceFigure,
   priceNote,
   TERMS_NOTE,
@@ -19,10 +20,11 @@ import { pageMeta, VALUE_PROPOSITION } from "@/lib/seo";
 const fix = getOffer("fix");
 const estimates = getOffer("estimate-requests");
 const websites = [fix, getOffer("plan"), getOffer("premium")];
+const operations = groups.find((g) => g.id === "operations")!;
 
 export const metadata = pageMeta({
-  title: "CapitalSites — Digital operations for Canadian contractors",
-  description: `${VALUE_PROPOSITION} A small Canadian web studio for contractors and home-service businesses in Canada.`,
+  title: "CapitalSites — Business automation and digital operations",
+  description: `${VALUE_PROPOSITION} A small Canadian web studio, working with businesses across Canada.`,
   path: "/",
 });
 
@@ -100,7 +102,7 @@ export default function Home() {
       <section className="bg-white px-3 pt-24 md:pt-32 pb-3">
         <Rise className="text-center px-6">
           <h2 className="headline text-[40px] md:text-[56px]">Two ways to start.</h2>
-          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2">One is ready today. One is open for expressions of interest.</p>
+          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2">One is ready today. One is open for founding pilot applications.</p>
         </Rise>
         {/* Both cards share one row grid (subgrid), so title, badge, text, list, price and actions line up. */}
         <div className="mt-12 grid gap-3 md:grid-cols-2 md:grid-rows-[repeat(6,auto)] md:gap-y-0">
@@ -177,6 +179,26 @@ export default function Home() {
         <div className="text-center mt-4">
           <ChevLink href="/demo">Open the demo</ChevLink>
         </div>
+      </section>
+
+      {/* Every operations service and where it stands, so all eight services are reachable from the home page. */}
+      <section aria-labelledby="operations-title" className="bg-white px-3 md:px-6 py-24 md:py-32">
+        <Rise className="text-center px-6">
+          <h2 id="operations-title" className="headline text-[40px] md:text-[56px]">
+            {operations.title}
+          </h2>
+          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2">Where each service stands today.</p>
+        </Rise>
+        <Rise className="mt-12 max-w-[1024px] mx-auto card-tile bg-snow p-6 sm:p-8 md:p-10">
+          <p className="text-[17px] text-ink-2 leading-[1.45] max-w-[720px]">{operations.intro}</p>
+          <div className="mt-6">
+            <PriceTable group="operations" extra={["care"]} />
+          </div>
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+            <ChevLink href="/services#operations">How each service works</ChevLink>
+            <ChevLink href="/pricing">See all pricing</ChevLink>
+          </div>
+        </Rise>
       </section>
 
       {/* Websites */}

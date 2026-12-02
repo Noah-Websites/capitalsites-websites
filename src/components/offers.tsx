@@ -16,10 +16,12 @@ import {
 const badgeStyle: Record<Availability, string> = {
   available: "bg-ink text-white",
   pilot: "bg-red text-white",
+  reservations: "bg-red text-white",
+  discovery: "bg-white text-ink ring-1 ring-ink",
   "coming-soon": "bg-white text-ink-2 ring-1 ring-line",
 };
 
-/** Availability tag, from offers.ts: "Available", "Founding customer pilot" or "Not available yet". */
+/** Availability tag, from offers.ts: "Available", "Pilot applications open", "Reservations open", "Discovery enquiries open" or "Coming soon". */
 export function AvailabilityBadge({ availability, className = "" }: { availability: Availability; className?: string }) {
   return (
     <span
@@ -94,10 +96,11 @@ export function OfferCard({
   );
 }
 
-/** One price table per group (Pricing page). A table from md up, stacked rows below. */
-export function PriceTable({ group }: { group: GroupId }) {
-  const list = offersIn(group);
-  const name = groups.find((g) => g.id === group)?.name ?? group;
+/** One price table per group (Pricing page), or several groups in one table (`extra`, home page). A table from md up, stacked rows below. */
+export function PriceTable({ group, extra = [] }: { group: GroupId; extra?: GroupId[] }) {
+  const ids = [group, ...extra];
+  const list = ids.flatMap((id) => offersIn(id));
+  const name = ids.map((id) => groups.find((g) => g.id === id)?.name ?? id).join(" and ");
   const price = (o: Offer) => (
     <>
       <span className="block text-[21px] font-semibold tracking-[-0.015em] tabular text-ink">{priceFigure(o)}</span>
@@ -113,9 +116,9 @@ export function PriceTable({ group }: { group: GroupId }) {
       <table className="hidden md:table table-fixed w-full text-left border-collapse">
         <caption className="sr-only">{name} prices</caption>
         <colgroup>
-          <col className="w-[32%]" />
-          <col className="w-[28%]" />
-          <col className="w-[18%]" />
+          <col className="w-[30%]" />
+          <col className="w-[26%]" />
+          <col className="w-[22%]" />
           <col className="w-[22%]" />
         </colgroup>
         <thead>

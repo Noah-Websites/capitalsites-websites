@@ -9,7 +9,7 @@ import { pageMeta, SITE_NAME, SITE_URL, SLOGAN, VALUE_PROPOSITION } from "@/lib/
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-poppins" });
 
-const SITE_TITLE = "CapitalSites — Digital operations for Canadian contractors";
+const SITE_TITLE = "CapitalSites — Business automation and digital operations";
 const SITE_DESCRIPTION = `${VALUE_PROPOSITION} A small Canadian web studio.`;
 
 export const metadata: Metadata = {

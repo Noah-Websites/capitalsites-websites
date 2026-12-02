@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "About CapitalSites — a small Canadian web studio",
   description:
-    "CapitalSites is a small Canadian web studio helping contractors and home-service businesses in Canada with websites, estimate requests, bookings and the tools in between. We're new; the demo is fictional.",
+    "CapitalSites is a small Canadian web studio for business automation, digital operations and websites, helping small businesses in Canada with enquiries, estimates, bookings and the tools in between. We're new; the demo is fictional.",
   path: "/about",
 });
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
       <section className="tile tile-white text-center px-6 pt-20 md:pt-28 pb-16">
         <h1 className="display text-[48px] sm:text-[64px] md:text-[88px]">About CapitalSites.</h1>
         <p className="subhead text-[19px] md:text-[24px] mt-5 text-ink-2 max-w-[680px] mx-auto">
-          A small Canadian web studio for contractors and home-service businesses.
+          A small Canadian web studio for business automation, digital operations and websites.
         </p>
       </section>
 
@@ -29,9 +29,8 @@ export default function AboutPage() {
           <Rise className="tile tile-snow card-tile px-8 pt-14 pb-14 md:px-12 flex flex-col">
             <h2 className="headline text-[36px] md:text-[48px]">Hi, I&apos;m Noah.</h2>
             <p className="text-[17px] md:text-[19px] text-ink-2 mt-5 leading-[1.5]">
-              I&apos;m a Canadian developer. I started CapitalSites to help contractors and home-service businesses with
-              the digital side of the work: the website, the enquiries it brings in, the estimates that follow and the
-              tools in between.
+              I&apos;m a Canadian developer. I started CapitalSites to help small businesses with the digital side of the
+              work: the website, the enquiries it brings in, the estimates that follow and the tools in between.
             </p>
             <p className="text-[17px] md:text-[19px] text-ink-2 mt-4 leading-[1.5]">
               I build every project myself, working with businesses across Canada.

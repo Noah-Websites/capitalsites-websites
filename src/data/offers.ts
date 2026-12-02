@@ -7,7 +7,12 @@
  * All amounts are in Canadian dollars.
  */
 
-export type Availability = "available" | "pilot" | "coming-soon";
+/**
+ * available: buy now. pilot: founding pilot applications, subject to certification. reservations: reserve a
+ * setup, subject to successful testing. discovery: discovery enquiries; paid work only for validated
+ * connections. coming-soon: waitlist. Only "available" takes payment.
+ */
+export type Availability = "available" | "pilot" | "reservations" | "discovery" | "coming-soon";
 export type GroupId = "websites" | "operations" | "care";
 export type OfferSlug =
   | "fix"
@@ -63,7 +68,7 @@ export const UNSETTLED_TERMS = "Terms confirmed in your written scope before any
 
 const DEFAULT_PLACEHOLDER = "Tell us about your business and what you need";
 const ONE_TIME_SETUP_PAYMENT =
-  "50% after the written scope is signed, 50% on successful completion. No payment is taken while this service isn't available.";
+  "50% after the written scope is signed, 50% on successful completion. No payment is taken before the service has passed our testing.";
 
 export const offers: Offer[] = [
   {
@@ -144,15 +149,15 @@ export const offers: Offer[] = [
     ],
     price: { kind: "one-time", amount: 399 },
     payment: ONE_TIME_SETUP_PAYMENT,
-    contactLabel: "Estimate Request Setup (founding pilot, register interest)",
-    cta: "Register interest",
+    contactLabel: "Estimate Request Setup (pilot application)",
+    cta: "Apply for the pilot",
     placeholder: "What kind of work do you do, and how do estimate requests reach you today?",
   },
   {
     slug: "quote-follow-up",
     name: "Quote Follow-up",
     group: "operations",
-    availability: "coming-soon",
+    availability: "pilot",
     summary: "No quote goes quiet.",
     description:
       "A list of every quote you've sent and its status, with reminders to you on day 3 and day 7 so no quote goes quiet. Reminders go to you, not your customers.",
@@ -160,38 +165,38 @@ export const offers: Offer[] = [
     price: { kind: "one-time", amount: 299 },
     addOn: { amount: 199, to: "estimate-requests" },
     payment: ONE_TIME_SETUP_PAYMENT,
-    contactLabel: "Quote Follow-up (tell me when ready)",
-    cta: "Tell me when it's ready",
+    contactLabel: "Quote Follow-up (pilot application)",
+    cta: "Apply for the pilot",
     placeholder: "How do you send quotes today, and how do you keep track of them?",
   },
   {
     slug: "booking",
     name: "Online Booking",
     group: "operations",
-    availability: "coming-soon",
+    availability: "reservations",
     summary: "Customers book a visit in a tool you already have.",
     description:
       "We set up booking in a tool you already have or choose (for example your job-management software's booking feature or Google Calendar), with your hours, travel buffer and notice period. We don't host our own booking system.",
     includes: ["Booking in a tool you already have or choose", "Your hours, travel buffer and notice period", "No booking system hosted by us"],
     price: { kind: "one-time", amount: 299 },
     payment: ONE_TIME_SETUP_PAYMENT,
-    contactLabel: "Online Booking (tell me when ready)",
-    cta: "Tell me when it's ready",
+    contactLabel: "Online Booking (reservation)",
+    cta: "Reserve a setup",
     placeholder: "Which calendar or job software do you use, and how do customers book today?",
   },
   {
     slug: "integration",
     name: "Software Integration",
     group: "operations",
-    availability: "coming-soon",
+    availability: "discovery",
     summary: "Stop typing the same customer twice.",
     description:
       "Connect two tools you already use so the same customer isn't typed twice. One trigger, one direction, tested, with an alert if it stops working. Narrow scope; we confirm your tools are supported before quoting.",
     includes: ["One trigger, one direction", "Tested before handover", "An alert to you if it stops working"],
     price: { kind: "from", amount: 799, discovery: 149 },
     payment: ONE_TIME_SETUP_PAYMENT,
-    contactLabel: "Software Integration (tell me when ready)",
-    cta: "Tell me when it's ready",
+    contactLabel: "Software Integration (discovery enquiry)",
+    cta: "Ask about your tools",
     placeholder: "Which two tools would you like connected, and what should move between them?",
   },
   {
@@ -209,8 +214,8 @@ export const offers: Offer[] = [
     ],
     price: { kind: "monthly", monthly: 99 },
     payment: "Billed monthly in advance from the agreed start. No payment is taken while this service isn't available.",
-    contactLabel: "Digital Care (tell me when ready)",
-    cta: "Tell me when it's ready",
+    contactLabel: "Digital Care (waitlist)",
+    cta: "Join the waitlist",
     placeholder: "Which systems would you want looked after?",
   },
 ];
@@ -319,7 +324,7 @@ export function paymentOf(o: Offer): string {
 /** Payment structure rules shown on Pricing (no legal terms beyond these). */
 export const PAYMENT_RULES = {
   oneTimeSetups:
-    "50% after the written scope is signed, 50% on successful completion. These services take no payment until they're available.",
+    "50% after the written scope is signed, 50% on successful completion. No payment is taken for any of them before it has passed our testing.",
   monthly: "Billed monthly in advance from the agreed start or launch.",
 };
 
@@ -347,14 +352,24 @@ export const availabilityInfo: Record<Availability, { badge: string; status: str
     note: "",
   },
   pilot: {
-    badge: "Founding customer pilot",
-    status: "Founding customer pilot: register interest",
-    note: "Expressions of interest only: we're not taking paying customers for this yet. No payment is taken and no delivery date is promised.",
+    badge: "Pilot applications open",
+    status: "Founding pilot: applications open, subject to certification",
+    note: "We're accepting applications for up to three founding pilot customers. Installation starts only after the system passes its certification testing. No payment is taken before then, and no date is promised.",
+  },
+  reservations: {
+    badge: "Reservations open",
+    status: "Reservations open, subject to successful testing",
+    note: "Reserve a setup now. We confirm and schedule it only after our booking setup passes its testing. No payment is taken before then, and no date is promised.",
+  },
+  discovery: {
+    badge: "Discovery enquiries open",
+    status: "Discovery enquiries open",
+    note: "Tell us which tools you use. We quote paid work only for connections we've already validated; if yours isn't one of them, we'll say so.",
   },
   "coming-soon": {
-    badge: "Not available yet",
-    status: "Coming soon",
-    note: "Expressions of interest only: we're not taking paying customers for this yet. No payment is taken and no date is promised.",
+    badge: "Coming soon",
+    status: "Coming soon: join the waitlist",
+    note: "No payment is taken and no date is promised.",
   },
 };
 
@@ -372,13 +387,13 @@ export const groups: { id: GroupId; name: string; title: string; intro: string }
     name: "Digital Operations",
     title: "Digital Operations.",
     intro:
-      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Estimate Request Setup is a founding customer pilot open for expressions of interest; the rest are coming soon. We're not taking paying customers for any of them yet.",
+      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Estimate Request Setup and Quote Follow-up are open for founding pilot applications, Online Booking for reservations and Software Integration for discovery enquiries. None of them takes payment before it has passed our testing, and no date is promised.",
   },
   {
     id: "care",
     name: "Digital Care",
     title: "Digital Care.",
-    intro: "Ongoing care for the operations systems we set up, within limits agreed in writing. Coming soon.",
+    intro: "Ongoing care for the operations systems we set up, within limits agreed in writing. Coming soon: join the waitlist.",
   },
 ];
 

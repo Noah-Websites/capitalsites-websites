@@ -5,7 +5,7 @@ import { getOffer, priceFigure } from "@/data/offers";
 
 export const metadata = pageMeta({
   title: "Contact — CapitalSites",
-  description: `Tell us what you need: a ${priceFigure(getOffer("fix"))} Website Fix, a website, or early access to estimate request setup and the other digital operations services for contractors and home-service businesses in Canada.`,
+  description: `Tell us what you need: a ${priceFigure(getOffer("fix"))} Website Fix, a website, a founding pilot application, a booking setup reservation, a discovery enquiry or a place on the Digital Care waitlist. Business automation and digital operations for small businesses in Canada.`,
   path: "/contact",
 });
 

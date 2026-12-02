@@ -9,8 +9,8 @@ const fix = getOffer("fix");
 const group = (id: "websites" | "operations" | "care") => groups.find((g) => g.id === id)!;
 
 export const metadata = pageMeta({
-  title: "Services for contractors and home-service businesses — CapitalSites",
-  description: `Websites (Website Fix from ${priceFigure(fix)}, Website Plan, Premium Website), digital operations (estimate requests, quote follow-up, online booking, software integration) and Digital Care for contractors and home-service businesses in Canada.`,
+  title: "Services for small businesses — CapitalSites",
+  description: `Business automation and digital operations (estimate requests, quote follow-up, online booking, software integration), websites (Website Fix from ${priceFigure(fix)}, Website Plan, Premium Website) and Digital Care for small businesses in Canada.`,
   path: "/services",
 });
 
@@ -23,7 +23,7 @@ export default function ServicesPage() {
       <section className="tile tile-black on-dark text-center px-6 pt-20 md:pt-28 pb-20">
         <h1 className="display text-[48px] sm:text-[64px] md:text-[88px] text-white">What we set up.</h1>
         <p className="subhead text-[19px] md:text-[24px] mt-5 text-night-muted max-w-[680px] mx-auto">
-          Websites, digital operations and ongoing care for contractors and home-service businesses in Canada.
+          Business automation, digital operations, websites and ongoing care for small businesses in Canada.
         </p>
         <nav aria-label="Service groups" className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
           {groups.map((g) => (

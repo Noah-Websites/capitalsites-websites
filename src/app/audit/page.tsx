@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Free Website Audit — CapitalSites",
   description:
-    "A free manual audit of your current website for contractors and home-service businesses in Canada: speed, mobile, SEO basics, trust signals and conversion issues.",
+    "A free manual audit of your current website for small businesses in Canada: speed, mobile, SEO basics, trust signals and conversion issues.",
   path: "/audit",
 });
 

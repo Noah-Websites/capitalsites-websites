@@ -2,6 +2,7 @@ import Rise from "@/components/Rise";
 import { PriceTable } from "@/components/offers";
 import { ChevLink } from "@/components/ui";
 import {
+  availabilityInfo,
   CURRENCY_NOTE,
   getOffer,
   groups,
@@ -13,6 +14,7 @@ import {
   priceLine,
   TERMS_NOTE,
   UNSETTLED_TERMS,
+  type Availability,
 } from "@/data/offers";
 import { pageMeta } from "@/lib/seo";
 
@@ -22,12 +24,13 @@ const premium = getOffer("premium");
 const n = planNumbers();
 const unsettled = UNSETTLED_TERMS.charAt(0).toLowerCase() + UNSETTLED_TERMS.slice(1);
 const setupNames = offersIn("operations").map((o) => o.name);
-const comingSoon = [...offersIn("operations"), ...offersIn("care")].filter((o) => o.availability === "coming-soon");
 const listNames = (names: string[]) => `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+const pilots = offersIn("operations").filter((o) => o.availability === "pilot");
+const badge = (a: Availability) => `"${availabilityInfo[a].badge}"`;
 
 export const metadata = pageMeta({
   title: "Pricing — CapitalSites",
-  description: `${fix.name}: ${priceLine(fix)}. ${plan.name}: ${priceLine(plan)}. ${premium.name}: ${priceLine(premium)}. Digital operations for contractors and home-service businesses, with planned prices. ${CURRENCY_NOTE}`,
+  description: `${fix.name}: ${priceLine(fix)}. ${plan.name}: ${priceLine(plan)}. ${premium.name}: ${priceLine(premium)}. Business automation and digital operations for small businesses, with planned prices. ${CURRENCY_NOTE}`,
   path: "/pricing",
 });
 
@@ -65,12 +68,12 @@ const faqs = [
     a: `Hosting, domain renewal, security updates, uptime monitoring, monthly content changes (text, images, prices, hours), and email support. ${premium.name} also includes product updates and order troubleshooting.`,
   },
   {
-    q: "What is a founding customer pilot?",
-    a: `${getOffer("estimate-requests").name} is our first Digital Operations service. It's open for expressions of interest only: we're not taking paying customers for it yet. If you'd like to be among the first to use it, register interest. That doesn't commit you to anything: no payment is taken and no delivery date is promised yet.`,
+    q: "What is the founding pilot?",
+    a: `${listNames(pilots.map((o) => o.name))} start with a founding pilot of up to three businesses. Apply through the contact form; applying doesn't commit you to anything. Installation starts only after the system passes its certification testing, so no payment is taken before then and no date is promised. Pilot customers get a check-in two weeks after handover.`,
   },
   {
-    q: "What does \"Not available yet\" mean?",
-    a: `${listNames(comingSoon.map((o) => o.name))} aren't available yet, so we're accepting expressions of interest only, not paying customers. The prices shown are the planned introductory prices. Ask us to tell you when one is ready; no payment is taken and no date is promised.`,
+    q: `What do ${badge("reservations")}, ${badge("discovery")} and ${badge("coming-soon")} mean?`,
+    a: `${getOffer("booking").name}: reserve a setup now. We confirm and schedule it only after our booking setup passes its testing. ${getOffer("integration").name}: tell us which tools you use. We quote paid work only for connections we've already validated; if yours isn't one of them, we'll say so. ${getOffer("care").name} is coming soon: join the waitlist. Prices for services that aren't available yet are planned introductory prices. No payment is taken before a service has passed our testing, and no date is promised.`,
   },
   {
     q: "Do I own my accounts and data?",
@@ -100,7 +103,7 @@ export default function PricingPage() {
           <span className="text-red">Agreed in writing first.</span>
         </h1>
         <p className="subhead text-[19px] md:text-[24px] mt-5 text-night-muted max-w-[680px] mx-auto">
-          Prices in Canadian dollars for contractors and home-service businesses. {TERMS_NOTE}
+          Prices in Canadian dollars for small businesses. {TERMS_NOTE}
         </p>
       </section>
 
