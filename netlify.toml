@@ -18,13 +18,11 @@
   [headers.values]
     Strict-Transport-Security = "max-age=63072000"
 
-# AFTER the DNS cutover only (see docs/staging/netlify-migration.md, section 3E):
-# send the Netlify default address to the real domain so it never competes in search.
-# Replace SITE-NAME with the Netlify project name, uncomment, commit and deploy.
-# Deploy previews and branch deploys use other hostnames and are not affected.
-#
-# [[redirects]]
-#   from = "https://SITE-NAME.netlify.app/*"
-#   to = "https://www.capitalsites.ca/:splat"
-#   status = 301
-#   force = true
+# The DNS switch to Netlify is done and stable (docs/staging/netlify-migration.md), so the Netlify default
+# address now sends visitors to the real domain and never competes with it in search. Deploy previews, branch
+# deploys and deploy permalinks use other hostnames and are not affected.
+[[redirects]]
+  from = "https://capitalsites-websites.netlify.app/*"
+  to = "https://www.capitalsites.ca/:splat"
+  status = 301
+  force = true
