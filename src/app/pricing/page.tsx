@@ -31,8 +31,8 @@ const badge = (a: Availability) => `"${availabilityInfo[a].badge}"`;
 const ai = getService("ai-assistant");
 
 export const metadata = pageMeta({
-  title: "Pricing — CapitalSites",
-  description: `${fix.name}: ${priceLine(fix)}. ${plan.name}: ${priceLine(plan)}. ${premium.name}: ${priceLine(premium)}. AI implementation, business automation and digital operations for small businesses, with planned prices. ${CURRENCY_NOTE}`,
+  title: "Website Pricing: Ottawa & London, ON | CapitalSites",
+  description: `${fix.name}: ${priceFigure(fix)} CAD, paid after it works. ${plan.name}: ${priceLine(plan)}. ${premium.name}: ${priceLine(premium)}.`,
   path: "/pricing",
 });
 
@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: `Why is there a ${n.months}-month minimum?`,
-    a: `Instead of charging a big build fee upfront, we spread it over your first year. That's what lets us start at ${n.upfront} upfront.`,
+    a: `Instead of charging a big build fee upfront, we spread it over your first year. That's what lets us start at ${n.upfront} upfront and ${n.monthly}/month with a ${n.months}-month commitment.`,
   },
   {
     q: "Can I cancel?",

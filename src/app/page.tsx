@@ -4,27 +4,28 @@ import Steps from "@/components/Steps";
 import { AvailabilityBadge, PriceTable } from "@/components/offers";
 import { Check, ChevLink, Pill, MacBook, IPhone } from "@/components/ui";
 import {
-  availabilityInfo,
   contactHref,
   CURRENCY_NOTE,
   firstYearNote,
   getOffer,
   groups,
+  planNumbers,
   priceFigure,
   priceNote,
   TERMS_NOTE,
   type Offer,
 } from "@/data/offers";
-import { pageMeta, SITE_SUMMARY, VALUE_PROPOSITION } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 
 const fix = getOffer("fix");
-const estimates = getOffer("estimate-requests");
+const plan = getOffer("plan");
+const n = planNumbers();
 const websites = [fix, getOffer("plan"), getOffer("premium")];
 const operations = groups.find((g) => g.id === "operations")!;
 
 export const metadata = pageMeta({
-  title: "CapitalSites — AI implementation, business automation and digital operations",
-  description: `${SITE_SUMMARY} A small Canadian web studio.`,
+  title: "Websites for Contractors in Ottawa & London | CapitalSites",
+  description: `Websites and website fixes for contractors and small businesses in Ottawa and London, Ontario. Fix one problem for ${priceFigure(fix)} CAD and pay only after it works.`,
   path: "/",
 });
 
@@ -50,9 +51,9 @@ const featured: { offer: Offer; secondary: { href: string; label: string }; note
     note: "Examples: a booking button, a contact form or a phone link. No charge if we can't fix it.",
   },
   {
-    offer: estimates,
-    secondary: { href: "/demo", label: "See it in the demo" },
-    note: availabilityInfo[estimates.availability].note,
+    offer: plan,
+    secondary: { href: "/pricing", label: "See plan pricing" },
+    note: plan.description,
   },
 ];
 
@@ -73,7 +74,11 @@ export default function Home() {
             <br />
             Better business.
           </h1>
-          <p className="subhead text-[19px] md:text-[24px] mt-6 text-white max-w-[760px] mx-auto">{VALUE_PROPOSITION}</p>
+          <p className="subhead text-[19px] md:text-[24px] mt-6 text-white max-w-[760px] mx-auto">
+            Fix one website problem for {priceFigure(fix)} CAD and pay only after it works, or get a new website for{" "}
+            {n.upfront} upfront and {n.monthly}/month with a {n.months}-month commitment. Serving contractors and small
+            businesses in Ottawa, London, Ontario and across Canada remotely.
+          </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Pill href="/demo" variant="white">
               Try the operations demo
@@ -112,7 +117,7 @@ export default function Home() {
       <section className="bg-white px-3 pt-24 md:pt-32 pb-3">
         <Rise className="text-center px-6">
           <h2 className="headline text-[40px] md:text-[56px]">Two ways to start.</h2>
-          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2">One is ready today. One is open for founding pilot applications.</p>
+          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2">Both are available today.</p>
         </Rise>
         {/* Both cards share one row grid (subgrid), so title, badge, text, list, price and actions line up. */}
         <div className="mt-12 grid gap-3 md:grid-cols-2 md:grid-rows-[repeat(6,auto)] md:gap-y-0">
@@ -136,7 +141,10 @@ export default function Home() {
               </ul>
               <div className="mt-10 md:self-end">
                 <p className="display tabular text-[60px] sm:text-[72px] leading-none text-ink">{priceFigure(o)}</p>
-                <p className="text-[15px] text-ink-2 mt-2">{priceNote(o)}</p>
+                <p className="text-[15px] text-ink-2 mt-2">
+                  {priceNote(o)}
+                  {o.slug === "plan" && ` (${firstYearNote()})`}
+                </p>
               </div>
               <div>
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -214,7 +222,7 @@ export default function Home() {
       {/* Websites */}
       <section className="tile tile-snow pt-24 md:pt-32 text-center">
         <Rise className="px-6">
-          <h2 className="headline text-[40px] md:text-[56px]">Websites, too.</h2>
+          <h2 className="headline text-[40px] md:text-[56px]">Websites for contractors and small businesses.</h2>
           <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2 max-w-[680px] mx-auto">
             A website that works on a phone and gets every enquiry to you.
           </p>

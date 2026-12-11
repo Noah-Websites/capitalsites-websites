@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import ContactForm, { ContactFromParams } from "@/components/ContactForm";
 import { pageMeta } from "@/lib/seo";
-import { getOffer, priceFigure } from "@/data/offers";
 
 export const metadata = pageMeta({
-  title: "Contact — CapitalSites",
-  description: `Tell us what you need: a ${priceFigure(getOffer("fix"))} Website Fix, a website, a founding pilot application, a booking setup reservation, a discovery enquiry, an AI Assistant Setup enquiry (in validation) or a place on the Digital Care waitlist. AI implementation, business automation and digital operations for small businesses in Canada.`,
+  title: "Contact CapitalSites | Websites in Ottawa & London, ON",
+  description:
+    "Email CapitalSites about a website fix or a new website for your business in Ottawa, London, Ontario or anywhere in Canada.",
   path: "/contact",
 });
 
