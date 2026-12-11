@@ -45,7 +45,7 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
       <div className="pt-2">
         <h1 className="display text-[48px] md:text-[72px]">Let&apos;s talk.</h1>
         <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 max-w-[440px]">
-          Tell us what you need and we will get back to you within 24 hours. No website yet? That&apos;s fine, just leave
+          Tell us what you need and we will get back to you by email. No website yet? That&apos;s fine, just leave
           the website field blank.
         </p>
         <p
@@ -135,6 +135,12 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
                   {offer.summary}
                   {interestOnly ? ` ${availabilityInfo[offer.availability].note}` : ""}
                 </p>
+                {/* Website Fix's published pay-after-it-works terms, shown where the visitor decides to enquire. */}
+                {offer.slug === "fix" && offer.payment && (
+                  <p className="text-[14px] text-ink mt-1.5 leading-[1.45]" data-testid="service-payment">
+                    {offer.payment}
+                  </p>
+                )}
               </>
             )}
             {picked && !offer && (

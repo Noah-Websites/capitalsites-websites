@@ -5,9 +5,9 @@ import { contactHref } from "@/data/offers";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "About CapitalSites — a small Canadian web studio",
+  title: "About CapitalSites | Websites for Ontario Small Businesses",
   description:
-    "CapitalSites is a small Canadian web studio for AI implementation, business automation, digital operations and websites, helping small businesses in Canada with enquiries, estimates, bookings and the tools in between. AI Assistant Setup is in validation. We're new; the demo is fictional.",
+    "CapitalSites is a small Canadian web studio building and fixing websites for contractors and small businesses in Ottawa, London, Ontario and across Canada.",
   path: "/about",
 });
 
@@ -63,7 +63,7 @@ export default function AboutPage() {
             <Steps />
           </Rise>
           <p className="mt-12 text-center text-[17px] md:text-[19px] text-ink leading-[1.5] font-medium max-w-[620px] mx-auto">
-            AI Assistant Setup, now in validation, configures an AI assistant in your own account: nothing is sent
+            AI Assistant Setup configures an AI assistant in your own account: nothing is sent
             automatically, and no customer information goes to the AI service without your authorization and agreed
             safeguards. Estimate
             Request Setup, Quote Follow-up, Online Booking, Digital Care and the connections we set up between your tools

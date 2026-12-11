@@ -76,6 +76,8 @@ export const UNSETTLED_TERMS = "Terms confirmed in your written scope before any
 const DEFAULT_PLACEHOLDER = "Tell us about your business and what you need";
 const ONE_TIME_SETUP_PAYMENT =
   "50% after the written scope is signed, 50% on successful completion. No payment is taken while this service isn't available.";
+/** The same terms for a setup that is available now. */
+const AVAILABLE_SETUP_PAYMENT = "50% after the written scope is signed, 50% on successful completion.";
 
 export const offers: Offer[] = [
   {
@@ -187,15 +189,15 @@ export const offers: Offer[] = [
     slug: "booking",
     name: "Online Booking",
     group: "operations",
-    availability: "reservations",
-    summary: "Customers book a visit in a tool you already have.",
+    availability: "available",
+    summary: "Customers book a visit in your own Google Calendar.",
     description:
-      "We set up booking in a tool you already have or choose (for example your job-management software's booking feature or Google Calendar), with your hours, travel buffer and notice period. We don't host our own booking system.",
-    includes: ["Booking in a tool you already have or choose", "Your hours, travel buffer and notice period", "No booking system hosted by us"],
+      "We set up booking in Google Calendar appointment schedules, in your own Google account, with your hours, travel buffer, notice period and holiday closures. A free Google account includes one booking page and confirmation emails; automatic reminders need a paid Google plan. Other booking tools on request, once we've tested them. We don't host our own booking system. First setups from December 23, subject to confirmed availability.",
+    includes: ["Booking in Google Calendar, in your own Google account", "Your hours, travel buffer, notice period and holiday closures", "No booking system hosted by us"],
     price: { kind: "one-time", amount: 299 },
-    payment: ONE_TIME_SETUP_PAYMENT,
-    contactLabel: "Online Booking (reservation)",
-    cta: "Reserve a setup",
+    payment: AVAILABLE_SETUP_PAYMENT,
+    contactLabel: "Online Booking",
+    cta: "Set up online booking",
     placeholder: "Which calendar or job software do you use, and how do customers book today?",
   },
   {
@@ -241,18 +243,18 @@ export const subServices: Offer[] = [
     name: "AI Assistant Setup",
     group: "operations",
     partOf: "integration",
-    availability: "validation",
+    availability: "available",
     summary: "An AI assistant set up for your business, in your own account.",
     description:
-      "We configure an AI assistant for your business in your own account, with customized instructions, practical workflows and an organized knowledge pack about your business, then test it with you, train you and hand it over. Nothing is sent automatically, and no customer information goes to the AI service without your authorization and agreed safeguards. You pay any AI subscription directly; supported platforms (for example ChatGPT or Gemini) are confirmed during validation. Complex AI integrations are quoted separately.",
+      "We configure an AI assistant for your business in your own account, with customized instructions, practical workflows and an organized knowledge pack about your business, then test it with you, train you and hand it over. Nothing is sent automatically, and no customer information goes to the AI service without your authorization and agreed safeguards. You pay any AI subscription directly. We set it up on Gemini, in your own Google account. It drafts; you review and send every message. Don't paste customers' personal details into it: Google may keep chats and have them reviewed. Complex AI integrations are quoted separately. First setups from December 23, subject to confirmed availability.",
     includes: [
       "An AI assistant configured for your business, in your own account",
       "Customized instructions, practical workflows and an organized business knowledge pack",
       "Testing, training and handover",
     ],
     price: { kind: "one-time", amount: 399 },
-    payment: ONE_TIME_SETUP_PAYMENT,
-    contactLabel: "AI Assistant Setup (in validation)",
+    payment: AVAILABLE_SETUP_PAYMENT,
+    contactLabel: "AI Assistant Setup",
     cta: "Ask about AI Assistant Setup",
     placeholder: "What would you like an AI assistant to help with, and which AI tools do you use today?",
   },
@@ -433,7 +435,7 @@ export const groups: { id: GroupId; name: string; title: string; intro: string }
     name: "Digital Operations",
     title: "Digital Operations.",
     intro:
-      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Estimate Request Setup and Quote Follow-up are open for founding pilot applications, Online Booking for reservations and Software Integration for discovery enquiries; its AI Assistant Setup is in validation. None of them takes payment before it has passed our testing, and no date is promised.",
+      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Online Booking and AI Assistant Setup are available now, with first setups from December 23, subject to confirmed availability. Estimate Request Setup and Quote Follow-up are open for founding pilot applications, and Software Integration for discovery enquiries; none of these takes payment before it has passed our testing, and no date is promised.",
   },
   {
     id: "care",

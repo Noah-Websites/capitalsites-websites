@@ -44,7 +44,7 @@ function DemoBanner() {
 /* ---- Announcement Bar ---- */
 function AnnouncementBar() {
   return (
-    <div className="fixed top-8 left-0 right-0 z-[55] h-10 flex items-center justify-center bg-[#1a1a1a] text-center text-xs text-white/40 tracking-wide sm:tracking-widest uppercase whitespace-nowrap overflow-hidden px-3">
+    <div className="fixed top-8 left-0 right-0 z-[55] h-10 flex items-center justify-center bg-[#1a1a1a] text-center text-xs text-white/55 tracking-wide sm:tracking-widest uppercase whitespace-nowrap overflow-hidden px-3">
       <span className="text-white/80">Demo store: checkout is disabled</span><span className="hidden sm:inline"> &nbsp;·&nbsp; Free shipping on orders over $150</span>
     </div>
   );
@@ -129,7 +129,7 @@ function Hero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(120,80,200,0.04),transparent_60%)]" />
       <div className="relative max-w-6xl mx-auto px-6 w-full text-center">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
-          <span className="text-purple-400/60 text-sm font-medium tracking-[0.3em] uppercase mb-6 block">
+          <span className="text-purple-400/85 text-sm font-medium tracking-[0.3em] uppercase mb-6 block">
             The Latest Collection
           </span>
           <h1 className="text-5xl md:text-8xl font-bold text-white leading-[1.05] tracking-tight">
@@ -170,7 +170,7 @@ function Shop() {
       <div className="max-w-6xl mx-auto">
         <motion.div className="flex items-end justify-between mb-12" {...fadeUp}>
           <div>
-            <span className="text-purple-400/60 text-sm font-medium tracking-[0.2em] uppercase">Shop</span>
+            <span className="text-purple-400/85 text-sm font-medium tracking-[0.2em] uppercase">Shop</span>
             <h2 className="text-3xl md:text-4xl font-bold text-white mt-2">Featured Pieces</h2>
           </div>
           <a href="#shop" className="text-sm text-white/55 hover:text-white transition-colors tracking-wide hidden md:block">
@@ -239,7 +239,7 @@ function Collections() {
     <section id="collections" className="py-24 px-6 bg-[#080808] scroll-mt-36">
       <div className="max-w-6xl mx-auto">
         <motion.div className="text-center mb-16" {...fadeUp}>
-          <span className="text-purple-400/60 text-sm font-medium tracking-[0.2em] uppercase">Collections</span>
+          <span className="text-purple-400/85 text-sm font-medium tracking-[0.2em] uppercase">Collections</span>
           <h2 className="text-3xl md:text-4xl font-bold text-white mt-2">Shop by Collection</h2>
         </motion.div>
         <div className="grid md:grid-cols-3 gap-4">
@@ -284,7 +284,7 @@ function Lookbook() {
     <section id="lookbook" className="py-24 px-6 bg-[#0a0a0a] scroll-mt-36">
       <div className="max-w-6xl mx-auto">
         <motion.div className="text-center mb-16" {...fadeUp}>
-          <span className="text-purple-400/60 text-sm font-medium tracking-[0.2em] uppercase">Lookbook</span>
+          <span className="text-purple-400/85 text-sm font-medium tracking-[0.2em] uppercase">Lookbook</span>
           <h2 className="text-3xl md:text-4xl font-bold text-white mt-2">Current Campaign</h2>
           <p className="text-white/55 mt-3">Shot on location in Centretown, Ottawa</p>
         </motion.div>
@@ -349,7 +349,7 @@ function Story() {
     <section id="story" className="py-28 px-6 bg-[#080808] scroll-mt-36">
       <div className="max-w-4xl mx-auto text-center">
         <motion.div {...fadeUp}>
-          <span className="text-purple-400/60 text-sm font-medium tracking-[0.3em] uppercase mb-6 block">Our Story</span>
+          <span className="text-purple-400/85 text-sm font-medium tracking-[0.3em] uppercase mb-6 block">Our Story</span>
           <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-8">
             Born in Ottawa.<br />Worn Everywhere.
           </h2>
@@ -398,7 +398,7 @@ function Sustainability() {
     <section className="py-24 px-6 bg-[#0a0a0a]">
       <div className="max-w-6xl mx-auto">
         <motion.div className="text-center mb-16" {...fadeUp}>
-          <span className="text-purple-400/60 text-sm font-medium tracking-[0.2em] uppercase">Sustainability</span>
+          <span className="text-purple-400/85 text-sm font-medium tracking-[0.2em] uppercase">Sustainability</span>
           <h2 className="text-3xl md:text-4xl font-bold text-white mt-2">Fashion With Purpose</h2>
         </motion.div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -431,7 +431,7 @@ function Newsletter() {
   return (
     <section className="py-24 px-6 bg-[#080808]">
       <motion.div {...fadeUp} className="max-w-xl mx-auto text-center">
-        <span className="text-purple-400/60 text-sm font-medium tracking-[0.2em] uppercase">Newsletter</span>
+        <span className="text-purple-400/85 text-sm font-medium tracking-[0.2em] uppercase">Newsletter</span>
         <h2 className="text-2xl md:text-3xl font-bold text-white mt-3 mb-3">Stay in the Loop</h2>
         <p className="text-white/60 text-sm mb-8">Early access to new drops, exclusive offers, and style inspiration. No spam, unsubscribe anytime.</p>
         <form onSubmit={(e) => e.preventDefault()} className="flex flex-col sm:flex-row gap-3">
@@ -462,7 +462,7 @@ function Reviews() {
     <section className="py-24 px-6 bg-[#0a0a0a]">
       <div className="max-w-6xl mx-auto">
         <motion.div className="text-center mb-16" {...fadeUp}>
-          <span className="text-purple-400/60 text-sm font-medium tracking-[0.2em] uppercase">Reviews</span>
+          <span className="text-purple-400/85 text-sm font-medium tracking-[0.2em] uppercase">Reviews</span>
           <h2 className="text-3xl md:text-4xl font-bold text-white mt-2">What People Are Saying</h2>
         </motion.div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -508,7 +508,7 @@ function FAQ() {
     <section className="py-24 px-6 bg-[#080808]">
       <div className="max-w-2xl mx-auto">
         <motion.div className="text-center mb-12" {...fadeUp}>
-          <span className="text-purple-400/60 text-sm font-medium tracking-[0.2em] uppercase">FAQ</span>
+          <span className="text-purple-400/85 text-sm font-medium tracking-[0.2em] uppercase">FAQ</span>
           <h2 className="text-3xl font-bold text-white mt-2">Common Questions</h2>
         </motion.div>
         <motion.div {...fadeUp} className="space-y-4">

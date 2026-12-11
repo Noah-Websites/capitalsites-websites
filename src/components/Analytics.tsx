@@ -118,7 +118,9 @@ export default function Analytics() {
     <div
       role="region"
       aria-label="Analytics choice"
-      className="fixed z-[70] inset-x-4 bottom-4 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[400px]"
+      // bottom-20 keeps both buttons clear of the "Powered by Netlify" badge that Netlify injects at the bottom
+      // right (64 px tall, always on top); at bottom-4/bottom-6 it covered the lower half of "Don't allow".
+      className="fixed z-[70] inset-x-4 bottom-20 sm:inset-x-auto sm:right-6 sm:bottom-20 sm:w-[400px]"
     >
       <div className="bg-white ring-1 ring-line rounded-[28px] p-5 sm:p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)]">
         <p className="text-[14px] leading-[1.5] text-ink-2">

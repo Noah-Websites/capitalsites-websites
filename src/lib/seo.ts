@@ -7,7 +7,7 @@ export const VALUE_PROPOSITION =
   "AI implementation, business automation and digital operations for small businesses: we help you manage customer enquiries, organize estimates, schedule appointments and connect your digital systems.";
 /** Page descriptions: AI first, with its status up front. */
 export const SITE_SUMMARY =
-  "AI implementation, business automation and digital operations for small businesses in Canada. AI Assistant Setup is in validation; website services are available now.";
+  "AI implementation, business automation and digital operations for small businesses in Canada. AI Assistant Setup, Online Booking and website services are available now.";
 
 /** Per-page metadata: title, description, canonical URL, Open Graph and Twitter tags. */
 export function pageMeta({

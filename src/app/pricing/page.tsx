@@ -31,8 +31,8 @@ const badge = (a: Availability) => `"${availabilityInfo[a].badge}"`;
 const ai = getService("ai-assistant");
 
 export const metadata = pageMeta({
-  title: "Pricing — CapitalSites",
-  description: `${fix.name}: ${priceLine(fix)}. ${plan.name}: ${priceLine(plan)}. ${premium.name}: ${priceLine(premium)}. AI implementation, business automation and digital operations for small businesses, with planned prices. ${CURRENCY_NOTE}`,
+  title: "Website Pricing: Ottawa & London, ON | CapitalSites",
+  description: `${fix.name}: ${priceFigure(fix)} CAD, paid after it works. ${plan.name}: ${priceLine(plan)}. ${premium.name}: ${priceLine(premium)}.`,
   path: "/pricing",
 });
 
@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: `Why is there a ${n.months}-month minimum?`,
-    a: `Instead of charging a big build fee upfront, we spread it over your first year. That's what lets us start at ${n.upfront} upfront.`,
+    a: `Instead of charging a big build fee upfront, we spread it over your first year. That's what lets us start at ${n.upfront} upfront and ${n.monthly}/month with a ${n.months}-month commitment.`,
   },
   {
     q: "Can I cancel?",
@@ -74,12 +74,12 @@ const faqs = [
     a: `${listNames(pilots.map((o) => o.name))} start with a founding pilot of up to three businesses. Apply through the contact form; applying doesn't commit you to anything. Installation starts only after the system passes its certification testing, so no payment is taken before then and no date is promised. Pilot customers get a check-in two weeks after handover.`,
   },
   {
-    q: `What do ${badge("reservations")}, ${badge("discovery")} and ${badge("coming-soon")} mean?`,
-    a: `${getOffer("booking").name}: reserve a setup now. We confirm and schedule it only after our booking setup passes its testing. ${getOffer("integration").name}: tell us which tools you use. We quote paid work only for connections we've already validated; if yours isn't one of them, we'll say so. ${getOffer("care").name} is coming soon: join the waitlist. Prices for services that aren't available yet are planned introductory prices. No payment is taken before a service has passed our testing, and no date is promised.`,
+    q: `What do ${badge("discovery")} and ${badge("coming-soon")} mean?`,
+    a: `${getOffer("integration").name}: tell us which tools you use. We quote paid work only for connections we've already validated; if yours isn't one of them, we'll say so. ${getOffer("care").name} is coming soon: join the waitlist. Prices for services that aren't available yet are planned introductory prices. No payment is taken before a service has passed our testing, and no date is promised.`,
   },
   {
     q: `What is ${ai.name}?`,
-    a: `Part of ${getOffer("integration").name}: we configure an AI assistant for your business in your own account, with customized instructions, practical workflows and an organized knowledge pack, then test it with you, train you and hand it over. It's in validation: enquiries are open, no payment is taken until it's validated, and no date is promised. Nothing is sent automatically, and no customer information goes to the AI service without your authorization and agreed safeguards. You pay any AI subscription directly; complex AI integrations are quoted separately.`,
+    a: `Part of ${getOffer("integration").name}: we configure an AI assistant for your business in your own account, with customized instructions, practical workflows and an organized knowledge pack, then test it with you, train you and hand it over. It's available now, set up on Gemini, in your own Google account; setups are booked after a short call, with the first from December 23, subject to confirmed availability. Nothing is sent automatically, and no customer information goes to the AI service without your authorization and agreed safeguards. Don't paste customers' personal details into it: Google may keep chats and have them reviewed. You pay any AI subscription directly; complex AI integrations are quoted separately.`,
   },
   {
     q: "Do I own my accounts and data?",
