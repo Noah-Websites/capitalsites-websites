@@ -4,9 +4,9 @@ import { contactHref } from "@/data/offers";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Free Website Audit — CapitalSites",
+  title: "Free Website Audit for Small Businesses | CapitalSites",
   description:
-    "A free manual audit of your current website for small businesses in Canada: speed, mobile, SEO basics, trust signals and conversion issues.",
+    "Request a free manual audit of your small business website from CapitalSites. For businesses in Ottawa, London, Ontario and across Canada.",
   path: "/audit",
 });
 
@@ -19,7 +19,7 @@ export default function AuditPage() {
         <div className="pt-2">
           <h1 className="display text-[48px] md:text-[72px]">Free manual website audit.</h1>
           <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 max-w-[480px]">
-            Send us your URL and we&apos;ll email you a detailed audit within 24 hours.
+            Send us your URL and we&apos;ll email you a detailed audit.
           </p>
           <h2 className="text-[17px] font-semibold mt-10">What the audit covers</h2>
           <ul className="mt-4 space-y-3">
@@ -61,7 +61,7 @@ export default function AuditPage() {
             Request free audit
           </button>
           <p className="text-center text-[13px] text-ink-2">
-            Delivered within 24 hours. No obligation.
+            Delivered by email. No obligation.
           </p>
           <p className="text-center text-[13px] text-ink-2">
             <Link href={contactHref("plan")} className="text-ink underline underline-offset-3 hover:text-red">

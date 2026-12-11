@@ -2,15 +2,16 @@ import Rise from "@/components/Rise";
 import FixTerms from "@/components/FixTerms";
 import { AvailabilityBadge, OfferCard } from "@/components/offers";
 import { Pill, ChevLink, IPhone } from "@/components/ui";
-import { contactHref, getOffer, groups, offersIn, priceFigure, priceNote, rowsIn, TERMS_NOTE } from "@/data/offers";
+import { contactHref, getOffer, groups, offersIn, planNumbers, priceFigure, priceNote, rowsIn, TERMS_NOTE } from "@/data/offers";
 import { pageMeta } from "@/lib/seo";
 
 const fix = getOffer("fix");
+const planN = planNumbers();
 const group = (id: "websites" | "operations" | "care") => groups.find((g) => g.id === id)!;
 
 export const metadata = pageMeta({
-  title: "Services for small businesses — CapitalSites",
-  description: `AI implementation (AI Assistant Setup, in validation), business automation and digital operations (estimate requests, quote follow-up, online booking, software integration), websites (Website Fix from ${priceFigure(fix)}, Website Plan, Premium Website) and Digital Care for small businesses in Canada.`,
+  title: "Website Services in Ottawa & London, ON | CapitalSites",
+  description: `Website Fix (${priceFigure(fix)}, pay after it works) and Website Plan (${planN.upfront} upfront, ${planN.monthly}/mo, ${planN.months}-month term) for contractors and small businesses in Ottawa and London.`,
   path: "/services",
 });
 
@@ -21,7 +22,7 @@ export default function ServicesPage() {
   return (
     <>
       <section className="tile tile-black on-dark text-center px-6 pt-20 md:pt-28 pb-20">
-        <h1 className="display text-[48px] sm:text-[64px] md:text-[88px] text-white">What we set up.</h1>
+        <h1 className="display text-[48px] sm:text-[64px] md:text-[88px] text-white">Services for contractors and small businesses.</h1>
         <p className="subhead text-[19px] md:text-[24px] mt-5 text-night-muted max-w-[680px] mx-auto">
           AI implementation, business automation, digital operations, websites and ongoing care for small businesses
           in Canada.

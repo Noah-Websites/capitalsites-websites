@@ -5,9 +5,9 @@ import { contactHref } from "@/data/offers";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "About CapitalSites — a small Canadian web studio",
+  title: "About CapitalSites | Websites for Ontario Small Businesses",
   description:
-    "CapitalSites is a small Canadian web studio for AI implementation, business automation, digital operations and websites, helping small businesses in Canada with enquiries, estimates, bookings and the tools in between. AI Assistant Setup is in validation. We're new; the demo is fictional.",
+    "CapitalSites is a small Canadian web studio building and fixing websites for contractors and small businesses in Ottawa, London, Ontario and across Canada.",
   path: "/about",
 });
 
