@@ -5,13 +5,13 @@ import LayoutShell from "@/components/LayoutShell";
 import Analytics from "@/components/Analytics";
 import AttributionCapture from "@/components/AttributionCapture";
 import { pageMeta, SITE_URL } from "@/lib/seo";
+import { getOffer, priceFigure } from "@/data/offers";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-poppins" });
 
 const SITE_TITLE = "Websites for Contractors in Ottawa & London | CapitalSites";
-const SITE_DESCRIPTION =
-  "Websites and website fixes for contractors and small businesses in Ottawa and London, Ontario. Fix one problem for $149 CAD and pay only after it works.";
+const SITE_DESCRIPTION = `Websites and website fixes for contractors and small businesses in Ottawa and London, Ontario. Fix one problem for ${priceFigure(getOffer("fix"))} CAD and pay only after it works.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
