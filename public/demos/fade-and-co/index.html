@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fade &amp; Co. barbershop concept website | CapitalSites demonstration</title>
+<meta name="description" content="A concept website for a fictional barbershop in Kensington, Calgary, built by CapitalSites to show a Website Plan build: price board, hours, and an online booking request.">
+<link rel="canonical" href="https://www.capitalsites.ca/demos/fade-and-co/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fade &amp; Co. barbershop concept website by CapitalSites">
+<meta property="og:description" content="Demonstration project for a fictional Calgary barbershop. Not a real business.">
+<meta property="og:url" content="https://www.capitalsites.ca/demos/fade-and-co/index.html">
+<meta property="og:image" content="https://www.capitalsites.ca/demos/fade-and-co/assets/img/shop-1600.webp">
+<meta name="theme-color" content="#173a2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23173a2c'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='18' text-anchor='middle' fill='%23d8b65a'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bigshouldersdisplay-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/shop-800.webp" imagesrcset="assets/img/shop-800.webp 800w, assets/img/shop-1600.webp 1600w" imagesizes="(min-width: 900px) 55vw, 100vw" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Fade & Co. barbershop concept website","description":"Demonstration website for a fictional barbershop. Built by CapitalSites to show what a Website Plan build includes. Fade & Co. is not a real business.","url":"https://www.capitalsites.ca/demos/fade-and-co/index.html","inLanguage":"en-CA","isPartOf":{"@type":"WebSite","name":"CapitalSites","url":"https://www.capitalsites.ca/"},"creator":{"@type":"Organization","name":"CapitalSites","url":"https://www.capitalsites.ca/"}}
+</script>
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url(assets/fonts/bigshouldersdisplay-latin.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/publicsans-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--green:#173a2c;--green-2:#1f4a39;--brass:#d8b65a;--brass-deep:#c9a042;--tile:#eef0ec;--ink:#121614;--muted:#4a524d;--rule:#c9cfc9;
+--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--tile);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass-deep);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:var(--tile);padding:.75rem 1rem;z-index:10}
+.skip:focus{top:1rem}
+.wrap{width:min(100% - 2.5rem,72rem);margin-inline:auto}
+.demo{background:var(--ink);color:#eef0ec;font-size:.875rem;line-height:1.45;padding:.6rem 0}
+.demo p{margin:0}
+.demo a{color:var(--brass);font-weight:600}
+header.top{background:var(--green);color:var(--tile)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:.25rem 1rem;min-height:4.25rem;flex-wrap:wrap;padding-block:.5rem}
+.top .short{display:none}
+@media (max-width:599px){.top nav{width:100%}.top nav ul{justify-content:space-between}.top nav a{padding:0 .4rem}.top .long{display:none}.top .short{display:inline}.top nav li:first-child a{padding-left:0}.top nav li:last-child a{padding-right:0}}
+.mark{font:800 1.75rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--brass);text-decoration:none}
+.top nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .7rem;text-decoration:none;font-weight:600;font-size:1rem}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.top .call{color:var(--brass)}
+/* hero: the window sign */
+.sign{background:var(--green);color:var(--tile)}
+.sign .wrap{display:grid;gap:2rem;padding-block:2.5rem 0}
+.sign h1{margin:0;font:900 clamp(4.25rem,17vw,10.5rem)/.82 var(--display);text-transform:uppercase;color:var(--brass);letter-spacing:.005em}
+.sign h1 span{display:block}
+.sign .lede{font-size:1.25rem;max-width:30rem;margin:1.25rem 0 0}
+.gild{height:4px;background:var(--brass);width:6rem;margin:1.5rem 0 0}
+.today{margin:1.5rem 0 0;font-weight:600}
+.today strong{color:var(--brass)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.4rem;font:700 1rem/1 var(--body);text-decoration:none;border:2px solid var(--brass);cursor:pointer}
+.btn-brass{background:var(--brass);color:var(--ink)}
+.btn-brass:hover{background:#e6c76d}
+.btn-line{color:var(--tile);background:transparent}
+.btn-line:hover{background:var(--green-2)}
+.sign figure{margin:0}
+.sign figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.sign figcaption{font-size:.875rem;color:#c3cec8;padding:.6rem 0 1.25rem}
+@media (min-width:900px){
+ .sign .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end;padding-top:4rem}
+ .sign .copy{padding-bottom:3.5rem}
+ .sign figure img{aspect-ratio:4/3.3}
+}
+section{padding-block:4.5rem}
+h2{font:800 clamp(2.5rem,7vw,4rem)/.95 var(--display);text-transform:uppercase;margin:0 0 .75rem;letter-spacing:.01em}
+.sub{color:var(--muted);max-width:36rem;margin:0 0 2rem}
+/* price board */
+.board{background:var(--ink);color:#eef0ec;padding:clamp(1.25rem,4vw,2.75rem);border:10px solid #2b2f2d}
+.board ol{list-style:none;margin:0;padding:0}
+.board li{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;align-items:baseline;padding:1rem 0;border-bottom:1px dashed #4a524d}
+.board li:last-child{border-bottom:0}
+.board .name{font:700 clamp(1.5rem,4vw,2rem)/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.board .price{font:800 clamp(1.5rem,4vw,2rem)/1 var(--display);color:var(--brass);font-variant-numeric:tabular-nums}
+.board .meta{grid-column:1;color:#c3cec8;font-size:1rem}
+.board .book{grid-column:2;justify-self:end;color:var(--brass);font-weight:700;font-size:1rem;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.board-note{color:var(--muted);font-size:1rem;margin:1rem 0 0}
+@media (min-width:900px){.board ol{columns:2;column-gap:3.5rem}.board li{break-inside:avoid}}
+/* work */
+.work{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.work figure{margin:0}
+.work img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.work figcaption{font-size:1rem;color:var(--muted);padding-top:.5rem}
+/* visit */
+.visit{background:#e3e7e2}
+.visit .wrap{display:grid;gap:3rem}
+@media (min-width:900px){.visit .wrap{grid-template-columns:1fr 1fr}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.7rem 0;border-bottom:1px solid var(--rule)}
+td{text-align:right}
+tr.is-today th,tr.is-today td{font-weight:700;color:var(--green)}
+tr.is-today th::after{content:" (today)";font-weight:600}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.visit address{font-style:normal;margin:0 0 1rem}
+.policy{list-style:none;padding:0;margin:1.5rem 0 0}
+.policy li{padding:.6rem 0;border-top:1px solid var(--rule)}
+/* booking */
+.booking{background:var(--green);color:var(--tile)}
+.booking h2{color:var(--brass)}
+.booking .sub{color:#c3cec8}
+form{display:grid;gap:1.1rem;max-width:44rem}
+.row{display:grid;gap:1.1rem}
+@media (min-width:640px){.row{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:600;margin-bottom:.35rem}
+input,select,textarea{width:100%;min-height:48px;padding:.65rem .8rem;font:inherit;color:var(--ink);background:#fff;border:2px solid #9fb3a8;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--brass);outline:3px solid var(--brass);outline-offset:0}
+.hint{font-size:.875rem;color:#c3cec8;margin:.3rem 0 0}
+.form-status{margin:0;padding:1rem;border:2px solid var(--brass);font-weight:600}
+.form-status[hidden]{display:none}
+footer{background:var(--ink);color:#c3cec8;padding:2.5rem 0 7rem;font-size:1rem}
+footer .wrap{display:grid;gap:1rem}
+footer .mark{font-size:1.5rem}
+footer a{color:var(--brass)}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="demo" aria-label="About this demonstration">
+ <div class="wrap"><p>Demonstration website by CapitalSites. Fade &amp; Co. is a fictional barbershop: the prices, hours, phone number and photos are illustrative, and the booking form sends nothing. <a href="https://www.capitalsites.ca/portfolio">Back to the CapitalSites portfolio</a></p></div>
+</aside>
+<header class="top">
+ <div class="wrap">
+  <a class="mark" href="#main">Fade &amp; Co.</a>
+  <nav aria-label="Main">
+   <ul>
+    <li><a href="#board">Prices</a></li>
+    <li><a href="#visit">Hours</a></li>
+    <li><a href="#book">Book</a></li>
+    <li><a class="call" href="tel:+14035550148"><span class="long">(403) 555-0148</span><span class="short">Call</span></a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+<main id="main">
+ <section class="sign" aria-labelledby="title" style="padding-block:0">
+  <div class="wrap">
+   <div class="copy">
+    <h1 id="title"><span>Fade</span><span>&amp; Co.</span></h1>
+    <div class="gild" aria-hidden="true"></div>
+    <p class="lede">A three-chair barbershop in Kensington, Calgary. Cuts, fades, beard work and hot towel shaves.</p>
+    <p class="today" id="today">Tuesday to Sunday. Walk-ins welcome when a chair is free.</p>
+    <div class="actions">
+     <a class="btn btn-brass" href="#book">Book a chair</a>
+     <a class="btn btn-line" href="tel:+14035550148">Call the shop</a>
+    </div>
+   </div>
+   <figure>
+    <img src="assets/img/shop-800.webp" srcset="assets/img/shop-800.webp 800w, assets/img/shop-1600.webp 1600w" sizes="(min-width: 900px) 55vw, 100vw" width="1600" height="1063" alt="Barbershop interior with three black leather barber chairs, brick walls, mirrors and warm pendant lights" fetchpriority="high">
+    <figcaption>The floor at Fade &amp; Co. (illustrative photo).</figcaption>
+   </figure>
+  </div>
+ </section>
+
+ <section id="board" aria-labelledby="board-h">
+  <div class="wrap">
+   <h2 id="board-h">The price board</h2>
+   <p class="sub">Every price includes a wash and a hot towel finish. Tax is extra. Pick a service to start a booking with it filled in.</p>
+   <div class="board">
+    <ol>
+     <li><span class="name">Haircut</span><span class="price">$42</span><span class="meta">45 min, scissor or clipper</span><a class="book" href="#book" data-service="Haircut">Book<span class="vh"> haircut</span></a></li>
+     <li><span class="name">Skin fade</span><span class="price">$46</span><span class="meta">45 min, shaved to the skin</span><a class="book" href="#book" data-service="Skin fade">Book<span class="vh"> skin fade</span></a></li>
+     <li><span class="name">Haircut and beard</span><span class="price">$64</span><span class="meta">60 min, the full chair</span><a class="book" href="#book" data-service="Haircut and beard">Book<span class="vh"> haircut and beard</span></a></li>
+     <li><span class="name">Beard trim and line-up</span><span class="price">$26</span><span class="meta">25 min, razor edges</span><a class="book" href="#book" data-service="Beard trim and line-up">Book<span class="vh"> beard trim and line-up</span></a></li>
+     <li><span class="name">Hot towel shave</span><span class="price">$45</span><span class="meta">40 min, straight razor</span><a class="book" href="#book" data-service="Hot towel shave">Book<span class="vh"> hot towel shave</span></a></li>
+     <li><span class="name">Buzz cut</span><span class="price">$28</span><span class="meta">20 min, one guard all over</span><a class="book" href="#book" data-service="Buzz cut">Book<span class="vh"> buzz cut</span></a></li>
+     <li><span class="name">Kids, 12 and under</span><span class="price">$30</span><span class="meta">30 min, any style</span><a class="book" href="#book" data-service="Kids cut">Book<span class="vh"> kids cut</span></a></li>
+     <li><span class="name">Seniors, 65 and over</span><span class="price">$32</span><span class="meta">30 min, Tuesday to Friday</span><a class="book" href="#book" data-service="Seniors cut">Book<span class="vh"> seniors cut</span></a></li>
+    </ol>
+   </div>
+   <p class="board-note">Cash, debit and credit accepted. Tips welcome, never expected.</p>
+  </div>
+ </section>
+
+ <section aria-labelledby="work-h" style="padding-top:0">
+  <div class="wrap">
+   <h2 id="work-h">From the chair</h2>
+   <p class="sub">A real shop would show its own work here. These are licensed stock photos chosen to match the style.</p>
+   <div class="work">
+    <figure><img src="assets/img/fade-600.webp" srcset="assets/img/fade-600.webp 600w, assets/img/fade-900.webp 900w" sizes="(min-width: 1100px) 260px, (min-width: 640px) 45vw, 100vw" width="600" height="899" loading="lazy" decoding="async" alt="Barber using a straight razor to sharpen the line of a skin fade above a client's ear"><figcaption>Skin fade with a razor line.</figcaption></figure>
+    <figure><img src="assets/img/beard-600.webp" srcset="assets/img/beard-600.webp 600w, assets/img/beard-900.webp 900w" sizes="(min-width: 1100px) 260px, (min-width: 640px) 45vw, 100vw" width="600" height="903" loading="lazy" decoding="async" alt="Black and white photo of a barber trimming a full beard with scissors"><figcaption>Beard shaped with scissors.</figcaption></figure>
+    <figure><img src="assets/img/razor-600.webp" srcset="assets/img/razor-600.webp 600w, assets/img/razor-900.webp 900w" sizes="(min-width: 1100px) 260px, (min-width: 640px) 45vw, 100vw" width="600" height="399" loading="lazy" decoding="async" alt="Client reclined in a barber chair while a barber shapes his beard with a straight razor"><figcaption>Hot towel shave.</figcaption></figure>
+    <figure><img src="assets/img/scissor-600.webp" srcset="assets/img/scissor-600.webp 600w, assets/img/scissor-900.webp 900w" sizes="(min-width: 1100px) 260px, (min-width: 640px) 45vw, 100vw" width="600" height="400" loading="lazy" decoding="async" alt="Barber lifting a client's hair with a comb while cutting the top"><figcaption>Scissor work on top.</figcaption></figure>
+   </div>
+  </div>
+ </section>
+
+ <section id="visit" class="visit" aria-labelledby="visit-h">
+  <div class="wrap">
+   <div>
+    <h2 id="visit-h">Hours</h2>
+    <table aria-describedby="visit-h">
+     <tbody>
+      <tr data-day="1"><th scope="row">Monday</th><td>Closed</td></tr>
+      <tr data-day="2"><th scope="row">Tuesday</th><td>9 am to 7 pm</td></tr>
+      <tr data-day="3"><th scope="row">Wednesday</th><td>9 am to 7 pm</td></tr>
+      <tr data-day="4"><th scope="row">Thursday</th><td>9 am to 7 pm</td></tr>
+      <tr data-day="5"><th scope="row">Friday</th><td>9 am to 7 pm</td></tr>
+      <tr data-day="6"><th scope="row">Saturday</th><td>9 am to 5 pm</td></tr>
+      <tr data-day="0"><th scope="row">Sunday</th><td>10 am to 3 pm</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div>
+    <h2>Find the shop</h2>
+    <address>Kensington, Calgary, Alberta<br>Street address and map go here on the real site.<br><a href="tel:+14035550148">(403) 555-0148</a></address>
+    <ul class="policy">
+     <li>Bookings get the chair first; walk-ins fill the gaps.</li>
+     <li>Running late? Call ahead and we hold your chair for 10 minutes.</li>
+     <li>Street parking on the avenue; the C-Train is a short walk.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section id="book" class="booking" aria-labelledby="book-h">
+  <div class="wrap">
+   <h2 id="book-h">Book a chair</h2>
+   <p class="sub">Send a request and the shop confirms by text. In this demonstration, nothing is sent.</p>
+   <form id="booking" novalidate>
+    <div class="row">
+     <div><label for="service">Service</label>
+      <select id="service" name="service" required>
+       <option>Haircut</option><option>Skin fade</option><option>Haircut and beard</option><option>Beard trim and line-up</option><option>Hot towel shave</option><option>Buzz cut</option><option>Kids cut</option><option>Seniors cut</option>
+      </select></div>
+     <div><label for="day">Day</label><input id="day" name="day" type="date" required></div>
+    </div>
+    <div class="row">
+     <div><label for="time">Time of day</label>
+      <select id="time" name="time"><option>Morning</option><option>Afternoon</option><option>Evening, before 7 pm</option></select></div>
+     <div><label for="barber">Barber</label>
+      <select id="barber" name="barber"><option>First available</option></select></div>
+    </div>
+    <div class="row">
+     <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+     <div><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-hint"><p class="hint" id="phone-hint">The shop texts to confirm.</p></div>
+    </div>
+    <div><button class="btn btn-brass" type="submit">Request this booking</button></div>
+    <p class="form-status" id="booking-status" role="status" hidden></p>
+   </form>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <span class="mark">Fade &amp; Co.</span>
+  <p>Fictional barbershop in Kensington, Calgary. Concept website designed and built by CapitalSites.</p>
+  <p><a href="https://www.capitalsites.ca/portfolio">See the other CapitalSites demonstrations</a></p>
+  <p>Photos: Unsplash, used under the Unsplash License. Type: Big Shoulders Display and Public Sans, SIL Open Font License.</p>
+ </div>
+</footer>
+<script>
+(function(){
+ var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ var now; try{now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Edmonton'}));}catch(e){now=new Date();}
+ function span(t){if(t==='Closed')return null;var m=t.match(/(\d+) (am|pm) to (\d+) (am|pm)/);function h(n,ap){n=+n%12;return ap==='pm'?n+12:n;}return [h(m[1],m[2]),h(m[3],m[4])];}
+ function fmt(h){return (h%12||12)+(h<12?' am':' pm');}
+ function row(d){return document.querySelector('tr[data-day="'+d+'"]');}
+ function nextOpen(d){for(var i=1;i<8;i++){var k=(d+i)%7,sp=span(row(k).querySelector('td').textContent);if(sp)return {day:k,open:sp[0],first:i===1};}}
+ var d=now.getDay(), r=row(d), h=now.getHours()+now.getMinutes()/60;
+ if(r){r.classList.add('is-today');var sp=span(r.querySelector('td').textContent),n=nextOpen(d),msg;
+  if(sp&&h<sp[0])msg='Opens today at '+fmt(sp[0])+'. <strong>Walk-ins welcome</strong> when a chair is free.';
+  else if(sp&&h<sp[1])msg='<strong>Open now</strong> until '+fmt(sp[1])+'. Walk-ins welcome when a chair is free.';
+  else msg='Closed now. Opens '+(n.first?'tomorrow':days[n.day])+' at '+fmt(n.open)+'.';
+  document.getElementById('today').innerHTML=msg;}
+ var sel=document.getElementById('service');
+ document.querySelectorAll('[data-service]').forEach(function(a){a.addEventListener('click',function(){sel.value=a.getAttribute('data-service');});});
+ function iso(t){return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+ var day=document.getElementById('day'); day.min=iso(now);
+ day.addEventListener('input',function(){var v=day.value?new Date(day.value+'T12:00'):null;day.setCustomValidity(v&&v.getDay()===1?'The shop is closed on Mondays. Choose Tuesday to Sunday.':'');});
+ var f=document.getElementById('booking'), s=document.getElementById('booking-status');
+ f.addEventListener('submit',function(e){e.preventDefault();
+  if(!f.checkValidity()){s.hidden=false;var bad=f.querySelector(':invalid');s.textContent=bad&&bad.validationMessage&&bad.id==='day'&&day.value?bad.validationMessage:'Add your name, a mobile number and a day, then send the request again.';if(bad)bad.focus();return;}
+  s.hidden=false;s.textContent='Demonstration only: nothing was sent. On a live site, this request would reach the shop and you would get a confirmation text.';});
+})();
+</script>
+</body>
+</html>

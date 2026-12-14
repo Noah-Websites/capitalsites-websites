@@ -29,14 +29,14 @@ export const metadata = pageMeta({
   path: "/",
 });
 
-/** The hero's small links under the main buttons. */
+/** The hero's quiet text links under the main buttons: secondary routes, not competing buttons. */
 function HeroLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/40 px-5 py-2.5 text-[16px] md:text-[17px] font-semibold text-white hover:bg-white/20 transition-colors focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-3"
+      className="inline-flex items-center gap-1.5 text-[16px] md:text-[17px] font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-3"
     >
-      <span className="text-balance">{children}</span>
+      {children}
       <svg viewBox="0 0 8 14" className="w-2 h-3.5 flex-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M1 1l6 6-6 6" />
       </svg>
@@ -74,29 +74,23 @@ export default function Home() {
             <br />
             Better business.
           </h1>
-          <p className="subhead text-[19px] md:text-[24px] mt-6 text-white max-w-[760px] mx-auto">
+          <p className="subhead text-[17px] sm:text-[19px] md:text-[24px] mt-6 text-white max-w-[760px] mx-auto">
             Fix one website problem for {priceFigure(fix)} CAD and pay only after it works, or get a new website for{" "}
             {n.upfront} upfront and {n.monthly}/month with a {n.months}-month commitment. Serving contractors and small
             businesses in Ottawa, London, Ontario and across Canada remotely.
           </p>
+          {/* One primary action (an enquiry), one secondary, then quiet links. */}
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Pill href="/demo" variant="white">
-              Try the operations demo
+            <Pill href="/contact" variant="white">
+              Get in touch
             </Pill>
             <Pill href="/pricing" variant="ghost">
               See pricing
             </Pill>
           </div>
-          <div className="mt-6 flex flex-col items-center gap-3">
-            <HeroLink href={contactHref("ai-assistant")}>
-              <span className="hidden sm:inline">New: </span>AI Assistant Setup is now available. Ask about it
-            </HeroLink>
-            <HeroLink href={contactHref("fix")}>
-              <span className="hidden sm:inline">Just one thing broken on your website? </span>
-              <span className="sm:hidden">One thing broken? </span>
-              Fix one problem —{" "}
-              <span className="whitespace-nowrap">{priceFigure(fix)}&nbsp;CAD</span>
-            </HeroLink>
+          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3">
+            <HeroLink href="/demo">Try the operations demo</HeroLink>
+            <HeroLink href={contactHref("ai-assistant")}>Ask about AI Assistant Setup</HeroLink>
           </div>
         </div>
         <Rise className="mt-14 md:mt-16 px-6">

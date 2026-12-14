@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Kitchen wood-fired restaurant concept website | CapitalSites demonstration</title>
+<meta name="description" content="A concept website for a fictional wood-fired restaurant in Halifax's North End, built by CapitalSites to show a Website Plan build: this week's menu, hours and a table request.">
+<link rel="canonical" href="https://www.capitalsites.ca/demos/ember-kitchen/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ember Kitchen restaurant concept website by CapitalSites">
+<meta property="og:description" content="Demonstration project for a fictional Halifax restaurant. Not a real business.">
+<meta property="og:url" content="https://www.capitalsites.ca/demos/ember-kitchen/index.html">
+<meta property="og:image" content="https://www.capitalsites.ca/demos/ember-kitchen/assets/img/fire-1200.webp">
+<meta name="theme-color" content="#231a15">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23231a15'/%3E%3Ccircle cx='16' cy='18' r='7' fill='%23f08a3c'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/youngserif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/fire-800.webp" imagesrcset="assets/img/fire-800.webp 800w, assets/img/fire-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Ember Kitchen restaurant concept website","description":"Demonstration website for a fictional wood-fired restaurant. Built by CapitalSites to show what a Website Plan build includes. Ember Kitchen is not a real business.","url":"https://www.capitalsites.ca/demos/ember-kitchen/index.html","inLanguage":"en-CA","isPartOf":{"@type":"WebSite","name":"CapitalSites","url":"https://www.capitalsites.ca/"},"creator":{"@type":"Organization","name":"CapitalSites","url":"https://www.capitalsites.ca/"}}
+</script>
+<style>
+@font-face{font-family:"Young Serif";src:url(assets/fonts/youngserif-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(assets/fonts/figtree-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--char:#231a15;--char-2:#2e231c;--bone:#f1e7da;--ash:#b7a898;--ember:#f08a3c;--paper:#f6f0e6;--ink:#2a1e17;--rust:#8a3a12;--faded:#6b5a4c;
+--serif:"Young Serif",Georgia,"Times New Roman",serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--char);color:var(--bone);font:400 1.0625rem/1.65 var(--sans)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--ember);color:var(--char);padding:.75rem 1rem;z-index:10;font-weight:700}
+.skip:focus{top:1rem}
+.wrap{width:min(100% - 2.5rem,74rem);margin-inline:auto}
+.demo{background:var(--bone);color:var(--ink);font-size:.875rem;line-height:1.45;padding:.6rem 0}
+.demo p{margin:0}.demo a{color:var(--rust);font-weight:700}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:.25rem 1rem;min-height:4.5rem;flex-wrap:wrap;padding-block:.5rem}
+@media (max-width:599px){.top nav{width:100%}.top nav ul{justify-content:space-between}.top nav a{padding:0 .45rem}.top nav li:first-child a{padding-left:0}}
+.mark{font:400 1.5rem/1 var(--serif);text-decoration:none}
+.top nav ul{display:flex;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .7rem;text-decoration:none;font-weight:600}
+.top nav a:hover{color:var(--ember)}
+.top nav .reserve{border:2px solid var(--ember);color:var(--ember);margin-left:.25rem}
+.top nav .reserve:hover{background:var(--ember);color:var(--char)}
+/* the phone sits beside the wordmark on phones (big tables book by phone), at the end of the nav on wider screens */
+.top nav{order:2;margin-left:auto}
+.call{order:3;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .2rem;font-weight:700;color:var(--ember);text-decoration:none;white-space:nowrap}
+.call:hover{text-decoration:underline;text-underline-offset:4px}
+.call .short{display:none}
+@media (max-width:719px){.call{order:1;margin-left:auto}.top nav{order:2;margin-left:0}.call .long{display:none}.call .short{display:inline}}
+/* hero: full-bleed hearth, copy set into the dark side of the photo */
+.hero{position:relative;display:grid;align-items:center;min-height:clamp(30rem,calc(100vh - 8.5rem),40rem);overflow:hidden}
+.hero .wrap{position:relative;z-index:1;padding-block:3rem}
+.hero-bg{position:absolute;inset:0}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,26,21,.55),rgba(35,26,21,.82) 45%,var(--char))}
+.hero h1{font:400 clamp(2.5rem,5.6vw,4.4rem)/1.04 var(--serif);margin:0;letter-spacing:-.01em;max-width:15ch}
+.hero .lede{font-size:1.25rem;color:var(--bone);max-width:32rem;margin:1.25rem 0 0}
+.tonight{margin:1.5rem 0 0;color:var(--ash)}
+.tonight strong{color:var(--bone)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.4rem;font:700 1rem/1 var(--sans);text-decoration:none;border:2px solid var(--ember);cursor:pointer}
+.btn-ember{background:var(--ember);color:var(--char)}
+.btn-ember:hover{background:#f6a061}
+.btn-quiet{color:var(--bone);border-color:var(--ash)}
+.btn-quiet:hover{border-color:var(--bone)}
+.hero figure{margin:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero figcaption{position:absolute;z-index:1;right:1.25rem;bottom:.9rem;font-size:.8125rem;color:var(--ash)}
+.cap{font-size:.875rem;color:var(--ash);padding-top:.55rem}
+@media (min-width:960px){.hero-bg::after{background:linear-gradient(90deg,var(--char) 18%,rgba(35,26,21,.88) 42%,rgba(35,26,21,.15) 78%)}.hero-bg img{object-position:85% 50%}}
+section{padding-block:4.5rem}
+h2{font:400 clamp(2rem,5vw,3.25rem)/1.08 var(--serif);margin:0 0 .75rem}
+.sub{color:var(--ash);max-width:36rem;margin:0 0 2.25rem}
+/* the menu card: the one lit object in a dark room */
+.menu-wrap{display:grid;gap:2.5rem}
+@media (min-width:960px){.menu-wrap{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
+.card{background:var(--paper);color:var(--ink);padding:clamp(1.5rem,5vw,3.25rem);box-shadow:0 30px 60px -30px #000}
+.card header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem 1.5rem;border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:.5rem}
+.card header h2{margin:0;font-size:clamp(2rem,5vw,3.25rem)}
+.card header p{margin:0;color:var(--faded)}
+.card h3{font:400 1.35rem/1.2 var(--serif);color:var(--rust);margin:2rem 0 .25rem}
+.card dl{margin:0}
+.dish{padding:.8rem 0;border-bottom:1px solid #ded4c6}
+.dish:last-child{border-bottom:0}
+.dish dt{display:flex;justify-content:space-between;align-items:baseline;gap:1.25rem;font:400 1.15rem/1.3 var(--serif)}
+.dish dd{margin:.15rem 0 0;color:var(--faded);font-size:1rem;max-width:34rem}
+.dish .p{flex:none;font:700 1rem/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+.card footer{margin-top:1.5rem;padding-top:1rem;border-top:2px solid var(--ink);font-size:1rem;color:var(--faded)}
+.side figure{margin:0 0 1.75rem}
+.side img{width:100%;object-fit:cover}
+/* room */
+.room .wrap{display:grid;gap:2.5rem}
+@media (min-width:960px){.room .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}}
+.room figure{margin:0}
+.room img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.facts{list-style:none;padding:0;margin:1.5rem 0 0}
+.facts li{padding:.75rem 0;border-top:1px solid #4a3a30}
+.facts strong{color:var(--bone)}
+/* reserve */
+.reserve-sec{background:var(--char-2)}
+.reserve-sec .wrap{display:grid;gap:3rem}
+@media (min-width:960px){.reserve-sec .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+form{display:grid;gap:1.1rem}
+.row{display:grid;gap:1.1rem}
+@media (min-width:600px){.row{grid-template-columns:repeat(3,1fr)}.row.two{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:600;margin-bottom:.35rem}
+input,select,textarea{width:100%;min-height:48px;padding:.65rem .8rem;font:inherit;color:var(--ink);background:var(--paper);border:2px solid #6b5a4c;border-radius:0}
+textarea{min-height:6rem;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ember);outline:3px solid var(--ember);outline-offset:0}
+.hint{font-size:.875rem;color:var(--ash);margin:.3rem 0 0}
+.form-status{margin:0;padding:1rem;border:2px solid var(--ember);font-weight:600}
+.form-status[hidden]{display:none}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.65rem 0;border-bottom:1px solid #4a3a30;font-weight:400}
+td{text-align:right}
+tr.is-today th,tr.is-today td{color:var(--ember);font-weight:700}
+tr.is-today th::after{content:" (today)";font-weight:600}
+address{font-style:normal;margin:1.5rem 0 0}
+footer.site{padding:2.5rem 0 7rem;color:var(--ash);font-size:1rem;border-top:1px solid #4a3a30}
+footer.site .wrap{display:grid;gap:.75rem}
+footer.site p{margin:0}
+footer.site a{color:var(--ember)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="demo" aria-label="About this demonstration">
+ <div class="wrap"><p>Demonstration website by CapitalSites. Ember Kitchen is a fictional restaurant: the menu, prices, hours, phone number and photos are illustrative, and the reservation form sends nothing. <a href="https://www.capitalsites.ca/portfolio">Back to the CapitalSites portfolio</a></p></div>
+</aside>
+<header class="top">
+ <div class="wrap">
+  <a class="mark" href="#main">Ember Kitchen</a>
+  <a class="call" href="tel:+19025550163"><span class="long">(902) 555-0163</span><span class="short">Call</span></a>
+  <nav aria-label="Main">
+   <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#room">The room</a></li>
+    <li><a href="#visit">Hours</a></li>
+    <li><a class="reserve" href="#reserve">Reserve</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+<main id="main">
+ <section class="hero" aria-labelledby="title" style="padding-block:0">
+  <figure class="hero-bg">
+   <img src="assets/img/fire-800.webp" srcset="assets/img/fire-800.webp 800w, assets/img/fire-1200.webp 1200w" sizes="100vw" width="1200" height="906" alt="Hardwood burning inside a brick hearth" fetchpriority="high">
+   <figcaption>The hearth (illustrative photo).</figcaption>
+  </figure>
+  <div class="wrap">
+   <div>
+    <h1 id="title">Cooked over hardwood in the North End.</h1>
+    <p class="lede">Ember Kitchen is a 48-seat Halifax dining room built around one wood-fired hearth. Nova Scotia fish, shellfish and vegetables, with a menu that changes every week.</p>
+    <p class="tonight" id="tonight">Dinner Wednesday to Sunday from 5 pm.</p>
+    <div class="actions">
+     <a class="btn btn-ember" href="#reserve">Reserve a table</a>
+     <a class="btn btn-quiet" href="#menu">See this week's menu</a>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="menu" aria-labelledby="menu-h">
+  <div class="wrap menu-wrap">
+   <article class="card" aria-labelledby="menu-h">
+    <header><h2 id="menu-h">This week's menu</h2><p>Dinner, Wednesday to Sunday</p></header>
+    <h3>Raw bar</h3>
+    <dl>
+     <div class="dish"><dt><span>Eastern Shore oysters</span><span class="p">$3.75 each</span></dt><dd>Shucked to order, mignonette, lemon</dd></div>
+     <div class="dish"><dt><span>Scallop crudo</span><span class="p">$19</span></dt><dd>Digby scallops, brown butter, sea buckthorn</dd></div>
+    </dl>
+    <h3>From the oven</h3>
+    <dl>
+     <div class="dish"><dt><span>Hearth bread</span><span class="p">$8</span></dt><dd>Sourdough baked at service, cultured butter, kelp salt</dd></div>
+     <div class="dish"><dt><span>Flatbread, leek and smoked cheddar</span><span class="p">$21</span></dt><dd>Charred leeks, Nova Scotia cheddar, thyme</dd></div>
+     <div class="dish"><dt><span>Ember-roasted squash</span><span class="p">$17</span></dt><dd>Roasted in the coals, maple, pumpkin seeds, sage</dd></div>
+    </dl>
+    <h3>From the grill</h3>
+    <dl>
+     <div class="dish"><dt><span>Whole Atlantic mackerel</span><span class="p">$29</span></dt><dd>Grilled over maple and birch, fennel, charred lemon</dd></div>
+     <div class="dish"><dt><span>Halibut on the bone</span><span class="p">$42</span></dt><dd>Mussel broth, potatoes from the Annapolis Valley</dd></div>
+     <div class="dish"><dt><span>Hanger steak</span><span class="p">$38</span></dt><dd>Bone marrow butter, grilled greens</dd></div>
+    </dl>
+    <h3>To finish</h3>
+    <dl>
+     <div class="dish"><dt><span>Burnt honey tart</span><span class="p">$12</span></dt><dd>Crème fraîche, blueberries</dd></div>
+    </dl>
+    <footer>Tell us about allergies when you book. Vegetarian dishes are marked in the full menu on a live site.</footer>
+   </article>
+   <div class="side">
+    <figure><img src="assets/img/oysters-600.webp" srcset="assets/img/oysters-600.webp 600w, assets/img/oysters-900.webp 900w" sizes="(min-width: 960px) 30vw, 100vw" width="600" height="902" loading="lazy" decoding="async" alt="Three shucked oysters on crushed ice on a dark plate"><figcaption class="cap">Oysters on ice.</figcaption></figure>
+    <figure><img src="assets/img/mackerel-600.webp" srcset="assets/img/mackerel-600.webp 600w, assets/img/mackerel-900.webp 900w" sizes="(min-width: 960px) 30vw, 100vw" width="600" height="750" loading="lazy" decoding="async" alt="Four whole mackerel grilling side by side over glowing coals"><figcaption class="cap">Mackerel over the coals.</figcaption></figure>
+   </div>
+  </div>
+ </section>
+
+ <section id="room" class="room" aria-labelledby="room-h">
+  <div class="wrap">
+   <figure><img src="assets/img/room-800.webp" srcset="assets/img/room-800.webp 800w, assets/img/room-1400.webp 1400w" sizes="(min-width: 960px) 55vw, 100vw" width="1400" height="938" loading="lazy" decoding="async" alt="Dimly lit dining room with wooden tables, a long bar and tall windows"><figcaption class="cap">The dining room (illustrative photo).</figcaption></figure>
+   <div>
+    <h2 id="room-h">The room</h2>
+    <p>Twelve tables, a ten-seat bar facing the hearth, and a back room for groups.</p>
+    <ul class="facts">
+     <li><strong>Bar seats</strong> are kept for walk-ins every night.</li>
+     <li><strong>Groups of 9 to 16</strong> can book the back room with a set menu. Call us to plan it.</li>
+     <li><strong>Step-free entrance</strong> and an accessible washroom on the main floor.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section id="reserve" class="reserve-sec" aria-labelledby="reserve-h">
+  <div class="wrap">
+   <div>
+    <h2 id="reserve-h">Reserve a table</h2>
+    <p class="sub">Tables for 1 to 8. We confirm by email within a few hours. In this demonstration, nothing is sent.</p>
+    <form id="reservation" novalidate>
+     <div class="row">
+      <div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+      <div><label for="time">Time</label>
+       <select id="time" name="time"><option>5:00 pm</option><option>5:30 pm</option><option>6:00 pm</option><option selected>6:30 pm</option><option>7:00 pm</option><option>7:30 pm</option><option>8:00 pm</option><option>8:30 pm</option><option>9:00 pm</option></select></div>
+      <div><label for="party">Guests</label>
+       <select id="party" name="party"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+     </div>
+     <div class="row two">
+      <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+     </div>
+     <div><label for="notes">Allergies or occasions</label><textarea id="notes" name="notes" aria-describedby="notes-hint"></textarea><p class="hint" id="notes-hint">Optional. The kitchen reads every note before service.</p></div>
+     <div><button class="btn btn-ember" type="submit">Request this table</button></div>
+     <p class="form-status" id="res-status" role="status" hidden></p>
+    </form>
+   </div>
+   <div id="visit">
+    <h2>Hours</h2>
+    <table>
+     <tbody>
+      <tr data-day="1"><th scope="row">Monday</th><td>Closed</td></tr>
+      <tr data-day="2"><th scope="row">Tuesday</th><td>Closed</td></tr>
+      <tr data-day="3"><th scope="row">Wednesday</th><td>5 pm to 10 pm</td></tr>
+      <tr data-day="4"><th scope="row">Thursday</th><td>5 pm to 10 pm</td></tr>
+      <tr data-day="5"><th scope="row">Friday</th><td>5 pm to 11 pm</td></tr>
+      <tr data-day="6"><th scope="row">Saturday</th><td>5 pm to 11 pm</td></tr>
+      <tr data-day="0"><th scope="row">Sunday</th><td>5 pm to 9 pm</td></tr>
+     </tbody>
+    </table>
+    <address>North End, Halifax, Nova Scotia<br>The real site shows the street address and a map here.<br><a href="tel:+19025550163">(902) 555-0163</a></address>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <p>Ember Kitchen is a fictional restaurant. Concept website designed and built by CapitalSites.</p>
+  <p><a href="https://www.capitalsites.ca/portfolio">See the other CapitalSites demonstrations</a></p>
+  <p>Photos: Unsplash, used under the Unsplash License. Type: Young Serif and Figtree, SIL Open Font License.</p>
+ </div>
+</footer>
+<script>
+(function(){
+ var now; try{now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Halifax'}));}catch(e){now=new Date();}
+ var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ function span(t){if(t==='Closed')return null;var m=t.match(/(\d+) (am|pm) to (\d+) (am|pm)/);function h(n,ap){n=+n%12;return ap==='pm'?n+12:n;}return [h(m[1],m[2]),h(m[3],m[4])];}
+ function fmt(h){return (h%12||12)+(h<12?' am':' pm');}
+ function row(d){return document.querySelector('tr[data-day="'+d+'"]');}
+ function nextOpen(d){for(var i=1;i<8;i++){var k=(d+i)%7,sp=span(row(k).querySelector('td').textContent);if(sp)return {day:k,open:sp[0],first:i===1};}}
+ var d=now.getDay(), r=row(d), h=now.getHours()+now.getMinutes()/60;
+ if(r){r.classList.add('is-today');var sp=span(r.querySelector('td').textContent),n=nextOpen(d),msg;
+  if(sp&&h<sp[0])msg='<strong>Open tonight, '+fmt(sp[0])+' to '+fmt(sp[1])+'.</strong> Bar seats are kept for walk-ins.';
+  else if(sp&&h<sp[1])msg='<strong>Open now</strong> until '+fmt(sp[1])+'. Bar seats are kept for walk-ins.';
+  else msg='Closed now. Dinner again '+(n.first?'tomorrow':days[n.day])+' from '+fmt(n.open)+'.';
+  document.getElementById('tonight').innerHTML=msg;}
+ function iso(t){return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+ var date=document.getElementById('date'), time=document.getElementById('time'); date.min=iso(now);
+ function checkSlot(){var v=date.value?new Date(date.value+'T12:00'):null,msg='';
+  if(v){var sp=span(row(v.getDay()).querySelector('td').textContent);
+   if(!sp)msg='We are closed on '+days[v.getDay()]+'s. Choose Wednesday to Sunday.';
+   else{var t=time.value.match(/(\d+):(\d+)/),hh=(+t[1]%12)+12+(+t[2])/60;if(hh>sp[1]-1)msg='The last table on '+days[v.getDay()]+' is at '+((sp[1]-1)%12)+':00 pm. Choose an earlier time.';}}
+  date.setCustomValidity(msg);}
+ date.addEventListener('input',checkSlot); time.addEventListener('change',checkSlot);
+ var f=document.getElementById('reservation'), s=document.getElementById('res-status');
+ function submitOk(){s.hidden=false;s.textContent='Demonstration only: nothing was sent. On a live site, the restaurant would receive this request and confirm your table by email.';}
+ f.addEventListener('submit',function(e){e.preventDefault();checkSlot();
+  if(!f.checkValidity()){s.hidden=false;var bad=f.querySelector(':invalid');s.textContent=bad&&bad.id==='date'&&date.value?bad.validationMessage:'Add a date, your name and an email address, then send the request again.';if(bad)bad.focus();return;}
+  submitOk();});
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,5 @@
-import Link from "next/link";
 import Rise from "@/components/Rise";
-import { Pill, ChevLink, MacBook, IPhone } from "@/components/ui";
+import { Pill, Chevron, MacBook, IPhone } from "@/components/ui";
 import { firstYearNote, getOffer, priceLine } from "@/data/offers";
 import { pageMeta } from "@/lib/seo";
 
@@ -15,7 +14,7 @@ const projects = [
     name: "Fade & Co.",
     location: "Kensington, Calgary",
     plan: planLine,
-    desc: "Concept redesign of a modern barbershop. Clean 5-page site with mobile optimization, booking-style contact form, and SEO foundation.",
+    desc: "Concept site for a neighbourhood barbershop. A price board where every cut links straight to booking, today's hours at a glance, and a booking request form.",
     tile: "tile-black on-dark",
   },
   {
@@ -23,7 +22,7 @@ const projects = [
     name: "Ember Kitchen",
     location: "North End, Halifax",
     plan: planLine,
-    desc: "Concept redesign for a wood-fired restaurant. 7 pages with menu, reservations form, team bios, gallery, and Google Business Profile setup.",
+    desc: "Concept site for a wood-fired restaurant. Tonight's menu with prices, whether the kitchen is open now, and a reservation request form.",
     tile: "tile-snow",
   },
   {
@@ -31,15 +30,23 @@ const projects = [
     name: "Maison Noir",
     location: "Centretown, Ottawa",
     plan: premiumLine,
-    desc: "Concept e-commerce build for a fashion boutique. Up to 15 pages with shop, collections, lookbook, and Stripe-ready checkout.",
+    desc: "Concept storefront for a clothing boutique. Products with size selection, a working shopping bag, a lookbook and store FAQs. Checkout is switched off in the demo.",
     tile: "tile-ink on-dark",
+  },
+  {
+    slug: "ironhill",
+    name: "Ironhill",
+    location: "Carleton Place, Lanark County",
+    plan: planLine,
+    desc: "Concept site for an excavation and general contracting company. Services, a service-area map, the kind of work they do, and a three-step quote request with call buttons on every screen.",
+    tile: "tile-snow",
   },
 ];
 
 export const metadata = pageMeta({
   title: "Concept websites — CapitalSites",
   description:
-    "Three concept website redesigns showing what CapitalSites builds on the Website Plan and Premium Website. Concepts, not paying clients.",
+    "Four concept websites showing what CapitalSites builds on the Website Plan and Premium Website. Concepts, not paying clients.",
   path: "/portfolio",
 });
 
@@ -47,9 +54,9 @@ export default function PortfolioPage() {
   return (
     <>
       <section className="bg-white text-center px-6 pt-20 md:pt-28 pb-14">
-        <h1 className="display text-[48px] sm:text-[64px] md:text-[88px]">Concept redesigns.</h1>
+        <h1 className="display text-[48px] sm:text-[64px] md:text-[88px]">Concept websites.</h1>
         <p className="subhead text-[19px] md:text-[24px] mt-5 text-ink-2 max-w-[680px] mx-auto">
-          Three example sites showing what we&apos;d build at each plan. These are concepts, not paying clients. Real
+          Four example sites showing what we&apos;d build at each plan. These are concepts, not paying clients. Real
           client work will be added as projects launch.
         </p>
       </section>
@@ -62,19 +69,24 @@ export default function PortfolioPage() {
               <p className="text-[15px] font-semibold opacity-80 mt-2">{p.location} · Concept</p>
               <p className="subhead text-[17px] md:text-[21px] mt-3 max-w-[620px] mx-auto opacity-85">{p.desc}</p>
               <p className="text-[15px] font-semibold mt-4">{p.plan}</p>
+              <p className="text-[13px] opacity-70 mt-2">Single-page demonstration. The business is fictional.</p>
               <div className="mt-6">
-                <ChevLink href={`/portfolio/${p.slug}`}>View the demo site</ChevLink>
+                {/* Plain anchor: the demos are static HTML files, not Next.js routes. */}
+                <a href={`/demos/${p.slug}/index.html`} className="chev">
+                  View the demo site
+                  <Chevron />
+                </a>
               </div>
             </Rise>
             <Rise className="mt-12 px-6 relative">
-              <Link href={`/portfolio/${p.slug}`} className="block max-w-[860px] mx-auto translate-y-[8%]" aria-label={`Open the ${p.name} demo`}>
+              <a href={`/demos/${p.slug}/index.html`} className="block max-w-[860px] mx-auto translate-y-[8%]" aria-label={`Open the ${p.name} demo`}>
                 <div className="hidden sm:block">
                   <MacBook src={`/shots/${p.slug}-desktop.jpg`} alt={`${p.name} concept website on a laptop`} />
                 </div>
                 <div className="sm:hidden w-[62%] mx-auto">
                   <IPhone src={`/shots/${p.slug}-mobile.jpg`} alt={`${p.name} concept website on a phone`} />
                 </div>
-              </Link>
+              </a>
             </Rise>
           </section>
         ))}

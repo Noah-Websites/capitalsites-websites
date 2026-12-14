@@ -1,0 +1,37 @@
+{
+ "license": "Unsplash License (https://unsplash.com/license). Photos downloaded from images.unsplash.com and self-hosted as resized WebP.",
+ "photos": {
+  "fade-and-co": {
+   "shop": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70",
+   "beard": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186",
+   "razor": "https://images.unsplash.com/photo-1596728325488-58c87691e9af",
+   "scissor": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c",
+   "fade": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a"
+  },
+  "ember-kitchen": {
+   "fire": "https://images.unsplash.com/photo-1636581563748-dcb80f710950",
+   "oysters": "https://images.unsplash.com/photo-1700913281386-e2cfc713f117",
+   "mackerel": "https://images.unsplash.com/photo-1556814901-18c866c057da",
+   "room": "https://images.unsplash.com/photo-1709548145082-04d0cde481d4"
+  },
+  "maison-noir": {
+   "hero": "https://images.unsplash.com/photo-1603189343302-e603f7add05a",
+   "blazer": "https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf",
+   "trench": "https://images.unsplash.com/photo-1592833578500-1082e18665a3",
+   "shoulder": "https://images.unsplash.com/photo-1587115924362-622c3fa065bd",
+   "overshirt": "https://images.unsplash.com/photo-1645561305502-63a9ba09ab09",
+   "coat": "https://images.unsplash.com/photo-1683642765591-2370edc15193",
+   "tees": "https://images.unsplash.com/photo-1666358068528-71679343eafe",
+   "knits": "https://images.unsplash.com/photo-1548768041-2fceab4c0b85"
+  },
+  "ironhill": {
+   "hero": "https://images.unsplash.com/photo-1649807479468-40011b31ee09",
+   "footings": "https://images.unsplash.com/photo-1610079732357-0d20c1a98ceb",
+   "water": "https://images.unsplash.com/photo-1693907986952-3cd372e4c9d8",
+   "trench": "https://images.unsplash.com/photo-1759579478942-a6992a87fb8f",
+   "rock": "https://images.unsplash.com/photo-1764422743505-97c9ea0e43f2",
+   "hauling": "https://images.unsplash.com/photo-1778066994998-97f74a5bf901",
+   "clearing": "https://images.unsplash.com/photo-1780054984791-ef3f58ca753e"
+  }
+ }
+}

@@ -36,7 +36,9 @@ const cols = [
 export default function Footer() {
   return (
     <footer className="bg-snow text-ink-2 text-[12px] leading-[1.6]">
-      <div className="max-w-[1024px] mx-auto px-5 pt-6 pb-10">
+      {/* Netlify's Free plan requires its "Powered by Netlify" badge (fixed, bottom right, 64 px tall; it cannot be
+          hidden on this plan). pb-28 lets the last footer line scroll clear of it instead of ending underneath it. */}
+      <div className="max-w-[1024px] mx-auto px-5 pt-6 pb-28">
         <p className="pb-4 border-b border-line">
           {CURRENCY_NOTE} {TERMS_NOTE}
         </p>

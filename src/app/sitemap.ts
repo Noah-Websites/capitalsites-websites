@@ -11,10 +11,11 @@ const pages: { path: string; priority: number; lastModified?: string }[] = [
   { path: "/about", priority: 0.7 },
   { path: "/contact", priority: 0.8 },
   { path: "/audit", priority: 0.7 },
-  { path: "/portfolio", priority: 0.6 },
-  { path: "/portfolio/fade-and-co", priority: 0.4 },
-  { path: "/portfolio/ember-kitchen", priority: 0.4 },
-  { path: "/portfolio/maison-noir", priority: 0.4 },
+  { path: "/portfolio", priority: 0.6, lastModified: "2026-12-14" },
+  { path: "/demos/fade-and-co/index.html", priority: 0.4, lastModified: "2026-12-14" },
+  { path: "/demos/ember-kitchen/index.html", priority: 0.4, lastModified: "2026-12-14" },
+  { path: "/demos/maison-noir/index.html", priority: 0.4, lastModified: "2026-12-14" },
+  { path: "/demos/ironhill/index.html", priority: 0.4, lastModified: "2026-12-14" },
   { path: "/privacy", priority: 0.3 },
 ];
 
