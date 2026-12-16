@@ -31,7 +31,7 @@ export default function PrivacyPage() {
           <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 leading-[1.45]">
             What happens to the information you send through this website. It describes how the site works today.
           </p>
-          <p className="text-[14px] text-ink-2 mt-4">Last updated 29 November 2026.</p>
+          <p className="text-[14px] text-ink-2 mt-4">Last updated 16 December 2026.</p>
         </div>
       </section>
       <section className="bg-white px-6 pb-24 md:pb-32">
@@ -40,7 +40,21 @@ export default function PrivacyPage() {
             <p>
               What you type in. The contact form asks for your name, business name, email, current website (optional), a
               message and the service you&apos;re asking about. The audit form asks for your name, email and website
-              address.
+              address. The{" "}
+              <Link href="/assessment" className="text-ink underline underline-offset-3 hover:text-red">
+                assessment
+              </Link>{" "}
+              request form asks for your name, business name, email and biggest problem. It also asks, if you want to say, for
+              your phone number, website, kind of business, location, how customers reach you, the software you use and what
+              takes too much of your time.
+            </p>
+            <p>
+              The nine assessment questions are worked out in your browser. Your answers are sent only if you send the
+              request form, where you can read, edit or clear them first. The{" "}
+              <Link href="/resources" className="text-ink underline underline-offset-3 hover:text-red">
+                calculators
+              </Link>{" "}
+              also run in your browser: what you type in them is never sent or saved.
             </p>
             <p>The service you pick on the contact form can be any of these:</p>
             <ul className="list-disc pl-6 space-y-1">
@@ -49,8 +63,8 @@ export default function PrivacyPage() {
               ))}
             </ul>
             <p id="campaign-tags">
-              If you came to the site through a link with campaign tags, such as one of our ads, the contact form collects
-              those tags and includes them in the enquiry email we receive. They&apos;re short labels in the link that say
+              If you came to the site through a link with campaign tags, such as one of our ads, our three forms
+              collect those tags and include them in the enquiry email we receive. They&apos;re short labels in the link that say
               which ad or link it was (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>,{" "}
               <code>utm_content</code> and <code>utm_term</code>), for example &ldquo;meta&rdquo; and the campaign&apos;s
               name. The form adds nothing else from the link: Meta&apos;s click ID (<code>fbclid</code>), for example, is
@@ -61,13 +75,13 @@ export default function PrivacyPage() {
           </Block>
           <Block title="Where it goes">
             <p>
-              Both forms are sent through FormSubmit (formsubmit.co), a third-party form service, to our email inbox, a
+              All three forms are sent through FormSubmit (formsubmit.co), a third-party form service, to our email inbox, a
               Gmail address. FormSubmit&apos;s own privacy policy covers its part.
             </p>
           </Block>
           <Block title="What we use it for">
             <p>
-              To reply to your enquiry. If you registered interest in a service that isn&apos;t available yet, or asked
+              To reply to your enquiry, and to do the assessment or audit you asked for. If you registered interest in a service that isn&apos;t available yet, or asked
               us to tell you when one is ready, we use your email to contact you about that service. There is no mailing
               list on this site. Campaign tags sent with an enquiry tell us which of our ads and links bring enquiries.
             </p>
@@ -85,8 +99,8 @@ export default function PrivacyPage() {
             <p>
               If you allow it, Google Analytics records the pages you view (with any campaign tags in their address), the
               site that sent you here, your browser, device, screen size and language, an approximate location (such as
-              your city) that Google works out from your IP address, and events such as a main button or an email link
-              being clicked, the demo being used or a form being sent. It never receives your name, email address, phone number or anything you type into the forms or
+              your city) that Google works out from your IP address, and events such as a main button, email link or booking
+              link being clicked, the demo being used or a form being sent. It never receives your name, email address, phone number or anything you type into the forms or
               the demo.
             </p>
             <p>
@@ -102,11 +116,11 @@ export default function PrivacyPage() {
             <p>
               The site remembers your choice in your browser&apos;s local storage. When you send a form, it also keeps a
               short note in that browser tab saying which form was sent, so a sent form is counted once. The note holds
-              nothing you typed. The campaign tags kept for the contact form (see{" "}
+              nothing you typed. The campaign tags kept for those forms (see{" "}
               <a href="#campaign-tags" className="text-ink underline underline-offset-3 hover:text-red">
                 What the forms collect
               </a>
-              ) don&apos;t depend on this choice: they&apos;re only sent with an enquiry you send.
+              ) don&apos;t depend on this choice: they&apos;re only sent with an enquiry you send, or to Calendly if you open our booking link.
             </p>
           </Block>
           <Block title="The demo">
@@ -119,7 +133,8 @@ export default function PrivacyPage() {
           <Block title="Booking a call">
             <p>
               If you book a call, Calendly (calendly.com), a third-party scheduling service, handles the booking under its
-              own privacy policy.
+              own privacy policy. If you came here through a link with campaign tags, opening our booking link passes those
+              tags to Calendly, so we can see which ad or link the booking came from.
             </p>
           </Block>
           <Block title="Questions and your choices">

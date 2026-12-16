@@ -79,7 +79,7 @@ const faqs = [
   },
   {
     q: `What is ${ai.name}?`,
-    a: `Part of ${getOffer("integration").name}: we configure an AI assistant for your business in your own account, with customized instructions, practical workflows and an organized knowledge pack, then test it with you, train you and hand it over. It's available now, set up on Gemini, in your own Google account; setups are booked after a short call, with the first from December 23, subject to confirmed availability. Nothing is sent automatically, and no customer information goes to the AI service without your authorization and agreed safeguards. Don't paste customers' personal details into it: Google may keep chats and have them reviewed. You pay any AI subscription directly; complex AI integrations are quoted separately.`,
+    a: `Part of ${getOffer("integration").name}: we configure an AI assistant for your business in your own account, with customized instructions, practical workflows and an organized knowledge pack, then test it with you, train you and hand it over. It's in validation: enquiries are open, no payment is taken until it's validated, and no date is promised. We set it up on Gemini, in your own Google account. Nothing is sent automatically, and no customer information goes to the AI service without your authorization and agreed safeguards. Don't paste customers' personal details into it: Google may keep chats and have them reviewed. You pay any AI subscription directly; complex AI integrations are quoted separately.`,
   },
   {
     q: "Do I own my accounts and data?",

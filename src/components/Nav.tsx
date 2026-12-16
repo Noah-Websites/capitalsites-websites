@@ -5,16 +5,21 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-/* Home · Services · Pricing · Demo · About · Contact (Contact is the pill on the right from sm up). */
+/* Contact is the pill on the right at every width, so it stays in reach while scrolling on a phone (below 360 px
+   it's in the menu only). Home and Demo are in the menu only: the logo goes home, and the home page and Portfolio
+   link to the demo. Seven links would not fit beside the logo on a tablet. */
 const links = [
-  { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/solutions", label: "Solutions" },
+  { href: "/portfolio", label: "Portfolio" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/demo", label: "Demo" },
+  { href: "/resources", label: "Resources" },
   { href: "/about", label: "About" },
 ];
+const home = { href: "/", label: "Home" };
+const demo = { href: "/demo", label: "Demo" };
 const contact = { href: "/contact", label: "Contact" };
-const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+const isActive = (pathname: string, href: string) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
 export default function Nav() {
   const pathname = usePathname();
@@ -28,7 +33,7 @@ export default function Nav() {
           <Image src="/logo-mark-white.png" alt="" width={256} height={295} priority className="h-8 w-auto" />
           <span className="font-[family-name:var(--font-display)] text-[19px] font-bold tracking-[-0.02em]">CapitalSites</span>
         </Link>
-        <ul className="hidden md:flex items-center gap-8 text-[14px] font-medium">
+        <ul className="hidden md:flex items-center gap-5 lg:gap-7 text-[14px] font-medium">
           {links.map((l) => {
             const active = isActive(pathname, l.href);
             return (
@@ -49,7 +54,7 @@ export default function Nav() {
             href={contact.href}
             data-cta="primary"
             aria-current={isActive(pathname, contact.href) ? "page" : undefined}
-            className="nav-cta hidden sm:inline-flex items-center h-8 px-4 rounded-full bg-white text-red text-[13px] font-semibold hover:bg-snow transition-colors"
+            className="nav-cta hidden min-[360px]:inline-flex items-center h-9 sm:h-8 px-4 rounded-full bg-white text-red text-[13px] font-semibold hover:bg-snow transition-colors"
           >
             {contact.label}
           </Link>
@@ -70,7 +75,7 @@ export default function Nav() {
       {open && (
         <div id="mobile-menu" className="md:hidden border-t border-white/10 bg-red-deep">
           <ul className="max-w-[1024px] mx-auto px-6 py-4 space-y-1">
-            {[...links, contact].map((l) => (
+            {[home, ...links, demo, contact].map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}

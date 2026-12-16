@@ -15,6 +15,7 @@ import {
   cleanValue,
   parseAttribution,
   readAttribution,
+  withAttribution,
 } from "../../src/lib/attribution.ts";
 
 /** A sessionStorage stand-in; `blocked` makes every call throw, as in some private modes. */
@@ -151,4 +152,16 @@ test("with no window.sessionStorage at all, nothing throws", () => {
   globalThis.window = { location: { search: META } };
   assert.equal(captureAttribution().utm_medium, "paid_social");
   assert.deepEqual(readAttribution(), {});
+});
+
+test("withAttribution tags only our Calendly links, and only when there are tags", () => {
+  const cal = "https://calendly.com/capitalsitesottawa/website-consult";
+  const tags = { utm_source: "google", utm_campaign: "Website Plan" };
+  const tagged = new URL(withAttribution(cal, tags));
+  assert.equal(tagged.origin + tagged.pathname, cal);
+  assert.deepEqual(Object.fromEntries(tagged.searchParams), tags);
+  assert.equal(withAttribution(withAttribution(cal, tags), tags), tagged.toString(), "opening twice adds nothing");
+  assert.equal(withAttribution(cal, {}), cal);
+  for (const other of ["https://calendly.com.evil.example/x", "http://calendly.com/x", "https://example.com/", "/contact", "mailto:a@b.ca"])
+    assert.equal(withAttribution(other, tags), other);
 });

@@ -5,7 +5,8 @@
  *   previews and branch deploys never load it. Tests can widen the list at build time with
  *   NEXT_PUBLIC_ANALYTICS_HOSTS (comma-separated hostnames).
  * - Nothing loads from Google until the visitor chooses Allow. "Don't allow" loads nothing and sets no cookies.
- * - Advertising features are off: no Google signals, no ad personalization, ad storage denied.
+ * - Advertising features are off: no Google signals, no ad personalization, ad storage denied. Ad click IDs are
+ *   removed from the page address before anything is sent.
  * - Events carry fixed labels only (form type, service slug, button text, demo name). Never names, email
  *   addresses, phone numbers or anything typed into a form or the demo.
  */
@@ -55,6 +56,18 @@ export function storeConsent(v: Consent) {
 
 let started = false;
 
+/** Ad click IDs. They can identify a person, so Google Analytics must not see them in a page's address. */
+const CLICK_IDS = ["fbclid", "gclid", "gclsrc", "dclid", "gbraid", "wbraid", "msclkid", "ttclid", "twclid", "li_fat_id"];
+
+/** Takes ad click IDs out of the address bar; everything else in the address, campaign tags included, stays. */
+function dropClickIds() {
+  const u = new URL(window.location.href);
+  const found = [...u.searchParams.keys()].filter((k) => CLICK_IDS.includes(k.toLowerCase()));
+  if (!found.length) return;
+  found.forEach((k) => u.searchParams.delete(k));
+  window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
+}
+
 /** Loads gtag.js once. Call only after the visitor has allowed analytics. */
 export function startAnalytics() {
   if (!analyticsAllowedHere()) return;
@@ -64,6 +77,7 @@ export function startAnalytics() {
     return;
   }
   started = true;
+  dropClickIds();
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
     // gtag.js expects the arguments object itself, not an array.

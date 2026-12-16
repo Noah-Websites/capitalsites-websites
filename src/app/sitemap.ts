@@ -1,12 +1,19 @@
 import type { MetadataRoute } from "next";
+import { CONTENT_DATE, organicPages } from "@/data/pages";
 
 const BASE = "https://www.capitalsites.ca";
 
 /** lastmod is set only on pages whose content materially changed, on the date it changed. */
 const pages: { path: string; priority: number; lastModified?: string }[] = [
-  { path: "", priority: 1, lastModified: "2026-12-11" },
+  { path: "", priority: 1, lastModified: CONTENT_DATE },
   { path: "/pricing", priority: 0.9 },
-  { path: "/services", priority: 0.8, lastModified: "2026-12-11" },
+  { path: "/services", priority: 0.8, lastModified: CONTENT_DATE },
+  // Service, solutions, assessment and resource pages, from src/data/pages.ts.
+  ...organicPages.map((p) => ({
+    path: p.path,
+    priority: p.priority,
+    lastModified: p.updated,
+  })),
   { path: "/demo", priority: 0.8 },
   { path: "/about", priority: 0.7 },
   { path: "/contact", priority: 0.8 },
@@ -16,7 +23,7 @@ const pages: { path: string; priority: number; lastModified?: string }[] = [
   { path: "/demos/ember-kitchen/index.html", priority: 0.4, lastModified: "2026-12-14" },
   { path: "/demos/maison-noir/index.html", priority: 0.4, lastModified: "2026-12-14" },
   { path: "/demos/ironhill/index.html", priority: 0.4, lastModified: "2026-12-14" },
-  { path: "/privacy", priority: 0.3 },
+  { path: "/privacy", priority: 0.3, lastModified: CONTENT_DATE },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

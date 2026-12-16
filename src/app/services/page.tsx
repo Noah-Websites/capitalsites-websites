@@ -2,7 +2,8 @@ import Rise from "@/components/Rise";
 import FixTerms from "@/components/FixTerms";
 import { AvailabilityBadge, OfferCard } from "@/components/offers";
 import { Pill, ChevLink, IPhone } from "@/components/ui";
-import { contactHref, getOffer, groups, offersIn, planNumbers, priceFigure, priceNote, rowsIn, TERMS_NOTE } from "@/data/offers";
+import { contactHref, getOffer, getService, groups, offersIn, planNumbers, priceFigure, priceNote, rowsIn, TERMS_NOTE, type ServiceSlug } from "@/data/offers";
+import { assessmentPage, detailPath } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const fix = getOffer("fix");
@@ -15,6 +16,16 @@ export const metadata = pageMeta({
   path: "/services",
 });
 
+/** Link from an offer card to that service's own page, for the services that have one. */
+function MoreLink({ slug }: { slug: ServiceSlug }) {
+  const href = detailPath[slug];
+  return href ? (
+    <p className="mt-7">
+      <ChevLink href={href}>More about {getService(slug).name}</ChevLink>
+    </p>
+  ) : null;
+}
+
 export default function ServicesPage() {
   const websites = group("websites");
   const operations = group("operations");
@@ -24,8 +35,8 @@ export default function ServicesPage() {
       <section className="tile tile-black on-dark text-center px-6 pt-20 md:pt-28 pb-20">
         <h1 className="display text-[48px] sm:text-[64px] md:text-[88px] text-white">Services for contractors and small businesses.</h1>
         <p className="subhead text-[19px] md:text-[24px] mt-5 text-night-muted max-w-[680px] mx-auto">
-          AI implementation, business automation, digital operations, websites and ongoing care for small businesses
-          in Canada.
+          Get found, get every enquiry and spend less time on admin. Websites, online booking and the tools in between,
+          for small businesses in Canada.
         </p>
         <nav aria-label="Service groups" className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
           {groups.map((g) => (
@@ -52,13 +63,14 @@ export default function ServicesPage() {
               <div className="flex flex-col">
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="headline text-[36px] md:text-[48px]">{fix.name}</h3>
-                  <AvailabilityBadge availability={fix.availability} />
+                  <AvailabilityBadge availability={fix.availability} label={fix.badge} />
                 </div>
                 <p className="text-[17px] md:text-[19px] text-ink-2 mt-3 max-w-[440px] leading-[1.45]">{fix.description}</p>
                 <p className="display tabular text-[60px] sm:text-[72px] md:text-[88px] leading-none mt-8">{priceFigure(fix)}</p>
                 <p className="text-[15px] text-ink-2 mt-2">CAD, {priceNote(fix)}.</p>
-                <div className="mt-8">
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                   <Pill href={contactHref("fix")}>{fix.cta}</Pill>
+                  <ChevLink href={detailPath.fix!}>More about website repair</ChevLink>
                 </div>
               </div>
               <div className="lg:pt-3">
@@ -70,7 +82,9 @@ export default function ServicesPage() {
             .filter((o) => o.slug !== "fix")
             .map((o) => (
               <Rise key={o.slug} className="flex">
-                <OfferCard offer={o} className="w-full" />
+                <OfferCard offer={o} className="w-full">
+                  <MoreLink slug={o.slug} />
+                </OfferCard>
               </Rise>
             ))}
 
@@ -129,7 +143,9 @@ export default function ServicesPage() {
           {/* AI Assistant Setup follows Software Integration, which it is part of, across both columns. */}
           {rowsIn("operations").map((o) => (
             <Rise key={o.slug} className={`flex ${o.partOf ? "md:col-span-2" : ""}`}>
-              <OfferCard offer={o} ground="white" className="w-full" />
+              <OfferCard offer={o} ground="white" className="w-full">
+                <MoreLink slug={o.slug} />
+              </OfferCard>
             </Rise>
           ))}
         </div>
@@ -157,13 +173,13 @@ export default function ServicesPage() {
         <Rise>
           <h2 className="headline text-[40px] md:text-[56px]">Not sure where to start?</h2>
           <p className="subhead text-[19px] md:text-[21px] text-white/90 mt-3 max-w-[620px] mx-auto">
-            Tell us what&apos;s going on and we&apos;ll suggest where to start. Or begin with a free audit of your current
-            website.
+            Answer nine questions and see what to fix first. Or tell us what&apos;s going on, and we&apos;ll suggest where
+            to start.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Pill href={contactHref("not-sure")}>Get in touch</Pill>
-            <Pill href="/audit" variant="ghost">
-              Free website audit
+            <Pill href={assessmentPage.path} variant="ghost">
+              Take the free assessment
             </Pill>
           </div>
         </Rise>

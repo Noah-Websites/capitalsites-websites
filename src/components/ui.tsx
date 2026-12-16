@@ -12,6 +12,14 @@ export function Chevron() {
 
 export function ChevLink({ href, children }: { href: string; children: ReactNode }) {
   const external = href.startsWith("http");
+  // The concept sites are static files, not routes, so they need a full page load.
+  if (href.startsWith("/demos/"))
+    return (
+      <a href={href} className="chev">
+        {children}
+        <Chevron />
+      </a>
+    );
   return external ? (
     <a href={href} className="chev" target="_blank" rel="noopener noreferrer">
       {children}

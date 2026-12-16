@@ -41,7 +41,7 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
   const tagged = hasAttribution(attribution);
 
   return (
-    <div className="max-w-[1024px] mx-auto grid lg:grid-cols-[1fr_560px] gap-10 lg:gap-16 items-start">
+    <div className="max-w-[1024px] mx-auto grid lg:grid-cols-[1fr_560px] lg:grid-rows-[auto_1fr] gap-10 lg:gap-x-16 items-start">
       <div className="pt-2">
         <h1 className="display text-[48px] md:text-[72px]">Let&apos;s talk.</h1>
         <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 max-w-[440px]">
@@ -61,24 +61,13 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
             </>
           )}
         </p>
-        <div className="mt-10 space-y-4">
-          <div>
-            <ChevLink href="https://calendly.com/capitalsitesottawa/website-consult">Book a consult call</ChevLink>
-          </div>
-          <p className="text-[17px] text-ink-2">
-            Prefer email?{" "}
-            <a href="mailto:capitalsitesottawa@gmail.com" className="text-ink underline underline-offset-3 hover:text-red">
-              capitalsitesottawa@gmail.com
-            </a>
-          </p>
-        </div>
       </div>
 
       <form
         action={FORM_ACTION}
         method="POST"
         data-lead-form="contact"
-        className="card-tile bg-white p-7 md:p-10 space-y-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)]"
+        className="card-tile bg-white p-7 md:p-10 space-y-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)] lg:col-start-2 lg:row-start-1 lg:row-span-2"
       >
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_subject" value="New Project Inquiry - CapitalSites" />
@@ -129,7 +118,7 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
                   <p className="text-[15px] font-semibold text-ink" data-testid="service-price">
                     {offer.name}: {priceLine(offer)}
                   </p>
-                  <AvailabilityBadge availability={offer.availability} />
+                  <AvailabilityBadge availability={offer.availability} label={offer.badge} />
                 </div>
                 <p className="text-[14px] text-ink-2 mt-1.5 leading-[1.45]" data-testid="service-description">
                   {offer.summary}
@@ -207,6 +196,19 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
           </Link>
         </p>
       </form>
+
+      {/* After the form, so on phones the form comes first; beside it from lg up. */}
+      <div className="space-y-4 lg:col-start-1 lg:row-start-2">
+        <div>
+          <ChevLink href="https://calendly.com/capitalsitesottawa/website-consult">Book a consult call</ChevLink>
+        </div>
+        <p className="text-[17px] text-ink-2">
+          Prefer email?{" "}
+          <a href="mailto:capitalsitesottawa@gmail.com" className="text-ink underline underline-offset-3 hover:text-red">
+            capitalsitesottawa@gmail.com
+          </a>
+        </p>
+      </div>
     </div>
   );
 }

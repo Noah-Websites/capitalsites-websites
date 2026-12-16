@@ -9,8 +9,9 @@
  *   characters, and dropped entirely if they look like an email address.
  * - Kept in this browser tab's sessionStorage so they survive moving between pages: gone when the tab closes,
  *   and after 7 days at most. No cookie. A newer tagged link replaces older tags; untagged pages leave them.
- * - The contact form adds them to the enquiry as hidden fields, only when there are some, and only if the
- *   visitor sends the form.
+ * - The contact, audit and assessment forms add them to the enquiry as hidden fields, only when there are some,
+ *   and only if the visitor sends the form.
+ * - If the visitor opens our Calendly booking link, they're added to that link at the moment of the click.
  */
 export const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 export type AttributionKey = (typeof ATTRIBUTION_KEYS)[number];
@@ -78,4 +79,22 @@ export function captureAttribution(search = window.location.search, now = Date.n
     /* storage blocked: nothing kept for later pages */
   }
   return fresh;
+}
+
+const isCalendly = (u: URL) => u.protocol === "https:" && u.hostname === "calendly.com";
+
+/**
+ * A Calendly booking link with this tab's campaign tags added, so a booked call shows which ad or link it came
+ * from (Calendly keeps the five utm_ tags with the booking). Any other link, or a visit without tags, is unchanged.
+ */
+export function withAttribution(href: string, a: Attribution): string {
+  let u: URL;
+  try {
+    u = new URL(href);
+  } catch {
+    return href;
+  }
+  if (!isCalendly(u) || !hasAttribution(a)) return href;
+  for (const k of ATTRIBUTION_KEYS) if (a[k]) u.searchParams.set(k, a[k]!);
+  return u.toString();
 }

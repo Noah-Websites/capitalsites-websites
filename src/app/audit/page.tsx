@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Check } from "@/components/ui";
+import AttributionFields from "@/components/AttributionFields";
+import { Check, ChevLink } from "@/components/ui";
 import { contactHref } from "@/data/offers";
+import { assessmentPage, guidePages } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -30,6 +32,13 @@ export default function AuditPage() {
               </li>
             ))}
           </ul>
+          <p className="text-[17px] text-ink-2 mt-10 max-w-[480px] leading-[1.5]">
+            Rather check it yourself, or is the website not the problem?
+          </p>
+          <div className="mt-3 flex flex-col items-start gap-2">
+            <ChevLink href={guidePages.checklist.path}>The 15-minute website checklist</ChevLink>
+            <ChevLink href={assessmentPage.path}>Free technology assessment</ChevLink>
+          </div>
         </div>
 
         <form
@@ -57,6 +66,7 @@ export default function AuditPage() {
             <label htmlFor="website" className="field-label">Website URL</label>
             <input type="url" id="website" name="website_url" required placeholder="https://yourbusiness.com" className="field" autoComplete="url" />
           </div>
+          <AttributionFields />
           <button type="submit" className="pill pill-red w-full">
             Request free audit
           </button>

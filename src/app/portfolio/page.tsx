@@ -1,6 +1,7 @@
 import Rise from "@/components/Rise";
-import { Pill, Chevron, MacBook, IPhone } from "@/components/ui";
+import { Pill, Chevron, ChevLink, MacBook, IPhone } from "@/components/ui";
 import { firstYearNote, getOffer, priceLine } from "@/data/offers";
+import { assessmentPage, servicePages } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const plan = getOffer("plan");
@@ -9,6 +10,14 @@ const planLine = `${plan.name} · ${priceLine(plan)} (${firstYearNote()})`;
 const premiumLine = `${premium.name} · ${priceLine(premium)}`;
 
 const projects = [
+  {
+    slug: "ironhill",
+    name: "Ironhill",
+    location: "Carleton Place, Lanark County",
+    plan: planLine,
+    desc: "Concept site for an excavation and general contracting company. Services, a service-area map, the kind of work they do, and a three-step quote request with call buttons on every screen.",
+    tile: "tile-snow",
+  },
   {
     slug: "fade-and-co",
     name: "Fade & Co.",
@@ -32,14 +41,6 @@ const projects = [
     plan: premiumLine,
     desc: "Concept storefront for a clothing boutique. Products with size selection, a working shopping bag, a lookbook and store FAQs. Checkout is switched off in the demo.",
     tile: "tile-ink on-dark",
-  },
-  {
-    slug: "ironhill",
-    name: "Ironhill",
-    location: "Carleton Place, Lanark County",
-    plan: planLine,
-    desc: "Concept site for an excavation and general contracting company. Services, a service-area map, the kind of work they do, and a three-step quote request with call buttons on every screen.",
-    tile: "tile-snow",
   },
 ];
 
@@ -95,10 +96,16 @@ export default function PortfolioPage() {
       <section className="bg-white text-center px-6 py-24 md:py-32">
         <h2 className="headline text-[40px] md:text-[56px]">Want this for your business?</h2>
         <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-3 max-w-[620px] mx-auto">
-          Get a free audit of your current site, then we&apos;ll quote a rebuild based on what needs fixing.
+          Start with the free assessment. If you need a new site, we&apos;ll quote it based on what needs fixing.
         </p>
         <div className="mt-8">
-          <Pill href="/audit">Get a free audit</Pill>
+          <Pill href={assessmentPage.path}>Take the free assessment</Pill>
+        </div>
+        <div className="mt-6">
+          <ChevLink href={servicePages.websites.path}>What&apos;s included in a website</ChevLink>
+        </div>
+        <div className="mt-3">
+          <ChevLink href="/demo">Try the operations demo</ChevLink>
         </div>
       </section>
     </>

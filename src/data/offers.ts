@@ -44,6 +44,8 @@ export type Offer = {
   /** Set on a service shown as part of a product rather than as a product of its own. */
   partOf?: OfferSlug;
   availability: Availability;
+  /** Replaces the status badge's wording where "Available" alone would say too much, e.g. setups from a date. */
+  badge?: string;
   /** One line, customer-side. */
   summary: string;
   /** Plain, specific description of what it does. */
@@ -190,13 +192,14 @@ export const offers: Offer[] = [
     name: "Online Booking",
     group: "operations",
     availability: "available",
+    badge: "Setups from Dec 23",
     summary: "Customers book a visit in your own Google Calendar.",
     description:
-      "We set up booking in Google Calendar appointment schedules, in your own Google account, with your hours, travel buffer, notice period and holiday closures. A free Google account includes one booking page and confirmation emails; automatic reminders need a paid Google plan. Other booking tools on request, once we've tested them. We don't host our own booking system. First setups from December 23, subject to confirmed availability.",
+      "We set up booking in Google Calendar appointment schedules, in your own Google account, with your hours, travel buffer, notice period and holiday closures. A free Google account includes one booking page and confirmation emails; automatic reminders need a paid Google plan. Other booking tools on request, once we've tested them. We don't host our own booking system. Enquiries are open now; setups start from December 23, subject to our readiness checks and confirmed availability.",
     includes: ["Booking in Google Calendar, in your own Google account", "Your hours, travel buffer, notice period and holiday closures", "No booking system hosted by us"],
     price: { kind: "one-time", amount: 299 },
     payment: AVAILABLE_SETUP_PAYMENT,
-    contactLabel: "Online Booking",
+    contactLabel: "Online Booking (setups from December 23)",
     cta: "Set up online booking",
     placeholder: "Which calendar or job software do you use, and how do customers book today?",
   },
@@ -243,18 +246,18 @@ export const subServices: Offer[] = [
     name: "AI Assistant Setup",
     group: "operations",
     partOf: "integration",
-    availability: "available",
+    availability: "validation",
     summary: "An AI assistant set up for your business, in your own account.",
     description:
-      "We configure an AI assistant for your business in your own account, with customized instructions, practical workflows and an organized knowledge pack about your business, then test it with you, train you and hand it over. Nothing is sent automatically, and no customer information goes to the AI service without your authorization and agreed safeguards. You pay any AI subscription directly. We set it up on Gemini, in your own Google account. It drafts; you review and send every message. Don't paste customers' personal details into it: Google may keep chats and have them reviewed. Complex AI integrations are quoted separately. First setups from December 23, subject to confirmed availability.",
+      "We configure an AI assistant for your business in your own account, with customized instructions, practical workflows and an organized knowledge pack about your business, then test it with you, train you and hand it over. Nothing is sent automatically, and no customer information goes to the AI service without your authorization and agreed safeguards. You pay any AI subscription directly. We set it up on Gemini, in your own Google account. It drafts; you review and send every message. Don't paste customers' personal details into it: Google may keep chats and have them reviewed. Complex AI integrations are quoted separately.",
     includes: [
       "An AI assistant configured for your business, in your own account",
       "Customized instructions, practical workflows and an organized business knowledge pack",
       "Testing, training and handover",
     ],
     price: { kind: "one-time", amount: 399 },
-    payment: AVAILABLE_SETUP_PAYMENT,
-    contactLabel: "AI Assistant Setup",
+    payment: ONE_TIME_SETUP_PAYMENT,
+    contactLabel: "AI Assistant Setup (in validation)",
     cta: "Ask about AI Assistant Setup",
     placeholder: "What would you like an AI assistant to help with, and which AI tools do you use today?",
   },
@@ -435,7 +438,7 @@ export const groups: { id: GroupId; name: string; title: string; intro: string }
     name: "Digital Operations",
     title: "Digital Operations.",
     intro:
-      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Online Booking and AI Assistant Setup are available now, with first setups from December 23, subject to confirmed availability. Estimate Request Setup and Quote Follow-up are open for founding pilot applications, and Software Integration for discovery enquiries; none of these takes payment before it has passed our testing, and no date is promised.",
+      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Online Booking is open for enquiries, with setups from December 23, subject to our readiness checks and confirmed availability. Estimate Request Setup and Quote Follow-up are open for founding pilot applications, Software Integration for discovery enquiries, and its AI Assistant Setup is in validation; none of these takes payment before it has passed our testing, and no date is promised.",
   },
   {
     id: "care",

@@ -1,18 +1,26 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CURRENCY_NOTE, TERMS_NOTE } from "@/data/offers";
+import { assessmentPage, calculatorPages, resourcesHub, servicePages, solutionPages } from "@/data/pages";
 import { SLOGAN } from "@/lib/seo";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
+
+const toLink = (p: { path: string; name: string }) => ({ href: p.path, label: p.name });
 
 const cols = [
   {
     title: "Services",
     links: [
-      { href: "/services#websites", label: "Websites" },
+      ...Object.values(servicePages).map(toLink),
       { href: "/services#operations", label: "Digital Operations" },
       { href: "/services#care", label: "Digital Care" },
       { href: "/pricing", label: "Pricing" },
     ],
+  },
+  { title: "Solutions", links: Object.values(solutionPages).map(toLink) },
+  {
+    title: "Free tools",
+    links: [toLink(assessmentPage), ...Object.values(calculatorPages).map(toLink), { ...toLink(resourcesHub), label: "All guides" }],
   },
   {
     title: "Studio",
@@ -27,7 +35,6 @@ const cols = [
     title: "Get in touch",
     links: [
       { href: "/contact", label: "Contact" },
-      { href: "/audit", label: "Free website audit" },
       { href: "mailto:capitalsitesottawa@gmail.com", label: "Email" },
     ],
   },
@@ -42,7 +49,7 @@ export default function Footer() {
         <p className="pb-4 border-b border-line">
           {CURRENCY_NOTE} {TERMS_NOTE}
         </p>
-        <div className="grid grid-cols-2 sm:grid-cols-[1.2fr_1fr_1fr_1fr] gap-6 py-6 border-b border-line">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1.1fr_1.3fr_0.9fr_0.7fr] gap-x-6 gap-y-8 py-6 border-b border-line">
           <div className="col-span-2 sm:col-span-1">
             <Link href="/" className="inline-block" aria-label="CapitalSites home">
               <Image src="/logo-full.png" alt="CapitalSites" width={424} height={411} className="h-24 w-auto" />
@@ -52,10 +59,10 @@ export default function Footer() {
           {cols.map((c) => (
             <div key={c.title}>
               <h2 className="font-semibold text-ink mb-2">{c.title}</h2>
-              <ul className="space-y-1.5">
+              <ul>
                 {c.links.map((l) => (
                   <li key={l.label}>
-                    <Link href={l.href} className="hover:underline hover:text-ink">
+                    <Link href={l.href} className="inline-block py-[3px] hover:underline hover:text-ink">
                       {l.label}
                     </Link>
                   </li>

@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Demo: Maple Home Services (fictional)",
   description:
-    "See how estimate requests, owner alerts, booking, quote follow-up and system health work for a contractor or home-service business. Maple Home Services is fictional; nothing you type is sent anywhere.",
+    "Try a fictional home-service business: send an estimate request, book a visit and see a quote reminder arrive. Nothing you type is sent anywhere.",
   path: "/demo",
 });
 

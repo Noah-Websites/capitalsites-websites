@@ -94,6 +94,8 @@ input, textarea, select, button { font: inherit; }
   cursor: pointer;
   white-space: nowrap;
 }
+/* The longest labels are wider than a card on the narrowest phones; let them wrap instead of widening the page. */
+@media (max-width: 359px) { .pill { white-space: normal; text-align: center; } }
 .pill:active { transform: scale(0.97); }
 .pill:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
 .on-dark .pill:focus-visible { outline-color: var(--color-white); }

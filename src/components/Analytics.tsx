@@ -4,7 +4,8 @@
  * Consent choice plus Google Analytics events. Renders nothing, and never loads Google, except on the
  * production address (see src/lib/analytics.ts).
  *
- * Events: generate_lead (a form reached /thanks), click_email, cta_click (primary buttons, marked
+ * Events: generate_lead (a form reached /thanks), click_calendly (our booking link was opened, once per page load;
+ * not yet a booking), click_email, cta_click (primary buttons, marked
  * data-cta="primary"), and the demo's demo_start and demo_complete (sent from MapleDemo). Page views come from
  * gtag's own page_view and its history-change page views for in-app navigation.
  */
@@ -46,6 +47,7 @@ export default function Analytics() {
   const [open, setOpen] = useState(false);
   const [focusOnOpen, setFocusOnOpen] = useState(false);
   const firstButton = useRef<HTMLButtonElement>(null);
+  const calendlyCounted = useRef(false);
 
   useEffect(() => {
     if (!analyticsAllowedHere()) return;
@@ -68,6 +70,11 @@ export default function Analytics() {
       const href = a.getAttribute("href") || "";
       if (href.startsWith("mailto:")) track("click_email", { link_location: where(a) });
       else if (href.startsWith("tel:")) track("click_phone", { link_location: where(a) });
+      else if (/^https:\/\/calendly\.com\//.test(href)) {
+        // Once per page load, so opening the link again isn't counted as another visitor's interest.
+        if (!calendlyCounted.current) track("click_calendly", { link_location: where(a) });
+        calendlyCounted.current = true;
+      }
       else if (a.dataset.cta === "primary")
         track("cta_click", {
           cta_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100),

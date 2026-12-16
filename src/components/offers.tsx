@@ -26,8 +26,8 @@ const badgeStyle: Record<Availability, string> = {
   "coming-soon": "bg-white text-ink-2 ring-1 ring-line",
 };
 
-/** Availability tag, from offers.ts: "Available", "Pilot applications open", "Reservations open", "Discovery enquiries open", "In validation" or "Coming soon". */
-export function AvailabilityBadge({ availability, className = "" }: { availability: Availability; className?: string }) {
+/** Availability tag, from offers.ts: "Available", "Pilot applications open", "Reservations open", "Discovery enquiries open", "In validation" or "Coming soon", or the offer's own `badge` wording. */
+export function AvailabilityBadge({ availability, label, className = "" }: { availability: Availability; label?: string; className?: string }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold whitespace-nowrap ${badgeStyle[availability]} ${className}`}
@@ -37,7 +37,7 @@ export function AvailabilityBadge({ availability, className = "" }: { availabili
           <path d="M2.5 6.5 5 9l4.5-5.5" />
         </svg>
       )}
-      {availabilityInfo[availability].badge}
+      {label ?? availabilityInfo[availability].badge}
     </span>
   );
 }
@@ -73,7 +73,7 @@ export function OfferCard({
       {o.partOf && <p className="text-[14px] font-semibold text-ink-2 mb-2">{partOfLine(o)}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <h3 className="headline text-[32px] md:text-[36px]">{o.name}</h3>
-        <AvailabilityBadge availability={o.availability} />
+        <AvailabilityBadge availability={o.availability} label={o.badge} />
       </div>
       <p className="text-[17px] text-ink-2 mt-3 leading-[1.5]">{o.description}</p>
       <h4 className="text-[15px] font-semibold mt-7">{o.monthlyIncludes ? "The build" : "What you get"}</h4>
@@ -147,7 +147,7 @@ export function PriceTable({ group, extra = [] }: { group: GroupId; extra?: Grou
               </th>
               <td className="py-6 pr-6">{price(o)}</td>
               <td className="py-6 pr-4">
-                <AvailabilityBadge availability={o.availability} />
+                <AvailabilityBadge availability={o.availability} label={o.badge} />
               </td>
               <td className="py-6 text-right">
                 <ChevLink href={contactHref(o.slug)}>{o.cta}</ChevLink>
@@ -161,7 +161,7 @@ export function PriceTable({ group, extra = [] }: { group: GroupId; extra?: Grou
           <li key={o.slug} className="py-6 first:pt-2 last:pb-2">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-ink">{o.name}</h3>
-              <AvailabilityBadge availability={o.availability} />
+              <AvailabilityBadge availability={o.availability} label={o.badge} />
             </div>
             <p className="text-[15px] text-ink-2 mt-1 leading-[1.45]">{summary(o)}</p>
             <div className="mt-3">{price(o)}</div>

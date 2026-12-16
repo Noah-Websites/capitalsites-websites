@@ -448,7 +448,7 @@ const finish = async (s) => {
     await finish(s);
   }
 
-  /* 10. The audit form is out of scope and unchanged, even with tags. */
+  /* 10. The audit form: its own fields stay as they were; a tagged visit adds the tags and nothing else. */
   if (run(10)) {
     const s = await session(browser, { consent: "denied" });
     await s.goto(BASE + "/audit?utm_source=facebook&utm_medium=paid_social");
@@ -456,7 +456,7 @@ const finish = async (s) => {
     await s.page.fill("#email", TEST.email);
     await s.page.fill("#website", "https://example.com");
     await send(s);
-    check("audit form: fields unchanged", sameList(postKeys(s.posts[0]), AUDIT_FIELDS), { keys: postKeys(s.posts[0]) });
+    check("audit form: own fields plus the two tags", sameList(postKeys(s.posts[0]), [...AUDIT_FIELDS, "utm_source", "utm_medium"]), { keys: postKeys(s.posts[0]) });
     await finish(s);
   }
 

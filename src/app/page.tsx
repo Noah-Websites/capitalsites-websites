@@ -15,6 +15,7 @@ import {
   TERMS_NOTE,
   type Offer,
 } from "@/data/offers";
+import { assessmentPage, calculatorPages, guidePages, servicePages, solutionPages, solutionsHub } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const fix = getOffer("fix");
@@ -47,14 +48,24 @@ function HeroLink({ href, children }: { href: string; children: React.ReactNode 
 const featured: { offer: Offer; secondary: { href: string; label: string }; note: string }[] = [
   {
     offer: fix,
-    secondary: { href: "/services#website-fix", label: "How the Fix works" },
+    secondary: { href: servicePages.repair.path, label: "How the Fix works" },
     note: "Examples: a booking button, a contact form or a phone link. No charge if we can't fix it.",
   },
   {
     offer: plan,
-    secondary: { href: "/pricing", label: "See plan pricing" },
+    secondary: { href: servicePages.websites.path, label: "How the plan works" },
     note: plan.description,
   },
+];
+
+/** Everyday problems, in the owner's words, each leading to the page that deals with it. */
+const problems = [
+  { title: "Your form says “sent”, but nothing arrives.", href: servicePages.repair.path, label: "Get one thing fixed" },
+  { title: "You call back, and they've hired someone else.", href: guidePages.enquiries.path, label: "Stop missing enquiries" },
+  { title: "Quotes go out and nobody answers.", href: guidePages.quotes.path, label: "Follow up without nagging" },
+  { title: "One visit takes six messages to book.", href: servicePages.booking.path, label: "Let customers pick a time" },
+  { title: "Your website is years out of date.", href: servicePages.websites.path, label: "Get a site that's looked after" },
+  { title: "Your evenings go to paperwork.", href: calculatorPages.admin.path, label: "Work out what it costs" },
 ];
 
 const demoShots = [
@@ -67,7 +78,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="tile tile-hero on-dark pt-16 md:pt-24 text-center">
+      <section className="tile tile-hero on-dark pt-12 md:pt-24 text-center">
         <div className="px-6">
           <h1 className="display text-[56px] sm:text-[80px] lg:text-[112px] leading-[0.95] text-white">
             Better systems.
@@ -88,33 +99,32 @@ export default function Home() {
               See pricing
             </Pill>
           </div>
-          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3">
-            <HeroLink href="/demo">Try the operations demo</HeroLink>
-            <HeroLink href={contactHref("ai-assistant")}>Ask about AI Assistant Setup</HeroLink>
+          <div className="mt-6 flex justify-center">
+            <HeroLink href={assessmentPage.path}>Take the free assessment</HeroLink>
           </div>
         </div>
-        <Rise className="mt-14 md:mt-16 px-6">
+        {/* A contractor's website, not the operations demo, which shows services still in pilot. On phones only the top
+            of the screen shows, so the two offers below come sooner. */}
+        <Rise className="mt-8 sm:mt-14 md:mt-16 px-6">
           <div className="hidden sm:block max-w-[920px] mx-auto translate-y-[6%]">
-            <MacBook
-              src="/shots/maple-demo-desktop.jpg"
-              alt="The fictional Maple Home Services demo on a laptop: a list of estimate requests"
-              priority
-            />
+            <MacBook src="/shots/ironhill-desktop.jpg" alt="Ironhill, a concept website for a fictional contractor, on a laptop" priority />
           </div>
-          <div className="sm:hidden w-[64%] max-w-[260px] mx-auto translate-y-[14%]">
-            <IPhone src="/shots/maple-demo-mobile.jpg" alt="The fictional Maple Home Services demo on a phone: a list of estimate requests" />
+          <div className="sm:hidden h-[200px] overflow-hidden">
+            <div className="w-[64%] max-w-[240px] mx-auto">
+              <IPhone src="/shots/ironhill-mobile.jpg" alt="Ironhill, a concept website for a fictional contractor, on a phone" />
+            </div>
           </div>
         </Rise>
       </section>
 
       {/* Two featured offers */}
-      <section className="bg-white px-3 pt-24 md:pt-32 pb-3">
+      <section className="bg-white px-3 pt-14 md:pt-32 pb-3">
         <Rise className="text-center px-6">
           <h2 className="headline text-[40px] md:text-[56px]">Two ways to start.</h2>
           <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2">Both are available today.</p>
         </Rise>
         {/* Both cards share one row grid (subgrid), so title, badge, text, list, price and actions line up. */}
-        <div className="mt-12 grid gap-3 md:grid-cols-2 md:grid-rows-[repeat(6,auto)] md:gap-y-0">
+        <div className="mt-8 md:mt-12 grid gap-3 md:grid-cols-2 md:grid-rows-[repeat(6,auto)] md:gap-y-0">
           {featured.map(({ offer: o, secondary, note }) => (
             <Rise
               key={o.slug}
@@ -122,7 +132,7 @@ export default function Home() {
             >
               <h3 className="headline text-[36px] md:text-[48px]">{o.name}</h3>
               <div className="mt-3">
-                <AvailabilityBadge availability={o.availability} />
+                <AvailabilityBadge availability={o.availability} label={o.badge} />
               </div>
               <p className="text-[17px] md:text-[19px] text-ink-2 mt-4 leading-[1.45]">{o.summary}</p>
               <ul className="mt-6 space-y-3">
@@ -152,6 +162,33 @@ export default function Home() {
         </div>
         <p className="pt-16 pb-12 px-6 text-center text-[14px] leading-[1.6] text-ink-2 max-w-[720px] mx-auto">
           {CURRENCY_NOTE} {TERMS_NOTE}
+        </p>
+      </section>
+
+      {/* Start with the problem */}
+      <section aria-labelledby="problems-title" className="bg-white px-6 pt-12 md:pt-16 pb-24 md:pb-32">
+        <Rise className="text-center">
+          <h2 id="problems-title" className="headline text-[40px] md:text-[56px]">
+            What keeps going wrong?
+          </h2>
+          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2">Start with the problem. The technology comes second.</p>
+        </Rise>
+        <ul className="mt-12 max-w-[1024px] mx-auto grid gap-x-10 sm:grid-cols-2">
+          {problems.map((p) => (
+            <li key={p.href} className="border-t border-line py-6">
+              <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{p.title}</h3>
+              <p className="mt-2">
+                <ChevLink href={p.href}>{p.label}</ChevLink>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="max-w-[1024px] mx-auto border-t border-line pt-6 text-[17px] text-ink-2 leading-[1.6]">
+          See what this looks like for{" "}
+          <Link href={solutionPages.contractors.path} className="text-ink underline underline-offset-3 hover:text-red">contractors</Link>,{" "}
+          <Link href={solutionPages.cleaning.path} className="text-ink underline underline-offset-3 hover:text-red">cleaning companies</Link>,{" "}
+          <Link href={solutionPages.automotive.path} className="text-ink underline underline-offset-3 hover:text-red">auto shops and detailers</Link>, or{" "}
+          <Link href={solutionsHub.path} className="text-ink underline underline-offset-3 hover:text-red">any service business</Link>.
         </p>
       </section>
 
@@ -233,7 +270,7 @@ export default function Home() {
             ))}
           </dl>
           <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
-            <ChevLink href="/services#websites">Website services</ChevLink>
+            <ChevLink href={servicePages.websites.path}>Website services</ChevLink>
             <ChevLink href="/portfolio">See concept websites</ChevLink>
           </div>
         </Rise>
