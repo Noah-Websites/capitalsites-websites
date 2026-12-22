@@ -45,6 +45,10 @@ const ok = (v, m) => {
         posts.push(Object.fromEntries(sent));
         lastKeys = [...sent.keys()]; // in order, repeats included
         if (sendMode === "slow-thanks") await new Promise((r) => setTimeout(r, 1500));
+        if (sendMode === "slow-fail") {
+          await new Promise((r) => setTimeout(r, 1200));
+          return route.abort("connectionreset").catch(() => {}); // the visitor may have left already
+        }
         if (sendMode === "fail") return route.abort("connectionreset");
         if (sendMode.endsWith("thanks")) return route.fulfill({ status: 200, contentType: "text/html", body: `<title>sent</title><meta http-equiv="refresh" content="0;url=${BASE}/thanks">` });
         return route.fulfill({ status: 200, contentType: "text/html", body: "<title>held</title>held" });
@@ -55,6 +59,7 @@ const ok = (v, m) => {
     const p = await ctx.newPage();
     // Pages arrive prebuilt, and a form becomes live a moment later. Reading it before that gives random results.
     const goto = p.goto.bind(p);
+    p.gotoEarly = goto; // without the wait
     p.goto = async (url, options) => {
       const response = await goto(url, options);
       await p.waitForFunction(() => {
@@ -253,6 +258,51 @@ const ok = (v, m) => {
       await p.context().close();
     });
   }
+
+  await check("text typed before the page's scripts arrive is kept, and so is a service picked by then", async () => {
+    for (const f of [...FORMS, { ...FORMS[0], early: true }, { ...FORMS[0], path: "/contact", early: true }]) {
+      const p = await open(375);
+      await p.route("**/*.js", async (route) => {
+        await new Promise((r) => setTimeout(r, 1500));
+        await route.fallback();
+      });
+      const live = () => Object.keys(document.querySelector("form[data-lead-form]")).some((k) => k.startsWith("__reactProps"));
+      await p.gotoEarly(BASE + f.path, { waitUntil: "commit" });
+      await p.waitForSelector("form[data-lead-form] button[type=submit]");
+      for (const [k, val] of Object.entries(f.fill)) await p.fill(k, val);
+      if (f.early) await p.selectOption("#package", f.pick);
+      ok(!(await p.evaluate(live)), `${f.path}: the page was live too soon to test this`);
+      await p.waitForFunction(live);
+      await p.waitForTimeout(400);
+      for (const [k, val] of Object.entries(f.fill)) ok((await p.inputValue(k)) === val, `${f.path}: ${k} was wiped`);
+      if (f.path.startsWith("/contact")) ok((await p.getByTestId("service-slug").inputValue()) === (f.early ? "custom-ai" : "fix"), `${f.path}: ${f.early ? "the early choice was lost" : "the link's service wasn't applied"}`);
+      await p.context().close();
+    }
+  });
+
+  await check("leaving while a send is under way, then coming back, keeps the text", async () => {
+    for (const f of FORMS)
+      for (const ms of [0, 150, 600]) {
+        const p = await open(1280);
+        await p.goto(BASE + f.path);
+        await fillForm(p, f);
+        sendMode = "slow-fail";
+        await p.evaluate((wait) => {
+          document.querySelector("form[data-lead-form]").requestSubmit();
+          setTimeout(() => (location.href = "/about"), wait);
+        }, ms);
+        // Leaving cancels the send's own page load, which waitForURL would report as an error.
+        for (let i = 0; i < 100 && new URL(p.url()).pathname !== "/about"; i++) await p.waitForTimeout(100);
+        ok(new URL(p.url()).pathname === "/about", `${f.path} after ${ms} ms: never left the page`);
+        await p.waitForLoadState();
+        await p.goto(BASE + f.path);
+        await p.waitForFunction(() => /couldn.t confirm/.test(document.querySelector("[data-testid=send-status]").textContent));
+        ok((await sendState(p)).busy === null, `${f.path} after ${ms} ms: the button stayed locked`);
+        for (const [k, val] of Object.entries(f.fill)) ok((await p.inputValue(k)).endsWith(val), `${f.path} after ${ms} ms: ${k} was lost`);
+        if (f.pick) ok((await p.inputValue("#package")) === f.pick, `${f.path} after ${ms} ms: the chosen service was lost`);
+        await p.context().close();
+      }
+  });
 
   await check("Back to a page kept exactly as it was mid-send: the button is unlocked and it says so", async () => {
     const p = await open(375);

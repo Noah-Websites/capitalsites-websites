@@ -1,5 +1,4 @@
-import { Suspense } from "react";
-import ContactForm, { ContactFromParams, type ProductStatus } from "@/components/ContactForm";
+import ContactForm, { type ProductStatus } from "@/components/ContactForm";
 import { products } from "@/data/products";
 import { pageMeta } from "@/lib/seo";
 
@@ -16,9 +15,7 @@ const status: ProductStatus = Object.fromEntries(products.map((p) => [p.id, { la
 export default function ContactPage() {
   return (
     <section className="bg-snow px-4 md:px-6 py-16 md:py-24">
-      <Suspense fallback={<ContactForm status={status} />}>
-        <ContactFromParams status={status} />
-      </Suspense>
+      <ContactForm status={status} />
     </section>
   );
 }

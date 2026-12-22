@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import LeadForm, { SendButton } from "@/components/LeadForm";
@@ -25,22 +25,37 @@ export type ProductStatus = Record<string, { label: string; statement: string }>
 
 const GROUPS = [...new Set(contactOptions.map((o) => o.group))];
 
-/* Reads ?service= and hands it to the form. Must sit inside <Suspense>. */
-export function ContactFromParams({ status }: { status: ProductStatus }) {
-  const params = useSearchParams();
-  const resolved = resolveContactSlug(params.get("service"));
-  return <ContactForm initial={resolved?.slug} alias={resolved?.alias} status={status} />;
+/* Tells the form about ?service=, now and when another link changes it. Must sit inside <Suspense>. */
+function ServiceLink({ onService }: { onService: (service: string | null) => void }) {
+  const service = useSearchParams().get("service");
+  useEffect(() => onService(service), [service, onService]);
+  return null;
 }
 
-export default function ContactForm({ initial, alias, status }: { initial?: ContactSlug; alias?: string; status: ProductStatus }) {
-  const [value, setValue] = useState<ContactSlug | "">(initial ?? "");
-  const [fromAlias, setFromAlias] = useState(alias);
-  // Another service link, or Back, changes the choice but keeps what the visitor has typed.
+export default function ContactForm({ status }: { status: ProductStatus }) {
+  const [value, setValue] = useState<ContactSlug | "">("");
+  const [fromAlias, setFromAlias] = useState<string>();
+  // The link's service is applied to the form that's already on the page. Swapping in a new form instead would wipe
+  // what someone on a slow connection has typed by then. Each link counts once, so it can't undo a later choice.
+  const applied = useRef<string | null>(null);
+  const applyService = useCallback((service: string | null) => {
+    if (service === applied.current) return;
+    applied.current = service;
+    const resolved = resolveContactSlug(service);
+    if (!resolved) return;
+    setValue(resolved.slug);
+    setFromAlias(resolved.alias);
+  }, []);
+  // A service picked before the page's scripts arrived. Read while first drawing, because React then resets the list.
+  const [early] = useState(() => (typeof document === "undefined" ? "" : (document.querySelector<HTMLSelectElement>("select#package")?.value ?? "")));
+  // At start-up, before anything kept from a failed send is put back.
   useEffect(() => {
-    if (!initial) return;
-    setValue(initial);
-    setFromAlias(alias);
-  }, [initial, alias]);
+    const service = new URLSearchParams(window.location.search).get("service");
+    const choice = contactOptions.find((o) => o.label === early);
+    if (!choice) return applyService(service);
+    applied.current = service;
+    setValue(choice.slug);
+  }, [applyService, early]);
   const picked = getContactOption(value);
   const offer = picked?.offer;
   const product = picked && status[picked.slug];
@@ -55,6 +70,9 @@ export default function ContactForm({ initial, alias, status }: { initial?: Cont
 
   return (
     <div className="max-w-[1120px] mx-auto grid lg:grid-cols-[1fr_560px] lg:grid-rows-[auto_1fr] gap-10 lg:gap-x-16 items-start">
+      <Suspense fallback={null}>
+        <ServiceLink onService={applyService} />
+      </Suspense>
       <div className="pt-2">
         <h1 className="h-page">Let&apos;s talk.</h1>
         <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 max-w-[440px]">
