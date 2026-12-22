@@ -37,16 +37,16 @@ const ok = (v, m) => {
   let lastKeys = [];
   const open = async (width, height = 900, extra = {}) => {
     const ctx = await browser.newContext({ viewport: { width, height }, ...extra });
-    await ctx.route("**/*", (route) => {
+    await ctx.route("**/*", async (route) => {
       const url = route.request().url();
       if (new URL(url).origin === new URL(BASE).origin || url.startsWith("data:")) return route.continue();
       if (new URL(url).hostname === "formsubmit.co") {
         const sent = new URLSearchParams(route.request().postData() || "");
         posts.push(Object.fromEntries(sent));
         lastKeys = [...sent.keys()]; // in order, repeats included
-        if (sendMode === "hang") return; // a service that never answers
+        if (sendMode === "slow-thanks") await new Promise((r) => setTimeout(r, 1500));
         if (sendMode === "fail") return route.abort("connectionreset");
-        if (sendMode === "thanks") return route.fulfill({ status: 200, contentType: "text/html", body: `<title>sent</title><meta http-equiv="refresh" content="0;url=${BASE}/thanks">` });
+        if (sendMode.endsWith("thanks")) return route.fulfill({ status: 200, contentType: "text/html", body: `<title>sent</title><meta http-equiv="refresh" content="0;url=${BASE}/thanks">` });
         return route.fulfill({ status: 200, contentType: "text/html", body: "<title>held</title>held" });
       }
       outside.push(url);
@@ -135,6 +135,17 @@ const ok = (v, m) => {
     const b = document.querySelector("form[data-lead-form] button[type=submit]");
     return { button: b.textContent, busy: b.getAttribute("aria-disabled"), disabled: b.disabled, focused: document.activeElement === b, status: document.querySelector("[data-testid=send-status]").textContent };
   });
+  // A service that never answers. Chrome can't be read while a page is waiting to leave, so the page holds and counts
+  // the sends itself, after the form has decided. The real request is counted in the rapid-press check below.
+  const holdSends = (p) => p.evaluate(() => {
+    window.__sent = 0;
+    document.addEventListener("submit", (e) => {
+      if (e.defaultPrevented) return;
+      e.preventDefault();
+      window.__sent++;
+    });
+  });
+  const held = (p) => p.evaluate(() => window.__sent);
   const fillForm = async (p, f) => {
     if (f.pick) await p.selectOption("#package", f.pick);
     for (const [k, v] of Object.entries(f.fill)) await p.fill(k, v);
@@ -148,13 +159,11 @@ const ok = (v, m) => {
         await p.clock.install();
         await p.goto(BASE + f.path);
         await fillForm(p, f);
-        sendMode = "hang";
-        posts.length = 0;
+        await holdSends(p);
         const button = p.locator("form[data-lead-form] button[type=submit]");
         ok((await button.textContent()) === f.button, "unexpected button text");
         await button.focus();
-        // A key press and scripted clicks: Playwright's own click waits for the page that never comes.
-        await p.keyboard.press("Enter", { noWaitAfter: true });
+        await p.keyboard.press("Enter");
         await p.waitForFunction(() => document.querySelector("[data-testid=send-status]").textContent.startsWith("Sending"));
         await p.evaluate(() => { const b = document.querySelector("form[data-lead-form] button[type=submit]"); b.click(); b.click(); b.form.requestSubmit(); });
         const during = await sendState(p);
@@ -164,18 +173,33 @@ const ok = (v, m) => {
         ok(!v.length, `accessibility while sending: ${v}`);
         await p.clock.fastForward(16000);
         ok((await sendState(p)).status.startsWith("Still sending"), "no slow notice");
-        ok(posts.length === 1, `${posts.length} messages sent`);
+        ok((await held(p)) === 1, `${await held(p)} messages sent`);
         await p.clock.fastForward(46000);
         const after = await sendState(p);
         ok(after.busy === null && after.button === f.button && after.status.includes("send it again"), `after a minute: ${JSON.stringify(after)}`);
         for (const [k, val] of Object.entries(f.fill)) ok((await p.inputValue(k)).endsWith(val), `${k} was lost`);
         ok(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "overflow");
         await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
-        await p.waitForTimeout(300);
-        ok(posts.length === 2, "couldn't send again after the wait");
+        ok((await held(p)) === 2, "couldn't send again after the wait");
         await p.context().close();
       });
     }
+
+    await check(`${name}: rapid presses put one request on the network`, async () => {
+      const p = await open(375);
+      await p.goto(BASE + f.path);
+      await p.waitForTimeout(300);
+      await fillForm(p, f);
+      sendMode = "slow-thanks";
+      posts.length = 0;
+      await p.evaluate(() => {
+        const b = document.querySelector("form[data-lead-form] button[type=submit]");
+        for (const ms of [0, 0, 100, 400, 900]) setTimeout(() => b.click(), ms);
+      });
+      await p.waitForURL("**/thanks");
+      ok(posts.length === 1, `${posts.length} requests`);
+      await p.context().close();
+    });
 
     await check(`${name}: a failed send can be repeated, and coming back after a real one says so`, async () => {
       const p = await open(1280);
@@ -212,8 +236,9 @@ const ok = (v, m) => {
   await check("Back to a page kept exactly as it was mid-send: the button is unlocked and it says so", async () => {
     const p = await open(375);
     await p.goto(`${BASE}/audit`);
+    await p.waitForTimeout(300);
     await fillForm(p, FORMS[1]);
-    sendMode = "hang";
+    await holdSends(p);
     await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
     await p.waitForFunction(() => document.querySelector("[data-testid=send-status]").textContent.startsWith("Sending"));
     // Playwright turns off the browser's own back/forward cache, so this is the event that cache fires.
@@ -257,6 +282,7 @@ const ok = (v, m) => {
   await check("offline: nothing is sent, the text stays, and it sends once the connection is back", async () => {
     const p = await open(375);
     await p.goto(`${BASE}/contact?service=fix`);
+    await p.waitForTimeout(300);
     await fillForm(p, { fill: FORMS[0].fill });
     await p.evaluate(() => Object.defineProperty(navigator, "onLine", { value: false, configurable: true }));
     posts.length = 0;
@@ -272,6 +298,7 @@ const ok = (v, m) => {
   });
 
   await check("the audit form takes a web address however people type it, and refuses anything else", async () => {
+    const page = await open(1280); // a new visitor, so no campaign tags are added
     for (const [typed, sent] of [["yourbusiness.ca", "https://yourbusiness.ca"], ["www.shop.example.com/page?x=1", "https://www.shop.example.com/page?x=1"], ["HTTP://Old.example", "HTTP://Old.example"], [" https://a.ca ", "https://a.ca"]]) {
       await page.goto(`${BASE}/audit`);
       await fillForm(page, FORMS[1]);
@@ -287,6 +314,7 @@ const ok = (v, m) => {
       await page.fill("#website", bad);
       ok(await page.$eval("#website", (e) => !e.checkValidity()), `"${bad}" was accepted`);
     }
+    await page.context().close();
   });
 
   await check("no product page offers a price, booking or payment", async () => {
