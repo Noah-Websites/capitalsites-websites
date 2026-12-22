@@ -52,7 +52,30 @@ const ok = (v, m) => {
       outside.push(url);
       return route.abort();
     });
-    return ctx.newPage();
+    const p = await ctx.newPage();
+    // Pages arrive prebuilt, and a form becomes live a moment later. Reading it before that gives random results.
+    const goto = p.goto.bind(p);
+    p.goto = async (url, options) => {
+      const response = await goto(url, options);
+      await p.waitForFunction(() => {
+        const form = document.querySelector("form[data-lead-form]");
+        return !form || Object.keys(form).some((k) => k.startsWith("__reactProps"));
+      });
+      await p.waitForTimeout(100); // the service in the link, and anything kept from a failed send
+      return response;
+    };
+    return p;
+  };
+
+  // A visitor sees the send fail before going anywhere. Moving on while it is still under way makes two page loads collide.
+  const failSend = async (p, press) => {
+    sendMode = "fail";
+    posts.length = 0;
+    const failed = p.waitForEvent("requestfailed", { predicate: (r) => r.method() === "POST", timeout: 15000 });
+    await press();
+    await failed;
+    ok(posts.length === 1, `${posts.length} sends before the failure`);
+    await p.waitForTimeout(800); // the browser's own error page
   };
 
   const page = await open(1440);
@@ -206,9 +229,7 @@ const ok = (v, m) => {
       await p.goto(BASE + f.path);
       await p.waitForTimeout(300);
       await fillForm(p, f);
-      sendMode = "fail";
-      await p.locator("form[data-lead-form] button[type=submit]").click({ noWaitAfter: true });
-      await p.waitForTimeout(800);
+      await failSend(p, () => p.locator("form[data-lead-form] button[type=submit]").click({ noWaitAfter: true }));
       if (!p.url().startsWith(BASE)) await p.goBack();
       // The browser may still show the form (the send never left the page), or its own error page.
       if (!(await p.locator("form[data-lead-form]").count())) await p.goto(BASE + f.path);
@@ -253,9 +274,7 @@ const ok = (v, m) => {
     await p.goto(`${BASE}/contact?service=fix`);
     await p.waitForTimeout(300);
     await fillForm(p, { fill: FORMS[0].fill });
-    sendMode = "fail";
-    await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
-    await p.waitForTimeout(800);
+    await failSend(p, () => p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit()));
     await p.goto(`${BASE}/contact?service=custom-ai`);
     await p.waitForFunction(() => document.querySelector("#message").value === "Held locally");
     ok((await p.inputValue("#package")) === "Custom AI consultation" && (await p.getByTestId("service-slug").inputValue()) === "custom-ai", "the old service came back");
@@ -271,11 +290,18 @@ const ok = (v, m) => {
     const answers = await p.inputValue("#self-check");
     ok(answers.length > 10, "no answers in the box");
     await fillForm(p, FORMS[2]);
-    sendMode = "fail";
-    await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
-    await p.waitForTimeout(800);
+    await failSend(p, () => p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit()));
     await p.goto(`${BASE}/assessment`);
-    await p.waitForFunction((a) => document.querySelector("#self-check")?.value === a, answers);
+    await p.waitForFunction((a) => document.querySelector("#self-check")?.value === a, answers).catch(async () => {
+      const now = await p.evaluate(() => ({
+        url: location.href,
+        note: sessionStorage.getItem("cs-form-sent-v1"),
+        box: document.querySelector("#self-check")?.value,
+        message: document.querySelector("#message")?.value,
+        status: document.querySelector("[data-testid=send-status]")?.textContent,
+      }));
+      throw new Error(`the answers didn't come back: ${JSON.stringify(now)}`);
+    });
     await p.context().close();
   });
 
@@ -328,12 +354,14 @@ const ok = (v, m) => {
   });
 
   await check("withdrawn offers stay withdrawn, and old links still work", async () => {
-    await page.goto(`${BASE}/contact?service=ai-assistant`);
-    ok((await page.inputValue("#package")) === "Not sure yet", "old AI Assistant Setup link");
-    await page.goto(`${BASE}/contact?service=ai-workforce`);
-    ok((await page.inputValue("#package")) === "Custom AI consultation", "old AI Workforce link");
-    await page.goto(`${BASE}/contact?service=booking`);
-    ok((await page.inputValue("#package")) === "Online Booking (setups from December 23)", "booking value changed");
+    // The form applies the link's service just after the page loads.
+    const preset = async (service, want, message) => {
+      await page.goto(`${BASE}/contact?service=${service}`);
+      await page.waitForFunction((v) => document.querySelector("#package").value === v, want, { timeout: 5000 }).catch(() => ok(false, message));
+    };
+    await preset("ai-assistant", "Not sure yet", "old AI Assistant Setup link");
+    await preset("ai-workforce", "Custom AI consultation", "old AI Workforce link");
+    await preset("booking", "Online Booking (setups from December 23)", "booking value changed");
     ok(!/December 23/.test(await page.locator("main").innerText()), "the old booking date is visible");
     await page.goto(`${BASE}/products/ai-workforce`);
     ok(!(await page.locator('main a[href^="/contact"]').count()), "AI Workforce invites an enquiry");
