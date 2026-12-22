@@ -240,7 +240,7 @@ input, textarea, select, button { font: inherit; }
   padding: 14px 16px;
   border-radius: 12px;
   background: var(--color-white);
-  border: 1px solid var(--color-line);
+  border: 1px solid #86868b; /* 3.6:1 on white: the edge of a field has to be visible */
   color: var(--color-ink);
   font-size: 17px;
   transition: border-color 150ms, box-shadow 150ms;
@@ -355,3 +355,67 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--color-ink); }
 .demo-tabs { scrollbar-width: none; }
 .demo-tabs::-webkit-scrollbar { display: none; }
 }
+
+/* ==== AI-first system (Dec 2026) ==============================================================================
+   White pages, large left-aligned headlines and one red stage per page, where a piece of work gets handled and
+   waits for a person. On the stage, red text marks and the red button mean the same thing: a person decides here. */
+html { scroll-padding-top: 84px; }
+@layer components {
+.wrap { width: 100%; max-width: 1168px; margin-inline: auto; padding-inline: 24px; }
+.h-hero { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(2.625rem, 7.4vw, 5.75rem); text-wrap: balance; }
+.h-page { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(2.375rem, 5.6vw, 4.25rem); text-wrap: balance; }
+.h-sec { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; font-size: clamp(1.875rem, 3.9vw, 3rem); text-wrap: balance; }
+.lead { font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--color-ink-2); text-wrap: pretty; }
+.on-dark .lead { color: var(--color-night-muted); }
+
+.skip { position: absolute; left: 16px; top: -64px; z-index: 100; padding: 12px 20px; background: var(--color-ink); color: var(--color-white); border-radius: 8px; }
+.skip:focus { top: 12px; }
+
+/* Links and buttons without their own focus style. */
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 4px; }
+.on-dark a:focus-visible, .on-dark button:focus-visible, .stage-head a:focus-visible, .stage-head button:focus-visible { outline-color: var(--color-white); }
+.pill:focus-visible { border-radius: 980px; }
+
+/* ---- Large rows that lead somewhere ---- */
+.go { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: center; padding-block: 24px; border-top: 1px solid var(--color-line); }
+.go-title { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; font-size: clamp(1.375rem, 2.7vw, 2rem); transition: color 150ms; }
+.go-icon { width: 24px; height: 24px; transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+.go:hover .go-title, .go:hover .go-icon { color: var(--color-red); }
+.go:hover .go-icon { transform: translateX(4px); }
+
+/* ---- The stage ---- */
+.stage { background: var(--color-red); color: var(--color-white); }
+.stage-tab { min-height: 44px; padding: 10px 18px; border-radius: 980px; font-size: 15px; font-weight: 600; color: var(--color-white); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.75); cursor: pointer; transition: background-color 150ms, color 150ms; }
+.stage-tab:hover { background: var(--color-red-deep); }
+.stage-tab[aria-pressed="true"] { background: var(--color-white); color: var(--color-red); box-shadow: none; }
+.desk { background: var(--color-white); color: var(--color-ink); border-radius: 10px; display: grid; overflow: hidden; }
+.desk-col { padding: 28px 24px; display: flex; flex-direction: column; min-width: 0; }
+.desk-col + .desk-col { border-top: 1px solid var(--color-line); }
+@media (min-width: 960px) {
+  .desk { grid-template-columns: 1fr 1fr 1.1fr; }
+  .desk-col { padding: 32px 30px; }
+  .desk-col + .desk-col { border-top: 0; border-left: 1px solid var(--color-line); }
+}
+.src { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--color-red); text-decoration-thickness: 2px; text-underline-offset: 4px; transition: background-color 180ms, color 180ms; }
+.src[data-on="true"] { background: var(--color-red); color: var(--color-white); text-decoration-color: transparent; box-shadow: 0 0 0 2px var(--color-red); border-radius: 1px; }
+.pick { width: calc(100% + 24px); margin-inline: -12px; padding: 12px; border-radius: 6px; text-align: left; cursor: pointer; transition: background-color 180ms; }
+.pick:hover { background: var(--color-snow); }
+.pick[aria-pressed="true"] { background: var(--color-snow); box-shadow: inset 0 0 0 1.5px var(--color-ink); }
+.verdict { animation: verdict 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes verdict { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---- Status ---- */
+.status { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 12px; border-radius: 980px; font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: inset 0 0 0 1.5px currentColor; }
+.status-solid { background: var(--color-ink); color: var(--color-white); box-shadow: none; }
+.status-muted { color: var(--color-ink-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verdict { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+/* Windows high contrast keeps the source link visible without background colours. */
+@media (forced-colors: active) { .src[data-on="true"] { outline: 2px solid Highlight; } .pick[aria-pressed="true"] { outline: 2px solid Highlight; } }
+
+/* Long words and addresses wrap instead of pushing a narrow screen sideways. */
+main { overflow-wrap: break-word; }
+@media (max-width: 400px) { main { overflow-wrap: anywhere; } }

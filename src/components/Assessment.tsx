@@ -56,7 +56,7 @@ export default function Assessment() {
 
   return (
     <>
-      <section id="check" className="tile tile-snow px-3 md:px-6 py-24 md:py-32 scroll-mt-14">
+      <section id="check" className="tile tile-snow px-3 md:px-6 py-24 md:py-32">
         <div className="max-w-[860px] mx-auto">
           <div className="text-center px-3">
             <h2 className="headline text-[40px] md:text-[56px]">Nine questions.</h2>
@@ -152,8 +152,8 @@ export default function Assessment() {
         </div>
       </section>
 
-      <section id="request" className="bg-white px-4 md:px-6 py-24 md:py-32 scroll-mt-14">
-        <div className="max-w-[1024px] mx-auto grid lg:grid-cols-[1fr_560px] gap-10 lg:gap-16 items-start">
+      <section id="request" className="bg-white px-4 md:px-6 py-24 md:py-32">
+        <div className="max-w-[1120px] mx-auto grid lg:grid-cols-[1fr_560px] gap-10 lg:gap-16 items-start">
           <div>
             <h2 className="headline text-[40px] md:text-[56px]">Want us to look?</h2>
             <p className="text-[17px] md:text-[19px] text-ink-2 mt-4 leading-[1.5] max-w-[440px]">

@@ -3,7 +3,7 @@ import { AvailabilityBadge } from "@/components/offers";
 import { CheckList, Closing, DarkHero, Faq, Related, SectionTitle, ServiceSchema } from "@/components/marketing";
 import { ChevLink, Pill } from "@/components/ui";
 import { contactHref, getOffer, priceFigure, priceNote } from "@/data/offers";
-import { calculatorPages, guidePages, servicePages } from "@/data/pages";
+import { calculatorPages, guidePages, servicePages, webHub } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const fix = getOffer("fix");
@@ -52,7 +52,7 @@ export default function WebsiteRepairPage() {
     <>
       <ServiceSchema name="Website Fix" description={fix.description} path={page.path} serviceType="Website repair" />
       <DarkHero
-        trail={[{ path: "/services", name: "Services" }, page]}
+        trail={[webHub, page]}
         title="One broken thing. Fixed."
         lead={`Website repair for small businesses. We agree on one problem and fix it for ${priceFigure(fix)} CAD. You pay only after it works.`}
       >
@@ -62,7 +62,7 @@ export default function WebsiteRepairPage() {
 
       <section className="bg-white px-6 py-24 md:py-32">
         <SectionTitle title="Does this sound familiar?" lead="These are small faults. They cost you customers because nobody tells you about them." />
-        <dl className="mt-12 max-w-[1024px] mx-auto grid gap-x-10 sm:grid-cols-2">
+        <dl className="mt-12 max-w-[1120px] mx-auto grid gap-x-10 sm:grid-cols-2">
           {symptoms.map((s) => (
             <div key={s.title} className="border-t border-line py-6">
               <dt className="text-[21px] font-semibold tracking-[-0.015em]">{s.title}</dt>
@@ -72,8 +72,8 @@ export default function WebsiteRepairPage() {
         </dl>
       </section>
 
-      <section id="terms" className="tile tile-snow px-6 py-24 md:py-32 scroll-mt-14">
-        <div className="max-w-[1024px] mx-auto grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+      <section id="terms" className="tile tile-snow px-6 py-24 md:py-32">
+        <div className="max-w-[1120px] mx-auto grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="headline text-[36px] md:text-[48px]">{fix.name}</h2>

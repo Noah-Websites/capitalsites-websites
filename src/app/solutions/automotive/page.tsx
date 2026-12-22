@@ -54,7 +54,7 @@ export default function AutomotivePage() {
           "How they'd like to approve extra work: call, text or email",
         ],
         offersTitle: "What we can set up.",
-        offersLead: "Website services are available now. Online Booking setups start December 23.",
+        offersLead: "Website services are available now. Online Booking is open for enquiries.",
         offers: [
           { slug: "booking", use: "Drop-offs, changeovers or detailing slots, booked into your own Google Calendar." },
           { slug: "plan", use: "A site that answers the common calls: services, hours, location and what to bring." },

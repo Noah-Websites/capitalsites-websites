@@ -19,18 +19,30 @@ import {
 export const FORM_ACTION = "https://formsubmit.co/capitalsitesottawa@gmail.com";
 export const THANKS_URL = "https://www.capitalsites.ca/thanks";
 
+/** What the form says about each AI product, from the product registry. */
+export type ProductStatus = Record<string, { label: string; statement: string }>;
+
+const GROUPS = [...new Set(contactOptions.map((o) => o.group))];
+
 /* Reads ?service= and hands it to the form. Must sit inside <Suspense>. */
-export function ContactFromParams() {
+export function ContactFromParams({ status }: { status: ProductStatus }) {
   const params = useSearchParams();
   const resolved = resolveContactSlug(params.get("service"));
-  return <ContactForm key={resolved ? `${resolved.slug}:${resolved.alias ?? ""}` : "none"} initial={resolved?.slug} alias={resolved?.alias} />;
+  return <ContactForm initial={resolved?.slug} alias={resolved?.alias} status={status} />;
 }
 
-export default function ContactForm({ initial, alias }: { initial?: ContactSlug; alias?: string }) {
+export default function ContactForm({ initial, alias, status }: { initial?: ContactSlug; alias?: string; status: ProductStatus }) {
   const [value, setValue] = useState<ContactSlug | "">(initial ?? "");
   const [fromAlias, setFromAlias] = useState(alias);
+  // Another service link, or Back, changes the choice but keeps what the visitor has typed.
+  useEffect(() => {
+    if (!initial) return;
+    setValue(initial);
+    setFromAlias(alias);
+  }, [initial, alias]);
   const picked = getContactOption(value);
   const offer = picked?.offer;
+  const product = picked && status[picked.slug];
   const interestOnly = offer && offer.availability !== "available";
   // Campaign tags of the link that brought the visitor (src/lib/attribution.ts). Read after hydration, so the
   // prerendered form and a visit without tags send exactly the fields they always did.
@@ -41,12 +53,12 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
   const tagged = hasAttribution(attribution);
 
   return (
-    <div className="max-w-[1024px] mx-auto grid lg:grid-cols-[1fr_560px] lg:grid-rows-[auto_1fr] gap-10 lg:gap-x-16 items-start">
+    <div className="max-w-[1120px] mx-auto grid lg:grid-cols-[1fr_560px] lg:grid-rows-[auto_1fr] gap-10 lg:gap-x-16 items-start">
       <div className="pt-2">
-        <h1 className="display text-[48px] md:text-[72px]">Let&apos;s talk.</h1>
+        <h1 className="h-page">Let&apos;s talk.</h1>
         <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 max-w-[440px]">
-          Tell us what you need and we will get back to you by email. No website yet? That&apos;s fine, just leave
-          the website field blank.
+          Tell us about the job that takes too much time, or the website that needs work. We aim to reply by
+          email within two business days.
         </p>
         <p
           aria-live="polite"
@@ -58,6 +70,7 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
               You picked: <span className="font-semibold text-ink">{offer ? offer.name : picked.label}</span>
               {offer ? ` (${priceLine(offer)})` : ""}
               {interestOnly ? `. ${availabilityInfo[offer.availability].status}.` : ""}
+              {product ? `. ${product.label}.` : ""}
             </>
           )}
         </p>
@@ -86,7 +99,7 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
               aria-hidden
               className={`field field-select flex items-center py-3 leading-[1.35] ${picked ? "text-ink" : "text-ink-2"}`}
             >
-              {picked ? picked.label : "Choose one"}
+              {picked ? (picked.display ?? picked.label) : "Choose one"}
             </div>
             <select
               id="package"
@@ -104,10 +117,16 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
               <option value="" disabled>
                 Choose one
               </option>
-              {contactOptions.map((o) => (
-                <option key={o.slug} value={o.label}>
-                  {o.label}
-                </option>
+              {GROUPS.map((g) => (
+                <optgroup key={g} label={g}>
+                  {contactOptions
+                    .filter((o) => o.group === g)
+                    .map((o) => (
+                      <option key={o.slug} value={o.label}>
+                        {o.display ?? o.label}
+                      </option>
+                    ))}
+                </optgroup>
               ))}
             </select>
           </div>
@@ -132,7 +151,28 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
                 )}
               </>
             )}
-            {picked && !offer && (
+            {picked?.slug === "custom-ai" && (
+              <>
+                <p className="text-[15px] font-semibold text-ink" data-testid="service-price">
+                  Quoted per project
+                </p>
+                <p className="text-[14px] text-ink-2 mt-1 leading-[1.45]" data-testid="service-description">
+                  The first consultation is free and takes 20 to 30 minutes. If it&apos;s a fit, you get a written scope and
+                  quote. Asking doesn&apos;t commit you to anything.
+                </p>
+              </>
+            )}
+            {product && (
+              <>
+                <p className="text-[15px] font-semibold text-ink" data-testid="service-price">
+                  {picked.label}: {product.label.toLowerCase()}
+                </p>
+                <p className="text-[14px] text-ink-2 mt-1 leading-[1.45]" data-testid="service-description">
+                  {product.statement}
+                </p>
+              </>
+            )}
+            {picked && !offer && !product && picked.slug !== "custom-ai" && (
               <>
                 <p className="text-[15px] font-semibold text-ink" data-testid="service-price">
                   We&apos;ll recommend the right option
@@ -147,15 +187,15 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="name" className="field-label">Name</label>
-            <input type="text" id="name" name="name" required placeholder="Your name" className="field" autoComplete="name" />
+            <input type="text" id="name" name="name" required pattern=".*\S.*" title="Enter your name" placeholder="Your name" className="field" autoComplete="name" />
           </div>
           <div>
             <label htmlFor="business" className="field-label">Business name</label>
-            <input type="text" id="business" name="business_name" required placeholder="Your business" className="field" autoComplete="organization" />
+            <input type="text" id="business" name="business_name" required pattern=".*\S.*" title="Enter your business name" placeholder="Your business" className="field" autoComplete="organization" />
           </div>
           <div>
             <label htmlFor="email" className="field-label">Email</label>
-            <input type="email" id="email" name="email" required placeholder="you@example.com" className="field" autoComplete="email" />
+            <input type="email" id="email" name="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address such as you@example.com" placeholder="you@example.com" className="field" autoComplete="email" />
           </div>
           <div>
             <label htmlFor="website" className="field-label">Current website (optional)</label>
@@ -170,9 +210,17 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
             name="message"
             rows={5}
             required
+            onInput={(e) => {
+              const v = e.currentTarget.value;
+              e.currentTarget.setCustomValidity(v && !v.trim() ? "Write a short message" : "");
+            }}
             placeholder={placeholderFor(value, fromAlias)}
-            className="field resize-none leading-[1.5]"
+            className="field resize-y leading-[1.5]"
+            aria-describedby="message-help"
           />
+          <p id="message-help" className="text-[13px] text-ink-2 mt-1.5 leading-[1.45]">
+            Please leave out passwords, customer records and confidential documents.
+          </p>
         </div>
         {/* Only the tags the link carried; none at all without them. Last, so they're the last rows of the email. */}
         {ATTRIBUTION_KEYS.map((k) =>
@@ -199,9 +247,12 @@ export default function ContactForm({ initial, alias }: { initial?: ContactSlug;
 
       {/* After the form, so on phones the form comes first; beside it from lg up. */}
       <div className="space-y-4 lg:col-start-1 lg:row-start-2">
-        <div>
-          <ChevLink href="https://calendly.com/capitalsitesottawa/website-consult">Book a consult call</ChevLink>
-        </div>
+        {/* A 15-minute website call. Not beside an AI product (an enquiry, never a booking) or custom AI (a longer first call). */}
+        {!product && picked?.slug !== "custom-ai" && (
+          <div>
+            <ChevLink href="https://calendly.com/capitalsitesottawa/website-consult">Book a 15-minute website call</ChevLink>
+          </div>
+        )}
         <p className="text-[17px] text-ink-2">
           Prefer email?{" "}
           <a href="mailto:capitalsitesottawa@gmail.com" className="text-ink underline underline-offset-3 hover:text-red">

@@ -3,7 +3,8 @@ import FixTerms from "@/components/FixTerms";
 import { AvailabilityBadge, OfferCard } from "@/components/offers";
 import { Pill, ChevLink, IPhone } from "@/components/ui";
 import { contactHref, getOffer, getService, groups, offersIn, planNumbers, priceFigure, priceNote, rowsIn, TERMS_NOTE, type ServiceSlug } from "@/data/offers";
-import { assessmentPage, detailPath } from "@/data/pages";
+import { Breadcrumbs } from "@/components/marketing";
+import { assessmentPage, customAiHub, detailPath, webHub } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const fix = getOffer("fix");
@@ -32,26 +33,30 @@ export default function ServicesPage() {
   const care = group("care");
   return (
     <>
-      <section className="tile tile-black on-dark text-center px-6 pt-20 md:pt-28 pb-20">
-        <h1 className="display text-[48px] sm:text-[64px] md:text-[88px] text-white">Services for contractors and small businesses.</h1>
-        <p className="subhead text-[19px] md:text-[24px] mt-5 text-night-muted max-w-[680px] mx-auto">
-          Get found, get every enquiry and spend less time on admin. Websites, online booking and the tools in between,
-          for small businesses in Canada.
+      <section className="bg-white">
+        <div className="wrap pt-8 md:pt-10 pb-2 md:pb-4">
+        <Breadcrumbs trail={[webHub]} />
+        <h1 className="h-page mt-10 md:mt-14 max-w-[960px]">Websites that work, and tools that go with them.</h1>
+        <p className="lead mt-6 max-w-[680px]">
+          CapitalSites Web Solutions covers website repair, new websites, online booking and the setups in between, for
+          contractors and small businesses in Canada. Prices are published, and scope is agreed in writing.
         </p>
-        <nav aria-label="Service groups" className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
+        <nav aria-label="Service groups" className="mt-9 flex flex-wrap gap-x-8 gap-y-3">
           {groups.map((g) => (
             <ChevLink key={g.id} href={`#${g.id}`}>
               {g.name}
             </ChevLink>
           ))}
+          <ChevLink href={customAiHub.path}>Looking for custom AI?</ChevLink>
         </nav>
+        </div>
       </section>
 
       {/* Websites */}
-      <section id="websites" aria-labelledby="websites-title" className="bg-white px-3 pt-24 md:pt-32 pb-3 scroll-mt-14">
-        <Rise className="text-center px-6">
-          <h2 id="websites-title" className="headline text-[40px] md:text-[56px]">{websites.title}</h2>
-          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2 max-w-[680px] mx-auto">{websites.intro}</p>
+      <section id="websites" aria-labelledby="websites-title" className="bg-white px-3 pt-24 md:pt-32 pb-3">
+        <Rise className="max-w-[1168px] mx-auto px-3 xl:px-6">
+          <h2 id="websites-title" className="h-sec">{websites.title}</h2>
+          <p className="lead mt-4 max-w-[680px]">{websites.intro}</p>
           <div className="mt-6">
             <ChevLink href="/portfolio">See concept websites</ChevLink>
           </div>
@@ -59,7 +64,7 @@ export default function ServicesPage() {
 
         <div className="mt-12 grid gap-3 md:grid-cols-2">
           <Rise className="md:col-span-2">
-            <div id="website-fix" className="tile-snow card-tile p-7 sm:p-10 md:p-14 grid gap-10 lg:grid-cols-[1fr_1.4fr] scroll-mt-20">
+            <div id="website-fix" className="tile-snow card-tile p-7 sm:p-10 md:p-14 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
               <div className="flex flex-col">
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="headline text-[36px] md:text-[48px]">{fix.name}</h3>
@@ -98,7 +103,7 @@ export default function ServicesPage() {
             </div>
           </Rise>
           <Rise className="tile tile-ink on-dark card-tile p-8 md:p-14 min-h-[520px] flex flex-col">
-            <h3 className="headline text-[36px] md:text-[48px]">Found on Google.</h3>
+            <h3 className="headline text-[36px] md:text-[48px]">Set up for Google Search.</h3>
             <p className="text-[17px] md:text-[19px] text-white/90 mt-3 max-w-[440px] leading-[1.45]">
               Technical SEO, semantic HTML, image optimization, sitemap generation, and Google Search Console setup included
               with every website build.
@@ -131,16 +136,15 @@ export default function ServicesPage() {
       </section>
 
       {/* Digital operations */}
-      <section id="operations" aria-labelledby="operations-title" className="bg-snow px-3 pt-24 md:pt-32 pb-3 scroll-mt-14">
-        <Rise className="text-center px-6">
-          <h2 id="operations-title" className="headline text-[40px] md:text-[56px]">{operations.title}</h2>
-          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2 max-w-[720px] mx-auto">{operations.intro}</p>
+      <section id="operations" aria-labelledby="operations-title" className="bg-snow px-3 pt-24 md:pt-32 pb-3">
+        <Rise className="max-w-[1168px] mx-auto px-3 xl:px-6">
+          <h2 id="operations-title" className="h-sec">{operations.title}</h2>
+          <p className="lead mt-4 max-w-[720px]">{operations.intro}</p>
           <div className="mt-6">
             <ChevLink href="/demo">Try the demo</ChevLink>
           </div>
         </Rise>
         <div className="mt-12 grid gap-3 md:grid-cols-2">
-          {/* AI Assistant Setup follows Software Integration, which it is part of, across both columns. */}
           {rowsIn("operations").map((o) => (
             <Rise key={o.slug} className={`flex ${o.partOf ? "md:col-span-2" : ""}`}>
               <OfferCard offer={o} ground="white" className="w-full">
@@ -149,16 +153,16 @@ export default function ServicesPage() {
             </Rise>
           ))}
         </div>
-        <p className="pt-12 pb-12 px-6 text-center text-[14px] leading-[1.6] text-ink-2 max-w-[720px] mx-auto">
+        <p className="max-w-[1168px] mx-auto pt-8 pb-12 px-3 md:px-6 text-[14px] leading-[1.6] text-ink-2">
           We confirm your tools are supported before quoting. {TERMS_NOTE}
         </p>
       </section>
 
       {/* Digital Care */}
-      <section id="care" aria-labelledby="care-title" className="bg-white px-3 pt-24 md:pt-32 pb-3 scroll-mt-14">
-        <Rise className="text-center px-6">
-          <h2 id="care-title" className="headline text-[40px] md:text-[56px]">{care.title}</h2>
-          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2 max-w-[720px] mx-auto">{care.intro}</p>
+      <section id="care" aria-labelledby="care-title" className="bg-white px-3 pt-24 md:pt-32 pb-3">
+        <Rise className="max-w-[1168px] mx-auto px-3 xl:px-6">
+          <h2 id="care-title" className="h-sec">{care.title}</h2>
+          <p className="lead mt-4 max-w-[720px]">{care.intro}</p>
         </Rise>
         <div className="mt-12 max-w-[760px] mx-auto">
           {offersIn("care").map((o) => (
@@ -169,14 +173,14 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="tile tile-ink on-dark text-center px-6 py-24 md:py-32 mt-3">
-        <Rise>
-          <h2 className="headline text-[40px] md:text-[56px]">Not sure where to start?</h2>
-          <p className="subhead text-[19px] md:text-[21px] text-white/90 mt-3 max-w-[620px] mx-auto">
+      <section className="tile tile-ink on-dark px-6 py-20 md:py-28 mt-3">
+        <Rise className="max-w-[1120px] mx-auto">
+          <h2 className="h-sec">Not sure where to start?</h2>
+          <p className="text-[17px] md:text-[19px] leading-[1.5] text-white/90 mt-4 max-w-[620px]">
             Answer nine questions and see what to fix first. Or tell us what&apos;s going on, and we&apos;ll suggest where
             to start.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <Pill href={contactHref("not-sure")}>Get in touch</Pill>
             <Pill href={assessmentPage.path} variant="ghost">
               Take the free assessment

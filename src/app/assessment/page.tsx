@@ -17,7 +17,7 @@ export default function AssessmentPage() {
       <DarkHero
         trail={[assessmentPage]}
         title="Free website & business technology assessment."
-        long
+        roomy
         lead="Find out what to fix first. Answer nine questions for suggestions on the spot, with no email needed. Or ask a person to review it."
       >
         {/* Same-page links: plain anchors. */}

@@ -150,7 +150,7 @@ export function CalculatorShell({ fields, form, results }: { fields: Fields; for
     ? "Fix the marked numbers to see a result."
     : `Still needed: ${fields.missing.map((f) => f.label.toLowerCase()).join("; ")}.`;
   return (
-    <div className="max-w-[1024px] mx-auto grid lg:grid-cols-2 gap-3 items-start">
+    <div className="max-w-[1120px] mx-auto grid lg:grid-cols-2 gap-3 items-start">
       <form className="card-tile bg-white p-7 sm:p-10 min-w-0" onSubmit={(e) => e.preventDefault()} noValidate>
         {form}
         <div className="mt-8 flex flex-wrap gap-3">

@@ -35,7 +35,8 @@ for (const f of walk(app).filter((f) => f.endsWith(".html"))) {
 const BANNED = [
   [/AI[- ]powered/i, "“AI-powered”"],
   [/\bguaranteed?\b/i, "a guarantee"],
-  [/24 hours|within (one|two|1|2) business days?/i, "a response-time promise"],
+  // The founder approved one wording, as an aim and never a promise: "We aim to reply/answer ... within two business days".
+  [/24 hours|(?<!\bWe aim to (?:reply|answer)[^.]{0,30} )within (one|two|1|2) business days?/i, "a response-time promise"],
   [/free website(?! audit| (&|&amp;|and) business technology assessment)/i, "a “free website”"],
   [/\b(trusted by|award-winning|#1|industry[- ]leading|world-class)\b/i, "an unsupported claim"],
   [/\b\d+(\.\d+)?% of (customers|businesses|people|contractors|leads|calls)/i, "an unsourced statistic"],

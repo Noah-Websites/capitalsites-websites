@@ -1,6 +1,6 @@
 ---
 name: CapitalSites
-description: A small Canadian web studio that sets up digital operations and websites for contractors and home-service businesses across Canada, presented the way Apple presents a product, with full-bleed tiles, big Poppins headlines and the working system on real screens.
+description: A Canadian AI technology and automation company. White pages, large left-aligned Poppins headlines and one red stage per page where a piece of work is handled and waits for a person to approve it.
 colors:
   red: "#C8102E"
   red-deep: "#A50D26"
@@ -238,6 +238,23 @@ components:
 ---
 
 # Design System: CapitalSites
+
+## AI-first system (December 2026): read this first
+
+This section replaces the older rules below wherever they disagree. The older text still describes the parts that were kept: offer cards, price tables, badges, fields, device frames, the `/demo` console and the concept sites.
+
+**Idea: you approve it.** Every system we describe stops for a person. The site shows that moment instead of describing AI. Red marks it: the red stage is where work is handled, and the red button is the decision.
+
+- **Ground:** white, snow and one black section. The nav is white, 68px tall, with a hairline below. The home hero is white with ink type.
+- **The stage** (`Stage`, `WorkRun`): one solid red, full-width section per page holding a white desk with three columns: what came in, what it picks out, and the result with its two decisions. Source words are underlined in red and fill red when their finding is chosen. Every stage carries the "Illustration" or "Working demonstration" note.
+- **Alignment:** everything starts at the left edge of one 1168px container (`.wrap`, 24px gutters). Only product shots on the older web pages stay centred.
+- **Type:** Poppins 700 for headings: `.h-hero` (42 to 92px, home only), `.h-page` (38 to 68px), `.h-sec` (30 to 48px), `.go-title` (22 to 32px). Inter for the rest: `.lead` (18 to 22px), 21px titles, 19px and 17px body, 15px notes, 14px small labels, 13px minimum.
+- **Lists over cards:** hairline rows (`GoRows`, `ProductRows`) for anything that leads somewhere. Cards are for the three divisions, offers and forms.
+- **Corners:** 10px for the desk and division panels, 6px for choices inside it, full pills for buttons and status labels. Older offer cards keep 28px.
+- **Status labels** (`StatusBadge`): outlined for anything unreleased, solid ink only for Available. They come from the product registry and are never typed by hand.
+- **Motion:** one moment, the result line revealing after a decision. Hover changes are colour and a 4px arrow shift. All of it stops with reduced motion.
+- **Retired:** the red nav and hero, `.tile-hero`, `.tile-glow`, the hero link pill and the Steps cards. The project steps are now the `Journey` list.
+- **Avoid:** eyebrow labels, gradients, glowing AI imagery, robots, icon grids, numbered headings that aren't a sequence, and claims in badges.
 
 ## Overview
 

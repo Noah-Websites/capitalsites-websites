@@ -18,10 +18,10 @@ const calculators = [
 export default function ResourcesPage() {
   return (
     <>
-      <section className="bg-white text-center px-6 pt-10 md:pt-14 pb-16">
-        <Breadcrumbs trail={[resourcesHub]} center />
-        <h1 className="display text-[48px] sm:text-[64px] md:text-[88px] mt-10 md:mt-14 max-w-[1024px] mx-auto">Fix it yourself first.</h1>
-        <p className="subhead text-[19px] md:text-[24px] mt-5 text-ink-2 max-w-[720px] mx-auto">
+      <section className="wrap pt-8 md:pt-10 pb-16">
+        <Breadcrumbs trail={[resourcesHub]} />
+        <h1 className="h-page mt-10 md:mt-14">Fix it yourself first.</h1>
+        <p className="lead mt-6 max-w-[680px]">
           Guides and calculators for small service businesses. Free, and you don&apos;t have to sign up.
         </p>
       </section>
@@ -44,14 +44,14 @@ export default function ResourcesPage() {
 
       <section className="bg-white px-6 py-24 md:py-32">
         <SectionTitle title="Guides." lead="Short, practical and written for people who have a job to get back to." />
-        <div className="mt-12 max-w-[760px] mx-auto">
+        <div className="mt-12 max-w-[1120px] mx-auto">
           <PageLinks pages={Object.values(guidePages)} />
         </div>
       </section>
 
       <section className="tile tile-snow px-6 py-24 md:py-32">
-        <div className="max-w-[760px] mx-auto">
-          <h2 className="headline text-[36px] md:text-[48px]">By trade.</h2>
+        <div className="max-w-[1120px] mx-auto">
+          <h2 className="h-sec">By trade.</h2>
           <div className="mt-8">
             <PageLinks pages={Object.values(solutionPages)} />
           </div>

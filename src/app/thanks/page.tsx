@@ -14,7 +14,7 @@ export default function ThanksPage() {
       <div className="max-w-[640px] mx-auto">
         <h1 className="display text-[48px] md:text-[72px]">Thanks. It&apos;s sent.</h1>
         <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 leading-[1.45]">
-          Your message is on its way to our inbox. We&apos;ll reply by email. If it&apos;s urgent, write to{" "}
+          Your message is on its way to our inbox. We aim to reply within two business days. If it&apos;s urgent, write to{" "}
           <a href="mailto:capitalsitesottawa@gmail.com" className="text-ink underline underline-offset-3 hover:text-red break-all">
             capitalsitesottawa@gmail.com
           </a>

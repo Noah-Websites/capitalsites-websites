@@ -5,7 +5,6 @@ import {
   availabilityInfo,
   CURRENCY_NOTE,
   getOffer,
-  getService,
   groups,
   offersIn,
   PAYMENT_RULES,
@@ -17,6 +16,7 @@ import {
   UNSETTLED_TERMS,
   type Availability,
 } from "@/data/offers";
+import { customAiHub } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const fix = getOffer("fix");
@@ -28,7 +28,6 @@ const setupNames = offersIn("operations").map((o) => o.name);
 const listNames = (names: string[]) => `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 const pilots = offersIn("operations").filter((o) => o.availability === "pilot");
 const badge = (a: Availability) => `"${availabilityInfo[a].badge}"`;
-const ai = getService("ai-assistant");
 
 export const metadata = pageMeta({
   title: "Website Pricing: Ottawa & London, ON | CapitalSites",
@@ -71,15 +70,11 @@ const faqs = [
   },
   {
     q: "What is the founding pilot?",
-    a: `${listNames(pilots.map((o) => o.name))} start with a founding pilot of up to three businesses. Apply through the contact form; applying doesn't commit you to anything. Installation starts only after the system passes its certification testing, so no payment is taken before then and no date is promised. Pilot customers get a check-in two weeks after handover.`,
+    a: `${listNames(pilots.map((o) => o.name))} start with a founding pilot of up to three businesses. Apply through the contact form; applying doesn't commit you to anything. Installation starts only after the system passes our own testing, so no payment is taken before then and no date is promised. Pilot customers get a check-in two weeks after handover.`,
   },
   {
     q: `What do ${badge("discovery")} and ${badge("coming-soon")} mean?`,
     a: `${getOffer("integration").name}: tell us which tools you use. We quote paid work only for connections we've already validated; if yours isn't one of them, we'll say so. ${getOffer("care").name} is coming soon: join the waitlist. Prices for services that aren't available yet are planned introductory prices. No payment is taken before a service has passed our testing, and no date is promised.`,
-  },
-  {
-    q: `What is ${ai.name}?`,
-    a: `Part of ${getOffer("integration").name}: we configure an AI assistant for your business in your own account, with customized instructions, practical workflows and an organized knowledge pack, then test it with you, train you and hand it over. It's in validation: enquiries are open, no payment is taken until it's validated, and no date is promised. We set it up on Gemini, in your own Google account. Nothing is sent automatically, and no customer information goes to the AI service without your authorization and agreed safeguards. Don't paste customers' personal details into it: Google may keep chats and have them reviewed. You pay any AI subscription directly; complex AI integrations are quoted separately.`,
   },
   {
     q: "Do I own my accounts and data?",
@@ -102,22 +97,26 @@ const faqs = [
 export default function PricingPage() {
   return (
     <>
-      <section className="tile tile-black tile-glow on-dark text-center px-6 pt-20 md:pt-28 pb-20">
-        <h1 className="display text-[40px] sm:text-[60px] md:text-[80px] text-white">
-          Simple pricing.
-          <br />
-          <span className="text-red">Agreed in writing first.</span>
-        </h1>
-        <p className="subhead text-[19px] md:text-[24px] mt-5 text-night-muted max-w-[680px] mx-auto">
-          Prices in Canadian dollars for small businesses. {TERMS_NOTE}
-        </p>
+      <section className="bg-white">
+        <div className="wrap pt-14 md:pt-24 pb-16 md:pb-20">
+          <h1 className="h-page max-w-[960px]">Published prices. Agreed in writing first.</h1>
+          <p className="lead mt-6 max-w-[680px]">
+            Website and setup prices in Canadian dollars. {TERMS_NOTE}
+          </p>
+          <p className="mt-6 max-w-[680px] text-[17px] leading-[1.5]">
+            Custom AI is quoted per project, after a free consultation. AI products in development have no price yet.
+          </p>
+          <p className="mt-3">
+            <ChevLink href={customAiHub.path}>How custom AI projects are scoped</ChevLink>
+          </p>
+        </div>
       </section>
 
       <section className="bg-snow px-4 md:px-6 py-16 md:py-24">
-        <div className="max-w-[1024px] mx-auto space-y-5">
+        <div className="max-w-[1120px] mx-auto space-y-5">
           {groups.map((g) => (
             <Rise key={g.id}>
-              <section id={g.id} aria-labelledby={`price-${g.id}`} className="card-tile bg-white p-6 sm:p-8 md:p-10 scroll-mt-20">
+              <section id={g.id} aria-labelledby={`price-${g.id}`} className="card-tile bg-white p-6 sm:p-8 md:p-10">
                 <h2 id={`price-${g.id}`} className="headline text-[32px] sm:text-[36px] md:text-[44px]">
                   {g.name}
                 </h2>
@@ -129,14 +128,14 @@ export default function PricingPage() {
             </Rise>
           ))}
         </div>
-        <p className="max-w-[760px] mx-auto mt-12 text-center text-[14px] leading-[1.6] text-ink-2">
+        <p className="max-w-[1120px] mx-auto mt-10 text-[14px] leading-[1.6] text-ink-2">
           {CURRENCY_NOTE} {TERMS_NOTE}
         </p>
       </section>
 
       <section aria-labelledby="payment-title" className="bg-white px-6 py-20 md:py-28">
         <div className="max-w-[760px] mx-auto">
-          <h2 id="payment-title" className="headline text-[40px] md:text-[56px]">How payment works.</h2>
+          <h2 id="payment-title" className="h-sec">How payment works.</h2>
           <dl className="mt-10 border-t border-line">
             {payments.map((p) => (
               <div key={p.name} className="grid gap-1 md:grid-cols-[220px_1fr] md:gap-8 py-6 border-b border-line">
@@ -149,9 +148,9 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section id="faq" className="bg-snow px-6 py-20 md:py-28 scroll-mt-12">
+      <section id="faq" className="bg-snow px-6 py-20 md:py-28">
         <div className="max-w-[760px] mx-auto">
-          <h2 className="headline text-[40px] md:text-[56px]">Questions? Answers.</h2>
+          <h2 className="h-sec">Questions? Answers.</h2>
           <div className="mt-10 border-t border-line">
             {faqs.map((f) => (
               <details key={f.q} className="group border-b border-line">

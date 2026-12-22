@@ -1,12 +1,13 @@
-import { Breadcrumbs, Closing, PageLinks, SectionTitle } from "@/components/marketing";
+import { entryRows, GoRows, PageHero, Section } from "@/components/ai";
+import { Closing, PageLinks, SectionTitle } from "@/components/marketing";
 import { ChevLink } from "@/components/ui";
-import { calculatorPages, guidePages, servicePages, solutionPages, solutionsHub } from "@/data/pages";
+import { calculatorPages, guidePages, industryEntries, problemEntries, servicePages, solutionPages, solutionsHub } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Solutions for Service Businesses | CapitalSites",
+  title: "Industries and Common Problems | CapitalSites",
   description:
-    "Missed enquiries, quotes that go quiet and too many messages to book a visit: where to start, for contractors, cleaning companies and auto businesses.",
+    "Missed enquiries, quiet quotes and evening paperwork: where AI, automation or a simple fix helps contractors, cleaning companies and auto businesses.",
   path: solutionsHub.path,
 });
 
@@ -56,17 +57,20 @@ const problems = [
 export default function SolutionsPage() {
   return (
     <>
-      <section className="bg-white text-center px-6 pt-10 md:pt-14 pb-16">
-        <Breadcrumbs trail={[solutionsHub]} center />
-        <h1 className="display text-[48px] sm:text-[64px] md:text-[88px] mt-10 md:mt-14 max-w-[1024px] mx-auto">Start with the problem.</h1>
-        <p className="subhead text-[19px] md:text-[24px] mt-5 text-ink-2 max-w-[720px] mx-auto">
-          You don&apos;t need to know which software you want. Find the thing that keeps going wrong, and start there.
-        </p>
-      </section>
+      <PageHero
+        flush
+        trail={[solutionsHub]}
+        title="Start with your trade, or with the problem."
+        lead="You don't need to know which software you want, or whether you need AI. Find the thing that keeps going wrong, and start there."
+      />
+
+      <Section id="ai" title="Where AI can help." lead="One industry page so far. We add one when we have something specific to say about the work.">
+        <GoRows items={[...entryRows(industryEntries), ...entryRows(problemEntries)]} />
+      </Section>
 
       <section className="tile tile-snow px-6 py-24 md:py-32">
-        <SectionTitle title="What keeps going wrong?" />
-        <ul className="mt-12 max-w-[1024px] mx-auto">
+        <SectionTitle title="What keeps going wrong?" lead="Everyday problems, with something you can do yourself and something we can fix." />
+        <ul className="mt-12 max-w-[1120px] mx-auto">
           {problems.map((p) => (
             <li key={p.title} className="border-t border-line py-7 grid gap-x-12 gap-y-4 md:grid-cols-[1.6fr_1fr]">
               <div>
@@ -86,8 +90,8 @@ export default function SolutionsPage() {
       </section>
 
       <section className="bg-white px-6 py-24 md:py-32">
-        <SectionTitle title="Find your trade." lead="The same problems look different from a job site, a client's kitchen and a service bay." />
-        <div className="mt-12 max-w-[760px] mx-auto">
+        <SectionTitle title="Websites and booking, by trade." lead="The same problems look different from a job site, a client's kitchen and a service bay." />
+        <div className="mt-12 max-w-[1120px] mx-auto">
           <PageLinks pages={Object.values(solutionPages)} />
           <p className="text-[15px] text-ink-2 mt-6">Another kind of service business? Most of this will still apply to you.</p>
         </div>

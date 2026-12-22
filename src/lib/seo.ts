@@ -5,9 +5,9 @@ export const SITE_NAME = "CapitalSites";
 export const SLOGAN = "Better systems. Better business.";
 export const VALUE_PROPOSITION =
   "AI implementation, business automation and digital operations for small businesses: we help you manage customer enquiries, organize estimates, schedule appointments and connect your digital systems.";
-/** Page descriptions: AI first, with its status up front. */
+/** Page descriptions: AI first, and only what is open today. */
 export const SITE_SUMMARY =
-  "AI implementation, business automation and digital operations for small businesses in Canada. AI Assistant Setup is in validation; website services are available now, and Online Booking setups start from December 23.";
+  "Custom AI, business automation and websites for small businesses in Canada. Custom AI is open for consultations, and website services are available now.";
 
 /** Shown when a page is shared. The logo, because it's the only brand image that fits every page. */
 const SHARE_IMAGE = { url: "/logo-full.png", width: 424, height: 411, alt: "CapitalSites" };

@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "updated": "2026-12-22",
+  "products": [
+    {
+      "id": "ai-administrative-assistant",
+      "name": "AI Administrative Assistant",
+      "lifecycle": "in-development",
+      "intendedCustomer": "Owners and office managers",
+      "problem": "Tasks, deadlines and replies get lost across messages and notes",
+      "limitations": [
+        "Does not read a mailbox or change a calendar",
+        "Every result is a draft that a person reviews",
+        "Works with plain text only",
+        "Does not connect to email, calendar, CRM or accounting software"
+      ],
+      "technical": {
+        "owner": "product-development",
+        "validatedCapabilities": [],
+        "demo": {
+          "kind": "illustrative",
+          "evidence": "PD-20261221-ai-administrative-assistant"
+        }
+      },
+      "commercial": {
+        "owner": "product-strategy",
+        "recommendation": "none",
+        "approvedPublicClaims": []
+      },
+      "release": {
+        "owner": "founder",
+        "approved": false,
+        "approvedState": null,
+        "approvedOn": null,
+        "reference": null,
+        "priceCad": null
+      }
+    },
+    {
+      "id": "ai-lead-manager",
+      "name": "AI Lead Manager",
+      "lifecycle": "in-development",
+      "intendedCustomer": "Service businesses that receive enquiries",
+      "problem": "Enquiries are answered late or forgotten",
+      "limitations": [
+        "Does not send messages",
+        "Every result is a draft that a person reviews",
+        "Works with plain text only",
+        "Does not connect to email, calendar, CRM or accounting software"
+      ],
+      "technical": {
+        "owner": "product-development",
+        "validatedCapabilities": [],
+        "demo": {
+          "kind": "illustrative",
+          "evidence": "PD-20261221-ai-lead-manager"
+        }
+      },
+      "commercial": {
+        "owner": "product-strategy",
+        "recommendation": "none",
+        "approvedPublicClaims": []
+      },
+      "release": {
+        "owner": "founder",
+        "approved": false,
+        "approvedState": null,
+        "approvedOn": null,
+        "reference": null,
+        "priceCad": null
+      }
+    },
+    {
+      "id": "ai-receptionist",
+      "name": "AI Receptionist",
+      "lifecycle": "in-development",
+      "intendedCustomer": "Businesses that answer written enquiries by hand",
+      "problem": "Routine questions take time away from customers",
+      "limitations": [
+        "Digital messages only: no phone or voice",
+        "Does not book or confirm appointments",
+        "Every result is a draft that a person reviews",
+        "Works with plain text only",
+        "Does not connect to email, calendar, CRM or accounting software"
+      ],
+      "technical": {
+        "owner": "product-development",
+        "validatedCapabilities": [],
+        "demo": {
+          "kind": "illustrative",
+          "evidence": "PD-20261221-ai-receptionist"
+        }
+      },
+      "commercial": {
+        "owner": "product-strategy",
+        "recommendation": "none",
+        "approvedPublicClaims": []
+      },
+      "release": {
+        "owner": "founder",
+        "approved": false,
+        "approvedState": null,
+        "approvedOn": null,
+        "reference": null,
+        "priceCad": null
+      }
+    },
+    {
+      "id": "ai-customer-support",
+      "name": "AI Customer Support",
+      "lifecycle": "in-development",
+      "intendedCustomer": "Small teams that answer repeat questions",
+      "problem": "Repeat questions slow down the ones that need care",
+      "limitations": [
+        "Does not reply automatically",
+        "Does not look up orders or accounts",
+        "Every result is a draft that a person reviews",
+        "Works with plain text only",
+        "Does not connect to email, calendar, CRM or accounting software"
+      ],
+      "technical": {
+        "owner": "product-development",
+        "validatedCapabilities": [],
+        "demo": {
+          "kind": "illustrative",
+          "evidence": "PD-20261221-ai-customer-support"
+        }
+      },
+      "commercial": {
+        "owner": "product-strategy",
+        "recommendation": "none",
+        "approvedPublicClaims": []
+      },
+      "release": {
+        "owner": "founder",
+        "approved": false,
+        "approvedState": null,
+        "approvedOn": null,
+        "reference": null,
+        "priceCad": null
+      }
+    },
+    {
+      "id": "ai-document-processor",
+      "name": "AI Document Processor",
+      "lifecycle": "in-development",
+      "intendedCustomer": "Businesses that retype invoices, receipts and purchase orders",
+      "problem": "Manual entry is slow and mistakes are expensive",
+      "limitations": [
+        "Does not read PDFs, scans or photos",
+        "Every result is a draft that a person reviews",
+        "Works with plain text only",
+        "Does not connect to email, calendar, CRM or accounting software"
+      ],
+      "technical": {
+        "owner": "product-development",
+        "validatedCapabilities": [],
+        "demo": {
+          "kind": "illustrative",
+          "evidence": "PD-20261221-ai-document-processor"
+        }
+      },
+      "commercial": {
+        "owner": "product-strategy",
+        "recommendation": "none",
+        "approvedPublicClaims": []
+      },
+      "release": {
+        "owner": "founder",
+        "approved": false,
+        "approvedState": null,
+        "approvedOn": null,
+        "reference": null,
+        "priceCad": null
+      }
+    },
+    {
+      "id": "ai-sales-assistant",
+      "name": "AI Sales Assistant",
+      "lifecycle": "in-development",
+      "intendedCustomer": "Owners who write their own quotes and proposals",
+      "problem": "Proposals take too long to prepare",
+      "limitations": [
+        "Does not research companies online",
+        "Does not send messages",
+        "Every result is a draft that a person reviews",
+        "Works with plain text only",
+        "Does not connect to email, calendar, CRM or accounting software"
+      ],
+      "technical": {
+        "owner": "product-development",
+        "validatedCapabilities": [],
+        "demo": {
+          "kind": "illustrative",
+          "evidence": "PD-20261221-ai-sales-assistant"
+        }
+      },
+      "commercial": {
+        "owner": "product-strategy",
+        "recommendation": "none",
+        "approvedPublicClaims": []
+      },
+      "release": {
+        "owner": "founder",
+        "approved": false,
+        "approvedState": null,
+        "approvedOn": null,
+        "reference": null,
+        "priceCad": null
+      }
+    },
+    {
+      "id": "ai-business-analyst",
+      "name": "AI Business Analyst",
+      "lifecycle": "in-development",
+      "intendedCustomer": "Owners with sales or job records in a spreadsheet",
+      "problem": "The numbers exist but nobody has time to read them",
+      "limitations": [
+        "Does not forecast or explain causes",
+        "Every result is a draft that a person reviews",
+        "Works with plain text only",
+        "Does not connect to email, calendar, CRM or accounting software"
+      ],
+      "technical": {
+        "owner": "product-development",
+        "validatedCapabilities": [],
+        "demo": {
+          "kind": "illustrative",
+          "evidence": "PD-20261221-ai-business-analyst"
+        }
+      },
+      "commercial": {
+        "owner": "product-strategy",
+        "recommendation": "none",
+        "approvedPublicClaims": []
+      },
+      "release": {
+        "owner": "founder",
+        "approved": false,
+        "approvedState": null,
+        "approvedOn": null,
+        "reference": null,
+        "priceCad": null
+      }
+    },
+    {
+      "id": "ai-workforce",
+      "name": "AI Workforce",
+      "lifecycle": "in-development",
+      "intendedCustomer": "Not offered: internal prototype",
+      "problem": "Work that needs preparation and a second check",
+      "limitations": [
+        "Early prototype with two roles and one kind of task",
+        "Not an autonomous workforce",
+        "Every result is a draft that a person reviews",
+        "Works with plain text only",
+        "Does not connect to email, calendar, CRM or accounting software"
+      ],
+      "technical": {
+        "owner": "product-development",
+        "validatedCapabilities": [],
+        "demo": {
+          "kind": "illustrative",
+          "evidence": "PD-20261221-ai-workforce"
+        }
+      },
+      "commercial": {
+        "owner": "product-strategy",
+        "recommendation": "none",
+        "approvedPublicClaims": []
+      },
+      "release": {
+        "owner": "founder",
+        "approved": false,
+        "approvedState": null,
+        "approvedOn": null,
+        "reference": null,
+        "priceCad": null
+      }
+    }
+  ]
+}

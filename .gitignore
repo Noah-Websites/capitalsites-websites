@@ -50,3 +50,7 @@ docs/staging/after/
 
 # netlify (local build and CLI state)
 .netlify
+
+# local dependencies kept out of iCloud sync (node_modules is a link into it)
+/node_modules.nosync/
+

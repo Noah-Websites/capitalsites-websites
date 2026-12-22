@@ -36,7 +36,7 @@ export default function IndustryPage({ c }: { c: Industry }) {
 
       <section className="bg-white px-6 py-24 md:py-32">
         <SectionTitle title={c.problemsTitle} lead="And what you can do about it today, without buying anything." />
-        <ol className="mt-12 max-w-[1024px] mx-auto">
+        <ol className="mt-12 max-w-[1120px] mx-auto">
           {c.problems.map((p) => (
             <li key={p.title} className="border-t border-line py-8 grid gap-x-12 gap-y-4 md:grid-cols-2">
               <div>
@@ -58,14 +58,14 @@ export default function IndustryPage({ c }: { c: Industry }) {
       </section>
 
       <section className="tile tile-snow px-6 py-24 md:py-32">
-        <div className="max-w-[1024px] mx-auto grid gap-10 lg:grid-cols-2">
+        <div className="max-w-[1120px] mx-auto grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="headline text-[36px] md:text-[48px]">{c.askTitle}</h2>
+            <h2 className="h-sec">{c.askTitle}</h2>
             <p className="text-[17px] md:text-[19px] text-ink-2 mt-4 leading-[1.5] max-w-[480px]">{c.askLead}</p>
           </div>
           <CheckList items={c.ask} />
         </div>
-        <figure className="max-w-[1024px] mx-auto mt-14 card-tile bg-white p-7 sm:p-10">
+        <figure className="max-w-[1120px] mx-auto mt-14 card-tile bg-white p-7 sm:p-10">
           <figcaption className="text-[21px] font-semibold tracking-[-0.015em]">
             What you&apos;d get <span className="font-normal text-ink-2">(a made-up request)</span>
           </figcaption>
@@ -80,23 +80,25 @@ export default function IndustryPage({ c }: { c: Industry }) {
         </figure>
       </section>
 
-      <section id="services" className="bg-white px-6 py-24 md:py-32 scroll-mt-14">
+      <section id="services" className="bg-white px-6 py-24 md:py-32">
         <SectionTitle title={c.offersTitle} lead={c.offersLead} />
-        <div className="mt-12 max-w-[1024px] mx-auto">
+        <div className="mt-12 max-w-[1120px] mx-auto">
           <OfferRows items={c.offers} />
           <p className="text-[15px] text-ink-2 mt-6">All prices in CAD. Each label shows where that service stands today.</p>
         </div>
       </section>
 
-      <section className="tile tile-black on-dark px-6 py-24 md:py-32 text-center">
-        <h2 className="headline text-[40px] md:text-[56px] text-white">{c.example.title}</h2>
-        <p className="subhead text-[19px] md:text-[24px] mt-3 text-night-muted max-w-[720px] mx-auto">{c.example.text}</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3">
+      <section className="tile tile-black on-dark px-6 py-20 md:py-28">
+        <div className="max-w-[1120px] mx-auto">
+        <h2 className="h-sec text-white">{c.example.title}</h2>
+        <p className="lead mt-4 max-w-[720px]">{c.example.text}</p>
+        <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
           {c.example.links.map((l) => (
             <ChevLink key={l.href} href={l.href}>
               {l.label}
             </ChevLink>
           ))}
+        </div>
         </div>
       </section>
 

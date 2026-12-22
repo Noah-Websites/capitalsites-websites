@@ -1,4 +1,6 @@
+import { industries, problemPages } from "@/data/custom-ai";
 import type { ServiceSlug } from "@/data/offers";
+import { products } from "@/data/products";
 
 /**
  * Pages added by the organic search work (Dec 2026). One list feeds the sitemap, the resource centre, the
@@ -9,6 +11,9 @@ import type { ServiceSlug } from "@/data/offers";
  */
 export const CONTENT_DATE = "2026-12-16";
 
+/** Date of the AI-first restructure. Set it to the release date when the branch is deployed. */
+export const AI_DATE = "2026-12-21";
+
 export type PageEntry = {
   path: string;
   /** Short name for breadcrumbs, menus and cards. */
@@ -17,6 +22,55 @@ export type PageEntry = {
   blurb: string;
   priority: number;
   updated: string;
+};
+
+/* ---------- Custom AI Solutions and AI Products ---------- */
+
+export const customAiHub: PageEntry = {
+  path: "/custom-ai",
+  name: "Custom AI Solutions",
+  blurb: "AI built around one job in your business, scoped and quoted in writing.",
+  priority: 0.95,
+  updated: AI_DATE,
+};
+export const aboutPage: PageEntry = { path: "/about", name: "About", blurb: "Who we are and how we work.", priority: 0.7, updated: AI_DATE };
+export const howWeWork: PageEntry = {
+  path: "/custom-ai/how-we-work",
+  name: "How a project works",
+  blurb: "From the first call to support, with the safeguards along the way.",
+  priority: 0.8,
+  updated: AI_DATE,
+};
+export const problemEntries: PageEntry[] = problemPages.map((p) => ({
+  path: `/custom-ai/${p.slug}`,
+  name: p.name,
+  blurb: p.blurb,
+  priority: 0.8,
+  updated: AI_DATE,
+}));
+export const industryEntries: PageEntry[] = industries.map((i) => ({
+  path: `/custom-ai/industries/${i.slug}`,
+  name: i.name,
+  blurb: i.blurb,
+  priority: 0.8,
+  updated: AI_DATE,
+}));
+export const productsHub: PageEntry = {
+  path: "/products",
+  name: "AI Products",
+  blurb: "Eight products we're developing, and where each one stands.",
+  priority: 0.9,
+  updated: AI_DATE,
+};
+export const productEntries: PageEntry[] = products.map((p) => ({ path: p.path, name: p.name, blurb: p.blurb, priority: 0.7, updated: AI_DATE }));
+
+/** The website division. Its address stays /services, so existing links and quotes keep working. */
+export const webHub: PageEntry = {
+  path: "/services",
+  name: "Web Solutions",
+  blurb: "Website repair, websites and online booking.",
+  priority: 0.7,
+  updated: AI_DATE,
 };
 
 /** Detail pages exist only for services that are available now. */
@@ -53,10 +107,10 @@ export const detailPath: Partial<Record<ServiceSlug, string>> = {
 
 export const solutionsHub: PageEntry = {
   path: "/solutions",
-  name: "Solutions",
+  name: "Industries",
   blurb: "Common problems in service businesses, and where to start.",
   priority: 0.7,
-  updated: CONTENT_DATE,
+  updated: AI_DATE,
 };
 
 export const solutionPages = {
@@ -156,6 +210,12 @@ export const guidePages = {
 
 /** Every public page above, for the sitemap. */
 export const organicPages: PageEntry[] = [
+  customAiHub,
+  howWeWork,
+  ...problemEntries,
+  ...industryEntries,
+  productsHub,
+  ...productEntries,
   ...Object.values(servicePages),
   solutionsHub,
   ...Object.values(solutionPages),

@@ -17,9 +17,9 @@ const covers = ["Load speed and performance", "Mobile experience", "SEO basics",
 export default function AuditPage() {
   return (
     <section className="bg-snow px-4 md:px-6 py-16 md:py-24">
-      <div className="max-w-[1024px] mx-auto grid lg:grid-cols-[1fr_480px] gap-10 lg:gap-16 items-start">
+      <div className="max-w-[1120px] mx-auto grid lg:grid-cols-[1fr_480px] gap-10 lg:gap-16 items-start">
         <div className="pt-2">
-          <h1 className="display text-[48px] md:text-[72px]">Free manual website audit.</h1>
+          <h1 className="h-page">Free manual website audit.</h1>
           <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 max-w-[480px]">
             Send us your URL and we&apos;ll email you a detailed audit.
           </p>

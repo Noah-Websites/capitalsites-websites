@@ -2,7 +2,7 @@ import { OfferCard } from "@/components/offers";
 import { Closing, DarkHero, Faq, Related, SectionTitle, ServiceSchema } from "@/components/marketing";
 import { ChevLink, IPhone, MacBook, Pill } from "@/components/ui";
 import { contactHref, firstYearNote, getOffer, paymentOf, planNumbers, TERMS_NOTE } from "@/data/offers";
-import { calculatorPages, guidePages, servicePages, solutionPages } from "@/data/pages";
+import { calculatorPages, guidePages, servicePages, solutionPages, webHub } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const plan = getOffer("plan");
@@ -65,7 +65,7 @@ export default function SmallBusinessWebsitesPage() {
     <>
       <ServiceSchema name="Website Plan" description={plan.description} path={page.path} serviceType="Website design and maintenance" />
       <DarkHero
-        trail={[{ path: "/services", name: "Services" }, page]}
+        trail={[webHub, page]}
         title="A website that brings you enquiries."
         lead={`Built for phones, connected to your email and kept up to date. ${n.upfront} upfront, then ${n.monthly}/month with a ${n.months}-month commitment (${firstYearNote()}).`}
       >
@@ -75,7 +75,7 @@ export default function SmallBusinessWebsitesPage() {
 
       <section className="bg-white px-6 py-24 md:py-32">
         <SectionTitle title="Four jobs your website has." lead="A good-looking site that skips one of these still loses customers." />
-        <ol className="mt-12 max-w-[1024px] mx-auto grid gap-x-10 sm:grid-cols-2">
+        <ol className="mt-12 max-w-[1120px] mx-auto grid gap-x-10 sm:grid-cols-2">
           {jobs.map((j) => (
             <li key={j.title} className="border-t border-line py-6">
               <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{j.title}</h3>
@@ -106,7 +106,7 @@ export default function SmallBusinessWebsitesPage() {
         </div>
       </section>
 
-      <section id="plans" className="bg-white px-3 pt-24 md:pt-32 pb-24 scroll-mt-14">
+      <section id="plans" className="bg-white px-3 pt-24 md:pt-32 pb-24">
         <SectionTitle title="Two website plans." lead="Most service businesses need the first one." />
         <div className="mt-12 grid gap-3 md:grid-cols-2">
           <OfferCard offer={plan} />

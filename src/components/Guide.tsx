@@ -57,7 +57,7 @@ export function Guide({
 
 export function H({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="headline text-[32px] md:text-[36px] mt-14 scroll-mt-20">
+    <h2 id={id} className="headline text-[32px] md:text-[36px] mt-14">
       {children}
     </h2>
   );

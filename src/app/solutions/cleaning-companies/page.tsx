@@ -53,7 +53,7 @@ export default function CleaningPage() {
           "Town or postal area (never the door code)",
         ],
         offersTitle: "What we can set up.",
-        offersLead: "Website services are available now, and Online Booking setups start December 23. The last one is still being tested.",
+        offersLead: "Website services are available now, and Online Booking is open for enquiries. The last one is still being tested.",
         offers: [
           { slug: "plan", use: "A site with your services, your area and a quote form that asks the right questions." },
           { slug: "booking", use: "Customers book a walk-through or a first visit. Repeating cleans still go into your own calendar." },

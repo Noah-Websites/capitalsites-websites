@@ -54,9 +54,9 @@ export const metadata = pageMeta({
 export default function PortfolioPage() {
   return (
     <>
-      <section className="bg-white text-center px-6 pt-20 md:pt-28 pb-14">
-        <h1 className="display text-[48px] sm:text-[64px] md:text-[88px]">Concept websites.</h1>
-        <p className="subhead text-[19px] md:text-[24px] mt-5 text-ink-2 max-w-[680px] mx-auto">
+      <section className="wrap pt-14 md:pt-24 pb-14">
+        <h1 className="h-page">Concept websites.</h1>
+        <p className="lead mt-6 max-w-[680px]">
           Four example sites showing what we&apos;d build at each plan. These are concepts, not paying clients. Real
           client work will be added as projects launch.
         </p>
@@ -93,9 +93,9 @@ export default function PortfolioPage() {
         ))}
       </div>
 
-      <section className="bg-white text-center px-6 py-24 md:py-32">
-        <h2 className="headline text-[40px] md:text-[56px]">Want this for your business?</h2>
-        <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-3 max-w-[620px] mx-auto">
+      <section className="wrap py-20 md:py-28">
+        <h2 className="h-sec">Want this for your business?</h2>
+        <p className="lead mt-4 max-w-[620px]">
           Start with the free assessment. If you need a new site, we&apos;ll quote it based on what needs fixing.
         </p>
         <div className="mt-8">

@@ -55,7 +55,7 @@ export default function ContractorsPage() {
           "The best way to reach them",
         ],
         offersTitle: "What we can set up.",
-        offersLead: "Website services are available now, and Online Booking setups start December 23. The last two are still being tested.",
+        offersLead: "Website services are available now, and Online Booking is open for enquiries. The last two are still being tested.",
         offers: [
           { slug: "fix", use: "Your quote form, phone link or another single thing that's broken." },
           { slug: "plan", use: "A site with your jobs, your service area and a quote request that reaches your email." },

@@ -26,8 +26,8 @@ export default function DemoPage() {
   const estimates = getOffer("estimate-requests");
   return (
     <>
-      <div className="sticky top-14 z-40 bg-ink text-white" role="note" aria-label="Fictional demonstration">
-        <p className="max-w-[1024px] mx-auto px-5 py-2.5 text-[14px] leading-[1.45] flex gap-2.5 items-start">
+      <div className="sticky top-[68px] z-40 bg-ink text-white" role="note" aria-label="Fictional demonstration">
+        <p className="max-w-[1120px] mx-auto px-5 py-2.5 text-[14px] leading-[1.45] flex gap-2.5 items-start">
           <svg viewBox="0 0 20 20" className="w-[18px] h-[18px] flex-none mt-[1px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
             <circle cx="10" cy="10" r="8" />
             <path d="M10 9v5M10 6.2v.1" />
@@ -39,9 +39,9 @@ export default function DemoPage() {
         </p>
       </div>
 
-      <section className="tile tile-white text-center px-6 pt-10 md:pt-16 pb-6 md:pb-8">
-        <h1 className="display text-[48px] md:text-[72px]">See how it works.</h1>
-        <p className="subhead text-[19px] md:text-[24px] mt-4 text-ink-2 max-w-[860px] mx-auto">
+      <section className="wrap pt-10 md:pt-16 pb-8 md:pb-10">
+        <h1 className="h-page">See how it works.</h1>
+        <p className="lead mt-5 max-w-[680px]">
           Follow one estimate request from the form to the owner&apos;s reminder.
         </p>
       </section>
@@ -84,7 +84,7 @@ export default function DemoPage() {
           <h2 className="headline text-[40px] md:text-[56px]">Want this for your business?</h2>
           <p className="subhead text-[19px] md:text-[21px] text-white/90 mt-3 max-w-[640px] mx-auto">
             {estimates.name} is open for founding pilot applications, subject to certification. Installation starts only
-            after the system passes its certification testing: no payment is taken before then, and no date is promised.
+            after the system passes our own testing: no payment is taken before then, and no date is promised.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Pill href={contactHref(estimates.slug)}>{estimates.cta}</Pill>

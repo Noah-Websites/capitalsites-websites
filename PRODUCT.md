@@ -8,15 +8,21 @@ web
 
 ## Users
 
-Primary user (repositioned 2026-11-27 on the `ops-positioning-2026-11` staging branch): owners of contractor and home-service businesses anywhere in Canada (trades such as plumbing, HVAC and electrical, plus cleaning, landscaping and general contracting). They lose time to scattered enquiries, estimates that go quiet, double-booked visits and customer details typed twice. They are not technical; they judge by "does this work on my phone, do I own it, and what does it cost." Price sensitivity is high, and many still need a working website first.
+Owners and managers of Canadian businesses whose people lose time to repetitive work: enquiries, follow-ups, estimates, documents and retyping between systems. Contractors and home-service companies come first. They aren't technical. They ask what it does, what it costs, who controls it and what happens when it's wrong. Many also need a working website, which we still sell.
 
 ## Product Purpose
 
-CapitalSites sets up practical digital operations for these businesses: estimate request handling, quote follow-up, online booking, small software integrations and ongoing care for those systems, alongside the website offers (Website Fix, Website Plan, Premium Website). Slogan: "Better systems. Better business." Value proposition: "We help contractors and home-service businesses manage customer enquiries, organize estimates, schedule appointments and connect their digital systems." Every price, name, term and availability lives in `src/data/offers.ts`; today only the website offers are available, Estimate Request Setup is a founding customer pilot (register interest, no payment taken), and the rest are coming soon. The business is Noah Potter solo; capacity is deliberately low, and credibility outranks volume.
+CapitalSites is a Canadian AI technology and automation company with three divisions:
+
+1. **Custom AI Solutions** (flagship): agents, workflow automation, integrations, AI applications, multi-agent systems and company-specific AI, each scoped and quoted per project.
+2. **AI Products**: eight products. Their status, price and claims come only from `src/data/registry/products.json`.
+3. **Web Solutions**: website repair, websites, booking and related setups. Prices, terms and availability live in `src/data/offers.ts`.
+
+Slogan: "Better systems. Better business." About 90% of the site's emphasis is AI and 10% is web services. That is emphasis, not a reason to remove a web service. The business is Noah Potter solo; credibility outranks volume.
 
 ## Positioning
 
-Practical outcomes, transparent prices and setups the customer owns: digital operations are built in the customer's own accounts (their Google account or existing job software), scoped and priced in writing before any work starts. AI is an internal advantage, never the product: mentioned once, plainly, on About. A second position stays: a small Canadian web studio (not offshore, not an agency farm), one person building, working remotely with businesses across Canada.
+Lead with the job the customer wants gone, then show it done, with a person approving the result. Say "AI applications", not "AI-powered". Everything is built in accounts the customer owns and agreed in writing before work starts. Never describe a product as available, tested or priced beyond what the registry says.
 
 ## Operating Context
 
@@ -39,12 +45,12 @@ Practical outcomes, transparent prices and setups the customer owns: digital ope
 ## Brand Commitments
 
 - Name: CapitalSites. The "Capital" is a holdover from Ottawa-origin branding; kept as the brand's given name, never treated as a geographic claim.
-- Positioning (owner, 2026-11-26): "a small Canadian web studio" working with independent small businesses across Canada. Never name a specific city or province as the studio's base; no street address anywhere. No flag, maple leaf, "Canada" wordmark or government-style imagery, and nothing implying government affiliation. Exception: the owner's logo includes a Peace Tower-style tower, which the owner approved keeping (2026-11-26).
+- Positioning (owner, 2026-12-21): "a Canadian AI technology and automation company". It replaces "a small Canadian web studio" (2026-11-26). Never name a specific city or province as the studio's base; no street address anywhere. No flag, maple leaf, "Canada" wordmark or government-style imagery, and nothing implying government affiliation. Exception: the owner's logo includes a Peace Tower-style tower, which the owner approved keeping (2026-11-26).
 - The "ottawa" in capitalsitesottawa@gmail.com and the Calendly URL is a live-inbox constraint, not positioning; do not change those addresses.
 - Voice: direct, operator-to-operator, zero agency jargon. Plain and specific about what a setup does, customer-side. Never promise more customers, revenue, rankings or response-time improvements. Not "we craft digital experiences," not "AI-powered."
 - Honesty rule: no invented clients, testimonials, reviews, stats, case studies, or results. Numbers on the site must be true (plan price, response time, upfront cost = $0, "1 person building").
 - Noah Potter is the human face of the business; the site is not pretending to be a team.
-- Standing visual preference (owner, 2026-11-25): the site should look and feel like Apple.com — modern, premium, big confident type, full-bleed tiles — with exciting, vivid colour (the owner liked the red/navy energy of the original dark site). A plain or muted look was explicitly rejected. Palette update (owner, 2026-11-26): one deep maple-red accent (#C8102E) on white, off-white and near-black, used for primary buttons, link hover and key highlights only, except the nav bar and home hero, which are solid red so the first screen pops; navy retired.
+- Standing visual preference (owner, 2026-11-25): the site should look and feel like Apple.com — modern, premium, big confident type, full-bleed tiles — with exciting, vivid colour (the owner liked the red/navy energy of the original dark site). A plain or muted look was explicitly rejected. Palette update (owner, 2026-11-26): one deep maple-red accent (#C8102E) on white, off-white and near-black, used for primary buttons, link hover, key highlights and the one red stage on a page. Since 2026-12-21 the nav bar and home hero are white, and the red stage follows the hero; navy retired.
 
 ## Evidence on Hand
 

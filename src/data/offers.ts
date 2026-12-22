@@ -25,10 +25,21 @@ export type OfferSlug =
   | "booking"
   | "integration"
   | "care";
-/** Services shown as part of a product, with their own enquiry path (see `subServices`). */
+/** Services shown as part of a product, with their own enquiry path (none today; see `withdrawnServices`). */
 export type SubServiceSlug = "ai-assistant";
 export type ServiceSlug = OfferSlug | SubServiceSlug;
-export type ContactSlug = ServiceSlug | "not-sure";
+/** Enquiries about AI work. These have no offer and no price: see `aiEnquiries`. */
+export type AiEnquirySlug =
+  | "custom-ai"
+  | "ai-administrative-assistant"
+  | "ai-lead-manager"
+  | "ai-receptionist"
+  | "ai-customer-support"
+  | "ai-document-processor"
+  | "ai-sales-assistant"
+  | "ai-business-analyst"
+  | "ai-workforce";
+export type ContactSlug = ServiceSlug | AiEnquirySlug | "not-sure";
 
 type Price =
   | { kind: "one-time"; amount: number }
@@ -46,6 +57,8 @@ export type Offer = {
   availability: Availability;
   /** Replaces the status badge's wording where "Available" alone would say too much, e.g. setups from a date. */
   badge?: string;
+  /** What the form shows for this offer, when that differs from the value it submits (contactLabel). */
+  contactDisplay?: string;
   /** One line, customer-side. */
   summary: string;
   /** Plain, specific description of what it does. */
@@ -192,15 +205,17 @@ export const offers: Offer[] = [
     name: "Online Booking",
     group: "operations",
     availability: "available",
-    badge: "Setups from Dec 23",
+    badge: "Enquiries open",
     summary: "Customers book a visit in your own Google Calendar.",
     description:
-      "We set up booking in Google Calendar appointment schedules, in your own Google account, with your hours, travel buffer, notice period and holiday closures. A free Google account includes one booking page and confirmation emails; automatic reminders need a paid Google plan. Other booking tools on request, once we've tested them. We don't host our own booking system. Enquiries are open now; setups start from December 23, subject to our readiness checks and confirmed availability.",
+      "We set up booking in Google Calendar appointment schedules, in your own Google account, with your hours, travel buffer, notice period and holiday closures. A free Google account includes one booking page and confirmation emails; automatic reminders need a paid Google plan. Other booking tools on request, once we've tested them. We don't host our own booking system. Enquiries are open. We confirm a setup date with you in writing once our readiness checks are done.",
     includes: ["Booking in Google Calendar, in your own Google account", "Your hours, travel buffer, notice period and holiday closures", "No booking system hosted by us"],
     price: { kind: "one-time", amount: 299 },
     payment: AVAILABLE_SETUP_PAYMENT,
+    // The value the enquiry inbox knows. Visitors see contactDisplay; the date is no longer shown anywhere.
     contactLabel: "Online Booking (setups from December 23)",
-    cta: "Set up online booking",
+    contactDisplay: "Online Booking",
+    cta: "Ask about Online Booking",
     placeholder: "Which calendar or job software do you use, and how do customers book today?",
   },
   {
@@ -239,8 +254,13 @@ export const offers: Offer[] = [
   },
 ];
 
-/** Services shown as part of a product (not products of their own), each with its own enquiry path. */
-export const subServices: Offer[] = [
+/**
+ * Withdrawn from the site by the founder on December 21, 2026, while still in validation. Kept as a record of the
+ * terms that were published. Nothing here is listed, priced or offered on any page; its old enquiry link opens
+ * "Not sure yet" (see SERVICE_ALIASES). It is a different service from AI Administrative Assistant, so nothing may
+ * present one as the other. The enquiry inbox still recognises its old form value.
+ */
+export const withdrawnServices: Offer[] = [
   {
     slug: "ai-assistant",
     name: "AI Assistant Setup",
@@ -263,8 +283,8 @@ export const subServices: Offer[] = [
   },
 ];
 
-/** Every service in display order: each product followed by the services shown as part of it. */
-export const serviceList: Offer[] = offers.flatMap((o) => [o, ...subServices.filter((s) => s.partOf === o.slug)]);
+/** Every service on the site, in display order. */
+export const serviceList: Offer[] = offers;
 
 /* ---------- prices ---------- */
 
@@ -400,7 +420,7 @@ export const availabilityInfo: Record<Availability, { badge: string; status: str
   pilot: {
     badge: "Pilot applications open",
     status: "Founding pilot: applications open, subject to certification",
-    note: "We're accepting applications for up to three founding pilot customers. Installation starts only after the system passes its certification testing. No payment is taken before then, and no date is promised.",
+    note: "We're accepting applications for up to three founding pilot customers. Installation starts only after the system passes our own testing. No payment is taken before then, and no date is promised.",
   },
   reservations: {
     badge: "Reservations open",
@@ -431,14 +451,14 @@ export const groups: { id: GroupId; name: string; title: string; intro: string }
     id: "websites",
     name: "Websites",
     title: "Websites.",
-    intro: "A website that works on a phone and gets every enquiry to you.",
+    intro: "A website that works on a phone and sends enquiries to your inbox.",
   },
   {
     id: "operations",
     name: "Digital Operations",
     title: "Digital Operations.",
     intro:
-      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Online Booking is open for enquiries, with setups from December 23, subject to our readiness checks and confirmed availability. Estimate Request Setup and Quote Follow-up are open for founding pilot applications, Software Integration for discovery enquiries, and its AI Assistant Setup is in validation; none of these takes payment before it has passed our testing, and no date is promised.",
+      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Online Booking is open for enquiries, and we confirm each setup date in writing. Estimate Request Setup and Quote Follow-up are open for founding pilot applications, and Software Integration for discovery enquiries; none of these three takes payment before it has passed our testing, and no date is promised.",
   },
   {
     id: "care",
@@ -475,15 +495,53 @@ export function getService(slug: ServiceSlug): Offer {
 
 export type ContactOption = {
   slug: ContactSlug;
+  /** The value the form submits. The enquiry inbox reads it, so it changes only by agreement. */
   label: string;
+  /** What visitors see, when it differs from the submitted value. */
+  display?: string;
   offer?: Offer;
+  /** Heading the option sits under in the list. */
+  group: "Custom AI" | "AI Products" | "Web Solutions and setups" | "Something else";
+  /** Message placeholder, for options without an offer. */
+  placeholder?: string;
 };
 
-export const NOT_SURE: ContactOption = { slug: "not-sure", label: "Not sure yet" };
+export const NOT_SURE: ContactOption = { slug: "not-sure", label: "Not sure yet", group: "Something else" };
 
-/** The contact form's "What do you need?" options, in this order (AI Assistant Setup right after Software Integration). */
+/**
+ * Enquiries about custom AI and the AI products. AI Workforce has no option because it isn't offered. The slugs match the product registry
+ * (src/data/registry/products.json), and what may be said about each product comes from src/lib/lifecycle.ts.
+ * Labels are letters and spaces only, because our enquiry handling reads them back from the form email.
+ */
+export const aiEnquiries: ContactOption[] = [
+  {
+    slug: "custom-ai",
+    label: "Custom AI consultation",
+    group: "Custom AI",
+    placeholder: "Which job takes too much time, how often does it come up, and which software does it touch?",
+  },
+  ...(
+    [
+      ["ai-administrative-assistant", "AI Administrative Assistant"],
+      ["ai-lead-manager", "AI Lead Manager"],
+      ["ai-receptionist", "AI Receptionist"],
+      ["ai-customer-support", "AI Customer Support"],
+      ["ai-document-processor", "AI Document Processor"],
+      ["ai-sales-assistant", "AI Sales Assistant"],
+      ["ai-business-analyst", "AI Business Analyst"],
+    ] as const
+  ).map(([slug, label]) => ({
+    slug,
+    label,
+    group: "AI Products" as const,
+    placeholder: "How do you handle this work today, and what would you want it to do for you?",
+  })),
+];
+
+/** The contact form's "What do you need?" options, in this order. */
 export const contactOptions: ContactOption[] = [
-  ...serviceList.map((o) => ({ slug: o.slug, label: o.contactLabel, offer: o })),
+  ...aiEnquiries,
+  ...serviceList.map((o) => ({ slug: o.slug, label: o.contactLabel, display: o.contactDisplay, offer: o, group: "Web Solutions and setups" as const })),
   NOT_SURE,
 ];
 
@@ -495,13 +553,16 @@ const SERVICE_ALIASES: Record<string, ContactSlug> = {
   rebuild: "plan",
   "new-site": "plan",
   "website-plan": "plan",
+  // Withdrawn or not offered: old links still open a useful enquiry.
+  "ai-assistant": "not-sure",
+  "ai-workforce": "custom-ai",
 };
 
 export function resolveContactSlug(raw: string | null | undefined): { slug: ContactSlug; alias?: string } | null {
   if (!raw) return null;
   const v = raw.trim().toLowerCase();
   if (contactOptions.some((o) => o.slug === v)) return { slug: v as ContactSlug };
-  if (SERVICE_ALIASES[v]) return { slug: SERVICE_ALIASES[v], alias: v };
+  if (Object.hasOwn(SERVICE_ALIASES, v)) return { slug: SERVICE_ALIASES[v], alias: v };
   return null;
 }
 
@@ -517,7 +578,8 @@ export function contactHref(slug: ContactSlug): string {
 export function placeholderFor(slug: ContactSlug | "", alias?: string): string {
   if (slug === "plan" && alias === "new-site") return "Tell us about your business and what customers need to find";
   if (slug === "plan" && alias === "rebuild") return "What's your current website, and what isn't working?";
-  return getContactOption(slug)?.offer?.placeholder ?? DEFAULT_PLACEHOLDER;
+  const o = getContactOption(slug);
+  return o?.offer?.placeholder ?? o?.placeholder ?? DEFAULT_PLACEHOLDER;
 }
 
 /* ---------- Website Fix terms (shown wherever the Fix is described in detail) ---------- */

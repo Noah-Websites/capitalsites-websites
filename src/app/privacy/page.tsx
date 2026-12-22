@@ -11,7 +11,7 @@ export const metadata = pageMeta({
   path: "/privacy",
 });
 
-const enquiryTypes = contactOptions.map((o) => o.label);
+const enquiryTypes = contactOptions.map((o) => o.display ?? o.label);
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -27,11 +27,11 @@ export default function PrivacyPage() {
     <>
       <section className="tile tile-white px-6 pt-20 md:pt-28 pb-6">
         <div className="max-w-[720px] mx-auto">
-          <h1 className="display text-[48px] md:text-[72px]">Privacy.</h1>
+          <h1 className="h-page">Privacy.</h1>
           <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 leading-[1.45]">
             What happens to the information you send through this website. It describes how the site works today.
           </p>
-          <p className="text-[14px] text-ink-2 mt-4">Last updated 16 December 2026.</p>
+          <p className="text-[14px] text-ink-2 mt-4">Last updated 21 December 2026.</p>
         </div>
       </section>
       <section className="bg-white px-6 pb-24 md:pb-32">
@@ -39,7 +39,8 @@ export default function PrivacyPage() {
           <Block title="What the forms collect">
             <p>
               What you type in. The contact form asks for your name, business name, email, current website (optional), a
-              message and the service you&apos;re asking about. The audit form asks for your name, email and website
+              message and the service you&apos;re asking about. Please don&apos;t put passwords, customer records or confidential
+              documents in any of our forms. The audit form asks for your name, email and website
               address. The{" "}
               <Link href="/assessment" className="text-ink underline underline-offset-3 hover:text-red">
                 assessment
@@ -128,6 +129,12 @@ export default function PrivacyPage() {
               The <Link href="/demo" className="text-ink underline underline-offset-3 hover:text-red">Maple Home Services demo</Link>{" "}
               runs entirely in your browser. Nothing you type there is sent anywhere or saved. Reloading the page clears it.
               If you&apos;ve allowed analytics, Google Analytics records only that the demo was started or finished.
+            </p>
+          </Block>
+          <Block title="The AI examples">
+            <p>
+              The examples on our custom AI and product pages are fixed text about fictional businesses. They run in your
+              browser: no AI service is called, and nothing is sent or saved.
             </p>
           </Block>
           <Block title="Booking a call">

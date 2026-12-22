@@ -44,21 +44,21 @@ export default function CalculatorPage({
           publisher: { "@id": `${SITE_URL}/#organization` },
         }}
       />
-      <section className="bg-white text-center px-6 pt-10 md:pt-14 pb-14">
-        <Breadcrumbs trail={[resourcesHub, page]} center />
-        <h1 className="display text-[48px] md:text-[72px] mt-10 max-w-[900px] mx-auto">{title}</h1>
-        <p className="subhead text-[19px] md:text-[24px] mt-5 text-ink-2 max-w-[680px] mx-auto">{lead}</p>
+      <section className="wrap pt-8 md:pt-10 pb-14">
+        <Breadcrumbs trail={[resourcesHub, page]} />
+        <h1 className="h-page mt-10 max-w-[900px]">{title}</h1>
+        <p className="lead mt-6 max-w-[680px]">{lead}</p>
       </section>
       <section className="bg-snow px-3 md:px-6 py-14 md:py-20" aria-label={page.name}>
         {tool}
         <noscript>
-          <p className="max-w-[1024px] mx-auto mt-6 text-[17px]">
+          <p className="max-w-[1120px] mx-auto mt-6 text-[17px]">
             The calculator needs JavaScript. The formula below works on paper too.
           </p>
         </noscript>
       </section>
       <section className="bg-white px-6 py-24 md:py-32">
-        <div className="max-w-[1024px] mx-auto grid gap-14 lg:grid-cols-2">
+        <div className="max-w-[1120px] mx-auto grid gap-14 lg:grid-cols-2">
           <div>
             <h2 className="headline text-[32px] md:text-[36px]">How it&apos;s worked out</h2>
             <ol className="list-decimal pl-5 mt-5 space-y-3 text-[17px] leading-[1.5] text-ink-2">
@@ -76,7 +76,7 @@ export default function CalculatorPage({
             </ul>
           </div>
         </div>
-        <div className="max-w-[1024px] mx-auto mt-20">
+        <div className="max-w-[1120px] mx-auto mt-20">
           <h2 className="headline text-[36px] md:text-[48px]">What to do with the number.</h2>
           <ol className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {next.map((n) => (

@@ -1,304 +1,174 @@
 import Link from "next/link";
-import Rise from "@/components/Rise";
-import Steps from "@/components/Steps";
-import { AvailabilityBadge, PriceTable } from "@/components/offers";
-import { Check, ChevLink, Pill, MacBook, IPhone } from "@/components/ui";
-import {
-  contactHref,
-  CURRENCY_NOTE,
-  firstYearNote,
-  getOffer,
-  groups,
-  planNumbers,
-  priceFigure,
-  priceNote,
-  TERMS_NOTE,
-  type Offer,
-} from "@/data/offers";
-import { assessmentPage, calculatorPages, guidePages, servicePages, solutionPages, solutionsHub } from "@/data/pages";
+import { Arrow, CONSULT, ConsultClosing, GoRows, Journey, ProductRows, Safeguards, Section, Stage } from "@/components/ai";
+import { ChevLink, Pill } from "@/components/ui";
+import { AvailabilityBadge } from "@/components/offers";
+import { capabilities } from "@/data/custom-ai";
+import { firstYearNote, getOffer, priceFigure, priceNote } from "@/data/offers";
+import { customAiHub, howWeWork, industryEntries, productsHub, servicePages, webHub } from "@/data/pages";
+import { catalogueStatus, products } from "@/data/products";
 import { pageMeta } from "@/lib/seo";
 
-const fix = getOffer("fix");
-const plan = getOffer("plan");
-const n = planNumbers();
-const websites = [fix, getOffer("plan"), getOffer("premium")];
-const operations = groups.find((g) => g.id === "operations")!;
-
 export const metadata = pageMeta({
-  title: "Websites for Contractors in Ottawa & London | CapitalSites",
-  description: `Websites and website fixes for contractors and small businesses in Ottawa and London, Ontario. Fix one problem for ${priceFigure(fix)} CAD and pay only after it works.`,
+  title: "Custom AI and Automation for Business | CapitalSites",
+  description:
+    "Custom AI, workflow automation and software integration for Canadian businesses. We take on the repetitive work, and a person approves what matters.",
   path: "/",
 });
 
-/** The hero's quiet text links under the main buttons: secondary routes, not competing buttons. */
-function HeroLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="inline-flex items-center gap-1.5 text-[16px] md:text-[17px] font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-3"
-    >
-      {children}
-      <svg viewBox="0 0 8 14" className="w-2 h-3.5 flex-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M1 1l6 6-6 6" />
-      </svg>
-    </Link>
-  );
-}
-
-const featured: { offer: Offer; secondary: { href: string; label: string }; note: string }[] = [
-  {
-    offer: fix,
-    secondary: { href: servicePages.repair.path, label: "How the Fix works" },
-    note: "Examples: a booking button, a contact form or a phone link. No charge if we can't fix it.",
-  },
-  {
-    offer: plan,
-    secondary: { href: servicePages.websites.path, label: "How the plan works" },
-    note: plan.description,
-  },
+/** Outcomes in the owner's words, each leading to the page that deals with it. */
+const outcomes = [
+  { title: "Catch the enquiries you're missing", text: "Requests that arrive at night, on weekends or while you're with a customer.", href: "/custom-ai/capture-every-enquiry" },
+  { title: "Follow up every lead", text: "The right one first, with a reply ready for you to approve.", href: "/custom-ai/capture-every-enquiry" },
+  { title: "Cut the administrative work", text: "Notes, proposals and routine messages prepared for you.", href: "/custom-ai/reduce-admin-work" },
+  { title: "Stop typing things twice", text: "Invoices and forms read, checked and ready to enter.", href: "/custom-ai/reduce-admin-work" },
+  { title: "Get your software working together", text: "Information entered once and passed to the tools that need it.", href: "/custom-ai/connect-your-software" },
 ];
 
-/** Everyday problems, in the owner's words, each leading to the page that deals with it. */
-const problems = [
-  { title: "Your form says “sent”, but nothing arrives.", href: servicePages.repair.path, label: "Get one thing fixed" },
-  { title: "You call back, and they've hired someone else.", href: guidePages.enquiries.path, label: "Stop missing enquiries" },
-  { title: "Quotes go out and nobody answers.", href: guidePages.quotes.path, label: "Follow up without nagging" },
-  { title: "One visit takes six messages to book.", href: servicePages.booking.path, label: "Let customers pick a time" },
-  { title: "Your website is years out of date.", href: servicePages.websites.path, label: "Get a site that's looked after" },
-  { title: "Your evenings go to paperwork.", href: calculatorPages.admin.path, label: "Work out what it costs" },
-];
-
-const demoShots = [
-  { src: "/shots/maple-demo-form-mobile.jpg", title: "The request comes in", caption: "Customer's view of the estimate request form" },
-  { src: "/shots/maple-demo-schedule-mobile.jpg", title: "A visit gets booked", caption: "Double-booking is blocked" },
-  { src: "/shots/maple-demo-quotes-mobile.jpg", title: "The quote is tracked", caption: "Reminders to the owner on day 3 and day 7" },
-];
+const webOffers = [getOffer("fix"), getOffer("plan")];
 
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="tile tile-hero on-dark pt-12 md:pt-24 text-center">
-        <div className="px-6">
-          <h1 className="display text-[56px] sm:text-[80px] lg:text-[112px] leading-[0.95] text-white">
-            Better systems.
-            <br />
-            Better business.
+      <section className="bg-white">
+        <div className="wrap pt-12 md:pt-20 pb-14 md:pb-20">
+          <h1 className="h-hero max-w-[1060px]">
+            <span className="block">Less time on admin. </span>
+            <span className="block">You still decide.</span>
           </h1>
-          <p className="subhead text-[17px] sm:text-[19px] md:text-[24px] mt-6 text-white max-w-[760px] mx-auto">
-            Fix one website problem for {priceFigure(fix)} CAD and pay only after it works, or get a new website for{" "}
-            {n.upfront} upfront and {n.monthly}/month with a {n.months}-month commitment. Serving contractors and small
-            businesses in Ottawa, London, Ontario and across Canada remotely.
-          </p>
-          {/* One primary action (an enquiry), one secondary, then quiet links. */}
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Pill href="/contact" variant="white">
-              Get in touch
-            </Pill>
-            <Pill href="/pricing" variant="ghost">
-              See pricing
-            </Pill>
-          </div>
-          <div className="mt-6 flex justify-center">
-            <HeroLink href={assessmentPage.path}>Take the free assessment</HeroLink>
-          </div>
-        </div>
-        {/* A contractor's website, not the operations demo, which shows services still in pilot. On phones only the top
-            of the screen shows, so the two offers below come sooner. */}
-        <Rise className="mt-8 sm:mt-14 md:mt-16 px-6">
-          <div className="hidden sm:block max-w-[920px] mx-auto translate-y-[6%]">
-            <MacBook src="/shots/ironhill-desktop.jpg" alt="Ironhill, a concept website for a fictional contractor, on a laptop" priority />
-          </div>
-          <div className="sm:hidden h-[200px] overflow-hidden">
-            <div className="w-[64%] max-w-[240px] mx-auto">
-              <IPhone src="/shots/ironhill-mobile.jpg" alt="Ironhill, a concept website for a fictional contractor, on a phone" />
+          <div className="mt-8 md:mt-10 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <p className="lead max-w-[640px]">
+              CapitalSites builds custom AI and automation for Canadian businesses. It takes on the repetitive work, connects
+              to software you already use and stops for your approval where it counts.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Pill href={CONSULT.href}>{CONSULT.label}</Pill>
+              <Pill href={customAiHub.path} variant="ghost">
+                See what we build
+              </Pill>
             </div>
           </div>
-        </Rise>
+        </div>
       </section>
 
-      {/* Two featured offers */}
-      <section className="bg-white px-3 pt-14 md:pt-32 pb-3">
-        <Rise className="text-center px-6">
-          <h2 className="headline text-[40px] md:text-[56px]">Two ways to start.</h2>
-          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2">Both are available today.</p>
-        </Rise>
-        {/* Both cards share one row grid (subgrid), so title, badge, text, list, price and actions line up. */}
-        <div className="mt-8 md:mt-12 grid gap-3 md:grid-cols-2 md:grid-rows-[repeat(6,auto)] md:gap-y-0">
-          {featured.map(({ offer: o, secondary, note }) => (
-            <Rise
-              key={o.slug}
-              className="tile tile-snow card-tile px-7 sm:px-10 pt-10 sm:pt-12 pb-10 flex flex-col md:row-span-6 md:grid md:grid-rows-subgrid"
-            >
-              <h3 className="headline text-[36px] md:text-[48px]">{o.name}</h3>
-              <div className="mt-3">
-                <AvailabilityBadge availability={o.availability} label={o.badge} />
-              </div>
-              <p className="text-[17px] md:text-[19px] text-ink-2 mt-4 leading-[1.45]">{o.summary}</p>
-              <ul className="mt-6 space-y-3">
-                {o.includes.slice(0, 3).map((f) => (
-                  <li key={f} className="flex gap-3 text-[16px] leading-[1.4]">
-                    <Check />
-                    {f}
+      <Stage title="See how the work gets done." show={["ai-lead-manager", "ai-document-processor", "ai-administrative-assistant"]} />
+
+      <Section id="outcomes" title="What would you hand over first?" lead="Start with the job that costs you the most time. The technology comes second.">
+        <GoRows items={outcomes} />
+      </Section>
+
+      {/* Three divisions. The sizes follow the business: Custom AI is the main one. */}
+      <section className="bg-snow" aria-labelledby="divisions">
+        <div className="wrap py-20 md:py-28">
+          <h2 id="divisions" className="h-sec max-w-[820px]">
+            Built for you, or built to be shared.
+          </h2>
+          <div className="mt-10 md:mt-14 grid gap-4 lg:grid-cols-[1.7fr_1fr] lg:grid-rows-2">
+            <div className="bg-night text-white on-dark rounded-[10px] p-7 md:p-12 lg:row-span-2 flex flex-col">
+              <h3 className="h-sec">CapitalSites Custom AI Solutions</h3>
+              <p className="lead mt-4 max-w-[560px]">
+                One system for one job in your business, scoped and quoted in writing before we build anything.
+              </p>
+              <ul className="mt-10 mb-10 grid gap-x-10 sm:grid-cols-2">
+                {capabilities.map((c) => (
+                  <li key={c.id} className="border-t border-white/25">
+                    <Link href={`${customAiHub.path}#${c.id}`} className="flex items-center justify-between gap-4 min-h-[60px] py-3 text-[17px] font-medium underline-offset-4 hover:underline">
+                      {c.name}
+                      <Arrow className="w-5 h-5 flex-none" />
+                    </Link>
                   </li>
                 ))}
               </ul>
-              <div className="mt-10 md:self-end">
-                <p className="display tabular text-[60px] sm:text-[72px] leading-none text-ink">{priceFigure(o)}</p>
-                <p className="text-[15px] text-ink-2 mt-2">
-                  {priceNote(o)}
-                  {o.slug === "plan" && ` (${firstYearNote()})`}
-                </p>
+              <div className="mt-auto">
+                <Pill href={CONSULT.href} variant="white">
+                  {CONSULT.label}
+                </Pill>
               </div>
-              <div>
-                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-                  <Pill href={contactHref(o.slug)}>{o.cta}</Pill>
-                  <ChevLink href={secondary.href}>{secondary.label}</ChevLink>
-                </div>
-                <p className="text-[14px] text-ink-2 mt-4 leading-[1.45]">{note}</p>
-              </div>
-            </Rise>
-          ))}
+            </div>
+            <div className="bg-white rounded-[10px] p-7 md:p-9 flex flex-col">
+              <h3 className="text-[26px] font-[family-name:var(--font-display)] font-semibold tracking-[-0.02em] leading-[1.15]">CapitalSites AI Products</h3>
+              <p className="mt-3 mb-6 text-[17px] leading-[1.5] text-ink-2">
+                Eight products for common jobs, each with its current status shown.
+              </p>
+              <p className="mt-auto">
+                <ChevLink href={productsHub.path}>See all eight products</ChevLink>
+              </p>
+            </div>
+            <div className="bg-white rounded-[10px] p-7 md:p-9 flex flex-col">
+              <h3 className="text-[26px] font-[family-name:var(--font-display)] font-semibold tracking-[-0.02em] leading-[1.15]">CapitalSites Web Solutions</h3>
+              <p className="mt-3 mb-6 text-[17px] leading-[1.5] text-ink-2">
+                Website repair, new websites and online booking, at published prices.
+              </p>
+              <p className="mt-auto">
+                <ChevLink href={webHub.path}>See web services</ChevLink>
+              </p>
+            </div>
+          </div>
         </div>
-        <p className="pt-16 pb-12 px-6 text-center text-[14px] leading-[1.6] text-ink-2 max-w-[720px] mx-auto">
-          {CURRENCY_NOTE} {TERMS_NOTE}
-        </p>
       </section>
 
-      {/* Start with the problem */}
-      <section aria-labelledby="problems-title" className="bg-white px-6 pt-12 md:pt-16 pb-24 md:pb-32">
-        <Rise className="text-center">
-          <h2 id="problems-title" className="headline text-[40px] md:text-[56px]">
-            What keeps going wrong?
-          </h2>
-          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2">Start with the problem. The technology comes second.</p>
-        </Rise>
-        <ul className="mt-12 max-w-[1024px] mx-auto grid gap-x-10 sm:grid-cols-2">
-          {problems.map((p) => (
-            <li key={p.href} className="border-t border-line py-6">
-              <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{p.title}</h3>
-              <p className="mt-2">
-                <ChevLink href={p.href}>{p.label}</ChevLink>
+      <Section id="journey" title="From first call to daily use." lead="You see the scope, the price and the test results before anything goes live.">
+        <Journey />
+        <p className="mt-12">
+          <ChevLink href={howWeWork.path}>Read how a project works</ChevLink>
+        </p>
+      </Section>
+
+      <Section id="control" tone="black" title="You stay in control of it." lead="AI makes mistakes. We design for that, on every project.">
+        <Safeguards />
+      </Section>
+
+      <Section id="products" title="AI products, and where each one stands." lead={catalogueStatus()}>
+        <ProductRows items={products} />
+      </Section>
+
+      <section className="bg-snow" aria-labelledby="industries">
+        <div className="wrap py-20 md:py-28 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div>
+            <h2 id="industries" className="h-sec">Work on site? Run the office from there.</h2>
+            <p className="lead mt-4">
+              Contractors and home-service companies lose hours to quotes, follow-ups and supplier invoices. Here&apos;s
+              where we think AI could help, and where it shouldn&apos;t decide.
+            </p>
+          </div>
+          <div>
+            <GoRows
+              items={[
+                { title: industryEntries[0].name, text: industryEntries[0].blurb, href: industryEntries[0].path },
+                { title: "Other industries", text: "Cleaning companies, auto shops and other service businesses.", href: "/solutions" },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      <Section id="web" title="Need your website sorted first?" lead="We still fix, build and look after websites. These two are available now.">
+        <ul className="grid gap-x-12 md:grid-cols-2">
+          {webOffers.map((o) => (
+            <li key={o.slug} className="border-t border-line py-7">
+              <div className="flex flex-wrap items-center gap-3">
+                <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{o.name}</h3>
+                <AvailabilityBadge availability={o.availability} label={o.badge} />
+              </div>
+              <p className="mt-2 text-[17px] leading-[1.5] text-ink-2">{o.summary}</p>
+              <p className="mt-3 text-[17px] leading-[1.5]">
+                <strong className="font-semibold tabular">{priceFigure(o)} CAD</strong> {priceNote(o)}
+                {o.slug === "plan" && ` (${firstYearNote()})`}.
+              </p>
+              <p className="mt-4">
+                <ChevLink href={o.slug === "fix" ? servicePages.repair.path : servicePages.websites.path}>
+                  {o.slug === "fix" ? "How the Website Fix works" : "How the Website Plan works"}
+                </ChevLink>
               </p>
             </li>
           ))}
         </ul>
-        <p className="max-w-[1024px] mx-auto border-t border-line pt-6 text-[17px] text-ink-2 leading-[1.6]">
-          See what this looks like for{" "}
-          <Link href={solutionPages.contractors.path} className="text-ink underline underline-offset-3 hover:text-red">contractors</Link>,{" "}
-          <Link href={solutionPages.cleaning.path} className="text-ink underline underline-offset-3 hover:text-red">cleaning companies</Link>,{" "}
-          <Link href={solutionPages.automotive.path} className="text-ink underline underline-offset-3 hover:text-red">auto shops and detailers</Link>, or{" "}
-          <Link href={solutionsHub.path} className="text-ink underline underline-offset-3 hover:text-red">any service business</Link>.
-        </p>
-      </section>
+      </Section>
 
-      {/* How it works */}
-      <section className="tile tile-snow py-24 md:py-32 px-6">
-        <div className="max-w-[1024px] mx-auto">
-          <Rise className="text-center">
-            <h2 className="headline text-[40px] md:text-[56px]">How it works.</h2>
-            <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2">Nothing starts until the scope is in writing.</p>
-          </Rise>
-          <Rise className="mt-12">
-            <Steps />
-          </Rise>
-        </div>
-      </section>
-
-      {/* Demo teaser */}
-      <section className="tile tile-black on-dark pt-24 md:pt-32 pb-16">
-        <Rise className="px-6 max-w-[1024px] mx-auto">
-          <h2 className="headline text-[40px] md:text-[64px] text-white">Try the demo.</h2>
-          <p className="subhead text-[19px] md:text-[24px] mt-3 text-night-muted max-w-[700px]">
-            Maple Home Services is a fictional home-service business. Send it a test estimate request, book a visit and
-            watch a quote reminder arrive. Nothing you type leaves your browser.
-          </p>
-        </Rise>
-        <div className="snap-row mt-12 lg:justify-center lg:grid-cols-[repeat(3,300px)] lg:grid-flow-row lg:overflow-visible">
-          {demoShots.map((s) => (
-            <Link key={s.src} href="/demo" className="group block">
-              <div className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2">
-                <IPhone src={s.src} alt={`Maple Home Services (fictional) demo: ${s.caption.toLowerCase()}`} />
-              </div>
-              <p className="mt-5 text-[19px] font-semibold text-white tracking-[-0.015em]">{s.title}</p>
-              <p className="text-[14px] text-night-muted">{s.caption}</p>
-            </Link>
-          ))}
-        </div>
-        <div className="text-center mt-4">
-          <ChevLink href="/demo">Open the demo</ChevLink>
-        </div>
-      </section>
-
-      {/* Every operations service and where it stands, so all eight services are reachable from the home page. */}
-      <section aria-labelledby="operations-title" className="bg-white px-3 md:px-6 py-24 md:py-32">
-        <Rise className="text-center px-6">
-          <h2 id="operations-title" className="headline text-[40px] md:text-[56px]">
-            {operations.title}
-          </h2>
-          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2">Where each service stands today.</p>
-        </Rise>
-        <Rise className="mt-12 max-w-[1024px] mx-auto card-tile bg-snow p-6 sm:p-8 md:p-10">
-          <p className="text-[17px] text-ink-2 leading-[1.45] max-w-[720px]">{operations.intro}</p>
-          <div className="mt-6">
-            <PriceTable group="operations" extra={["care"]} />
-          </div>
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-            <ChevLink href="/services#operations">How each service works</ChevLink>
-            <ChevLink href="/pricing">See all pricing</ChevLink>
-          </div>
-        </Rise>
-      </section>
-
-      {/* Websites */}
-      <section className="tile tile-snow pt-24 md:pt-32 text-center">
-        <Rise className="px-6">
-          <h2 className="headline text-[40px] md:text-[56px]">Websites for contractors and small businesses.</h2>
-          <p className="subhead text-[19px] md:text-[24px] mt-3 text-ink-2 max-w-[680px] mx-auto">
-            A website that works on a phone and gets every enquiry to you.
-          </p>
-          <dl className="mt-10 grid sm:grid-cols-3 gap-x-8 gap-y-6 max-w-[920px] mx-auto text-left">
-            {websites.map((o) => (
-              <div key={o.slug} className="border-t border-line pt-5">
-                <dt className="text-[17px] font-semibold tracking-[-0.015em] text-ink">{o.name}</dt>
-                <dd className="headline tabular text-[32px] mt-2">{priceFigure(o)}</dd>
-                <dd className="text-[15px] text-ink-2 mt-1 leading-[1.45]">
-                  {priceNote(o)}
-                  {o.slug === "plan" && ` (${firstYearNote()})`}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
-            <ChevLink href={servicePages.websites.path}>Website services</ChevLink>
-            <ChevLink href="/portfolio">See concept websites</ChevLink>
-          </div>
-        </Rise>
-        <Rise className="mt-14 px-6">
-          <div className="hidden sm:block max-w-[860px] mx-auto translate-y-[8%]">
-            <MacBook src="/shots/fade-and-co-desktop.jpg" alt="Fade & Co. concept website on a laptop" />
-          </div>
-          <div className="sm:hidden w-[62%] max-w-[260px] mx-auto translate-y-[12%]">
-            <IPhone src="/shots/fade-and-co-mobile.jpg" alt="Fade & Co. concept website on a phone" />
-          </div>
-        </Rise>
-      </section>
-
-      {/* Closing */}
-      <section className="tile tile-ink on-dark py-24 md:py-32 px-6 text-center">
-        <Rise>
-          <h2 className="display text-[44px] md:text-[80px]">Start with a conversation.</h2>
-          <p className="subhead text-[19px] md:text-[24px] mt-4 text-white/90 max-w-[640px] mx-auto">
-            Tell us how enquiries, estimates and bookings work in your business today, and what you&apos;d like to change.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Pill href="/contact">Get in touch</Pill>
-            <Pill href="https://calendly.com/capitalsitesottawa/website-consult" variant="ghost">
-              Book a call
-            </Pill>
-          </div>
-        </Rise>
-      </section>
+      <ConsultClosing
+        title="Tell us about the job you'd hand over."
+        text="A few sentences is enough. We'll tell you whether AI makes sense for it, and what we'd build first."
+        secondary={{ href: "/custom-ai/how-we-work", label: "See how a project works" }}
+      />
     </>
   );
 }
