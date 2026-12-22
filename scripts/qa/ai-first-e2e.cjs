@@ -177,6 +177,7 @@ const ok = (v, m) => {
   const fillForm = async (p, f) => {
     if (f.pick) await p.selectOption("#package", f.pick);
     for (const [k, v] of Object.entries(f.fill)) await p.fill(k, v);
+    for (const [k, v] of Object.entries(f.fill)) ok((await p.inputValue(k)) === v, `${k} didn't take the typed text`);
   };
 
   for (const f of FORMS) {
@@ -339,6 +340,8 @@ const ok = (v, m) => {
     await p.locator("#check button[type=submit]").click();
     const answers = await p.inputValue("#self-check");
     ok(answers.length > 10, "no answers in the box");
+    // The result's heading takes focus on the next frame. Typing within that frame, as only a test can, leaves a field empty.
+    await p.waitForFunction(() => document.activeElement?.closest("[data-testid=assessment-result]"));
     await fillForm(p, FORMS[2]);
     await failSend(p, () => p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit()));
     await p.goto(`${BASE}/assessment`);
