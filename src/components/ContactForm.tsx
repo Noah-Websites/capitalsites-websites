@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import LeadForm, { SendButton } from "@/components/LeadForm";
 import { ChevLink } from "@/components/ui";
 import { AvailabilityBadge } from "@/components/offers";
 import { ATTRIBUTION_KEYS, captureAttribution, hasAttribution, type Attribution } from "@/lib/attribution";
@@ -76,10 +77,9 @@ export default function ContactForm({ initial, alias, status }: { initial?: Cont
         </p>
       </div>
 
-      <form
+      <LeadForm
         action={FORM_ACTION}
-        method="POST"
-        data-lead-form="contact"
+        lead="contact"
         className="card-tile bg-white p-7 md:p-10 space-y-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)] lg:col-start-2 lg:row-start-1 lg:row-span-2"
       >
         <input type="hidden" name="_captcha" value="false" />
@@ -219,6 +219,7 @@ export default function ContactForm({ initial, alias, status }: { initial?: Cont
             aria-describedby="message-help"
           />
           <p id="message-help" className="text-[13px] text-ink-2 mt-1.5 leading-[1.45]">
+            {picked?.slug === "custom-ai" && "Helpful to know: the job, how often it comes up and the software it touches. A few sentences is enough. "}
             Please leave out passwords, customer records and confidential documents.
           </p>
         </div>
@@ -226,9 +227,7 @@ export default function ContactForm({ initial, alias, status }: { initial?: Cont
         {ATTRIBUTION_KEYS.map((k) =>
           attribution[k] ? <input key={k} type="hidden" name={k} value={attribution[k]} data-testid="attribution-field" /> : null,
         )}
-        <button type="submit" className="pill pill-red w-full">
-          Send message
-        </button>
+        <SendButton>{picked?.slug === "custom-ai" ? "Request my consultation" : "Send message"}</SendButton>
         <p className="text-center text-[13px] text-ink-2 leading-[1.5]">
           Your enquiry is sent through FormSubmit, a third-party form service, to our inbox.{" "}
           {tagged ? (
@@ -243,10 +242,20 @@ export default function ContactForm({ initial, alias, status }: { initial?: Cont
             Privacy
           </Link>
         </p>
-      </form>
+      </LeadForm>
 
       {/* After the form, so on phones the form comes first; beside it from lg up. */}
       <div className="space-y-4 lg:col-start-1 lg:row-start-2">
+        {picked?.slug === "custom-ai" && (
+          <div className="max-w-[440px] pb-4" data-testid="next-steps">
+            <h2 className="text-[17px] font-semibold">What happens next</h2>
+            <ol className="mt-3 list-decimal pl-5 space-y-2 text-[17px] leading-[1.45] text-ink-2">
+              <li>Noah, who founded CapitalSites and builds each project, reads your message. We aim to reply by email within two business days.</li>
+              <li>If AI could help, we arrange a free call of 20 to 30 minutes.</li>
+              <li>You get a plain recommendation. If it&apos;s a fit, a written scope and quote follow, and nothing starts until you agree.</li>
+            </ol>
+          </div>
+        )}
         {/* A 15-minute website call. Not beside an AI product (an enquiry, never a booking) or custom AI (a longer first call). */}
         {!product && picked?.slug !== "custom-ai" && (
           <div>

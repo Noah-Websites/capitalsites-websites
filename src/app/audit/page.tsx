@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AttributionFields from "@/components/AttributionFields";
+import LeadForm, { SendButton } from "@/components/LeadForm";
 import { Check, ChevLink } from "@/components/ui";
 import { contactHref } from "@/data/offers";
 import { assessmentPage, guidePages } from "@/data/pages";
@@ -41,10 +42,9 @@ export default function AuditPage() {
           </div>
         </div>
 
-        <form
+        <LeadForm
           action="https://formsubmit.co/capitalsitesottawa@gmail.com"
-          method="POST"
-          data-lead-form="audit"
+          lead="audit"
           className="card-tile bg-white p-7 md:p-10 space-y-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)]"
         >
           <input type="hidden" name="_captcha" value="false" />
@@ -56,20 +56,19 @@ export default function AuditPage() {
 
           <div>
             <label htmlFor="name" className="field-label">Name</label>
-            <input type="text" id="name" name="name" required placeholder="Your name" className="field" autoComplete="name" />
+            <input type="text" id="name" name="name" required pattern=".*\S.*" title="Enter your name" placeholder="Your name" className="field" autoComplete="name" />
           </div>
           <div>
             <label htmlFor="email" className="field-label">Email</label>
-            <input type="email" id="email" name="email" required placeholder="you@example.com" className="field" autoComplete="email" />
+            <input type="email" id="email" name="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address such as you@example.com" placeholder="you@example.com" className="field" autoComplete="email" />
           </div>
           <div>
-            <label htmlFor="website" className="field-label">Website URL</label>
-            <input type="url" id="website" name="website_url" required placeholder="https://yourbusiness.com" className="field" autoComplete="url" />
+            <label htmlFor="website" className="field-label">Website address</label>
+            {/* Not type="url": that refuses "yourbusiness.ca". LeadForm adds https:// when it's sent. */}
+            <input type="text" inputMode="url" id="website" name="website_url" data-web-address required pattern="\s*([hH][tT][tT][pP][sS]?:\/\/)?[^\s\/.@:?#]+(\.[^\s\/.@:?#]+)+(:\d+)?([\/?#]\S*)?\s*" title="Enter your website address, such as yourbusiness.ca" placeholder="yourbusiness.ca" className="field" autoComplete="url" autoCapitalize="none" spellCheck={false} />
           </div>
           <AttributionFields />
-          <button type="submit" className="pill pill-red w-full">
-            Request free audit
-          </button>
+          <SendButton>Request free audit</SendButton>
           <p className="text-center text-[13px] text-ink-2">
             Delivered by email. No obligation.
           </p>
@@ -85,7 +84,7 @@ export default function AuditPage() {
               Privacy
             </Link>
           </p>
-        </form>
+        </LeadForm>
       </div>
     </section>
   );

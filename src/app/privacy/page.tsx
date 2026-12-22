@@ -31,7 +31,7 @@ export default function PrivacyPage() {
           <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 leading-[1.45]">
             What happens to the information you send through this website. It describes how the site works today.
           </p>
-          <p className="text-[14px] text-ink-2 mt-4">Last updated 21 December 2026.</p>
+          <p className="text-[14px] text-ink-2 mt-4">Last updated 22 December 2026.</p>
         </div>
       </section>
       <section className="bg-white px-6 pb-24 md:pb-32">
@@ -116,8 +116,10 @@ export default function PrivacyPage() {
             </p>
             <p>
               The site remembers your choice in your browser&apos;s local storage. When you send a form, it also keeps a
-              short note in that browser tab saying which form was sent, so a sent form is counted once. The note holds
-              nothing you typed. The campaign tags kept for those forms (see{" "}
+              short note in that browser tab saying which form was sent and when, so a sent form is counted once and the form can
+              tell you if you come back to it. Until the thank-you page confirms that your message was sent, that tab also keeps
+              what you typed, so a failed send doesn&apos;t lose it. It&apos;s used only to refill the form, never after 30 minutes, and it&apos;s
+              deleted when the message is confirmed or you close the tab. The campaign tags kept for those forms (see{" "}
               <a href="#campaign-tags" className="text-ink underline underline-offset-3 hover:text-red">
                 What the forms collect
               </a>

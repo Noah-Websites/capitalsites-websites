@@ -33,13 +33,20 @@ const ok = (v, m) => {
   // Second lock in Chrome: anything that got past the blocking below would hit a dead proxy (localhost skips it).
   const outside = [];
   const posts = [];
+  let sendMode = "held";
+  let lastKeys = [];
   const open = async (width, height = 900, extra = {}) => {
     const ctx = await browser.newContext({ viewport: { width, height }, ...extra });
     await ctx.route("**/*", (route) => {
       const url = route.request().url();
       if (new URL(url).origin === new URL(BASE).origin || url.startsWith("data:")) return route.continue();
-      if (url.includes("formsubmit.co")) {
-        posts.push(Object.fromEntries(new URLSearchParams(route.request().postData() || "")));
+      if (new URL(url).hostname === "formsubmit.co") {
+        const sent = new URLSearchParams(route.request().postData() || "");
+        posts.push(Object.fromEntries(sent));
+        lastKeys = [...sent.keys()]; // in order, repeats included
+        if (sendMode === "hang") return; // a service that never answers
+        if (sendMode === "fail") return route.abort("connectionreset");
+        if (sendMode === "thanks") return route.fulfill({ status: 200, contentType: "text/html", body: `<title>sent</title><meta http-equiv="refresh" content="0;url=${BASE}/thanks">` });
         return route.fulfill({ status: 200, contentType: "text/html", body: "<title>held</title>held" });
       }
       outside.push(url);
@@ -115,6 +122,171 @@ const ok = (v, m) => {
     ok(await page.$eval("#name", (e) => !e.checkValidity()), "a blank name was accepted");
     await page.goto(`${BASE}/contact?service=ai-receptionist`);
     ok(!(await page.locator('main a[href*="calendly"]').count()), "booking link beside a product");
+  });
+
+  // The three enquiry forms: one send per message, clear feedback, and a button that always comes back.
+  const FORMS = [
+    // Arrives for one service and picks another: the choice must survive a failed send.
+    { path: "/contact?service=fix", pick: "Custom AI consultation", button: "Request my consultation", fill: { "#name": "TEST - QA", "#business": "Test business", "#email": "test@example.com", "#message": "Held locally" } },
+    { path: "/audit", button: "Request free audit", fill: { "#name": "TEST - QA", "#email": "test@example.com", "#website": "yourbusiness.ca" } },
+    { path: "/assessment", button: "Request my assessment", fill: { "#name": "TEST - QA", "#business": "Test business", "#email": "test@example.com", "#message": "Held locally" } },
+  ];
+  const sendState = (p) => p.evaluate(() => {
+    const b = document.querySelector("form[data-lead-form] button[type=submit]");
+    return { button: b.textContent, busy: b.getAttribute("aria-disabled"), disabled: b.disabled, focused: document.activeElement === b, status: document.querySelector("[data-testid=send-status]").textContent };
+  });
+  const fillForm = async (p, f) => {
+    if (f.pick) await p.selectOption("#package", f.pick);
+    for (const [k, v] of Object.entries(f.fill)) await p.fill(k, v);
+  };
+
+  for (const f of FORMS) {
+    const name = f.path.split("?")[0];
+    for (const width of [375, 1440]) {
+      await check(`${name} at ${width}: repeat clicks send once, and the button comes back after a minute`, async () => {
+        const p = await open(width);
+        await p.clock.install();
+        await p.goto(BASE + f.path);
+        await fillForm(p, f);
+        sendMode = "hang";
+        posts.length = 0;
+        const button = p.locator("form[data-lead-form] button[type=submit]");
+        ok((await button.textContent()) === f.button, "unexpected button text");
+        await button.focus();
+        // A key press and scripted clicks: Playwright's own click waits for the page that never comes.
+        await p.keyboard.press("Enter", { noWaitAfter: true });
+        await p.waitForFunction(() => document.querySelector("[data-testid=send-status]").textContent.startsWith("Sending"));
+        await p.evaluate(() => { const b = document.querySelector("form[data-lead-form] button[type=submit]"); b.click(); b.click(); b.form.requestSubmit(); });
+        const during = await sendState(p);
+        ok(during.busy === "true" && !during.disabled && during.focused, `while sending: ${JSON.stringify(during)}`);
+        await p.evaluate(AXE);
+        const v = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.map((x) => x.id));
+        ok(!v.length, `accessibility while sending: ${v}`);
+        await p.clock.fastForward(16000);
+        ok((await sendState(p)).status.startsWith("Still sending"), "no slow notice");
+        ok(posts.length === 1, `${posts.length} messages sent`);
+        await p.clock.fastForward(46000);
+        const after = await sendState(p);
+        ok(after.busy === null && after.button === f.button && after.status.includes("send it again"), `after a minute: ${JSON.stringify(after)}`);
+        for (const [k, val] of Object.entries(f.fill)) ok((await p.inputValue(k)).endsWith(val), `${k} was lost`);
+        ok(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "overflow");
+        await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
+        await p.waitForTimeout(300);
+        ok(posts.length === 2, "couldn't send again after the wait");
+        await p.context().close();
+      });
+    }
+
+    await check(`${name}: a failed send can be repeated, and coming back after a real one says so`, async () => {
+      const p = await open(1280);
+      await p.goto(BASE + f.path);
+      await p.waitForTimeout(300);
+      await fillForm(p, f);
+      sendMode = "fail";
+      await p.locator("form[data-lead-form] button[type=submit]").click({ noWaitAfter: true });
+      await p.waitForTimeout(800);
+      if (!p.url().startsWith(BASE)) await p.goBack();
+      // The browser may still show the form (the send never left the page), or its own error page.
+      if (!(await p.locator("form[data-lead-form]").count())) await p.goto(BASE + f.path);
+      await p.reload();
+      await p.waitForFunction(() => /couldn.t confirm/.test(document.querySelector("[data-testid=send-status]").textContent));
+      ok((await sendState(p)).busy === null, "the button stayed locked");
+      await p.waitForFunction((k) => document.querySelector(k).value, Object.keys(f.fill).at(-1));
+      for (const [k, val] of Object.entries(f.fill)) ok((await p.inputValue(k)).endsWith(val), `${k} was lost after a failed send`);
+      if (f.path.startsWith("/contact")) ok((await p.inputValue("#package")) === "Custom AI consultation" && (await p.getByTestId("service-slug").inputValue()) === "custom-ai", "the chosen service was lost");
+      await fillForm(p, f);
+      sendMode = "thanks";
+      posts.length = 0;
+      await p.locator("form[data-lead-form] button[type=submit]").click();
+      await p.waitForURL("**/thanks");
+      await p.waitForFunction(() => JSON.parse(sessionStorage.getItem("cs-form-sent-v1")).confirmed);
+      ok(posts.length === 1, `${posts.length} messages sent`);
+      const note = await p.evaluate(() => sessionStorage.getItem("cs-form-sent-v1"));
+      ok(!/test@|TEST|Held/.test(note), "the note holds typed text");
+      await p.goto(BASE + f.path);
+      await p.waitForFunction(() => document.querySelector("[data-testid=send-status]").textContent.startsWith("Your last message was sent"));
+      await p.context().close();
+    });
+  }
+
+  await check("Back to a page kept exactly as it was mid-send: the button is unlocked and it says so", async () => {
+    const p = await open(375);
+    await p.goto(`${BASE}/audit`);
+    await fillForm(p, FORMS[1]);
+    sendMode = "hang";
+    await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
+    await p.waitForFunction(() => document.querySelector("[data-testid=send-status]").textContent.startsWith("Sending"));
+    // Playwright turns off the browser's own back/forward cache, so this is the event that cache fires.
+    await p.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+    await p.waitForFunction(() => /couldn.t confirm/.test(document.querySelector("[data-testid=send-status]").textContent));
+    ok((await sendState(p)).busy === null && (await p.inputValue("#name")) === "TEST - QA", "still locked, or the text was lost");
+    await p.context().close();
+  });
+
+  await check("after a failed send, a link to another service wins over the old choice", async () => {
+    const p = await open(1280);
+    await p.goto(`${BASE}/contact?service=fix`);
+    await p.waitForTimeout(300);
+    await fillForm(p, { fill: FORMS[0].fill });
+    sendMode = "fail";
+    await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
+    await p.waitForTimeout(800);
+    await p.goto(`${BASE}/contact?service=custom-ai`);
+    await p.waitForFunction(() => document.querySelector("#message").value === "Held locally");
+    ok((await p.inputValue("#package")) === "Custom AI consultation" && (await p.getByTestId("service-slug").inputValue()) === "custom-ai", "the old service came back");
+    await p.context().close();
+  });
+
+  await check("assessment answers survive a failed send", async () => {
+    const p = await open(1280);
+    await p.goto(`${BASE}/assessment`);
+    await p.waitForTimeout(300);
+    await p.locator("#check input[type=radio]").first().check({ force: true });
+    await p.locator("#check button[type=submit]").click();
+    const answers = await p.inputValue("#self-check");
+    ok(answers.length > 10, "no answers in the box");
+    await fillForm(p, FORMS[2]);
+    sendMode = "fail";
+    await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
+    await p.waitForTimeout(800);
+    await p.goto(`${BASE}/assessment`);
+    await p.waitForFunction((a) => document.querySelector("#self-check")?.value === a, answers);
+    await p.context().close();
+  });
+
+  await check("offline: nothing is sent, the text stays, and it sends once the connection is back", async () => {
+    const p = await open(375);
+    await p.goto(`${BASE}/contact?service=fix`);
+    await fillForm(p, { fill: FORMS[0].fill });
+    await p.evaluate(() => Object.defineProperty(navigator, "onLine", { value: false, configurable: true }));
+    posts.length = 0;
+    sendMode = "held";
+    await p.getByRole("button", { name: "Send message" }).click();
+    ok((await sendState(p)).status.includes("nothing was sent") && !posts.length, "sent while offline");
+    ok((await p.inputValue("#message")) === "Held locally", "typed text was lost");
+    await p.evaluate(() => Object.defineProperty(navigator, "onLine", { value: true, configurable: true }));
+    await p.getByRole("button", { name: "Send message" }).click();
+    await p.waitForFunction(() => document.title === "held");
+    ok(posts.length === 1, "didn't send afterwards");
+    await p.context().close();
+  });
+
+  await check("the audit form takes a web address however people type it, and refuses anything else", async () => {
+    for (const [typed, sent] of [["yourbusiness.ca", "https://yourbusiness.ca"], ["www.shop.example.com/page?x=1", "https://www.shop.example.com/page?x=1"], ["HTTP://Old.example", "HTTP://Old.example"], [" https://a.ca ", "https://a.ca"]]) {
+      await page.goto(`${BASE}/audit`);
+      await fillForm(page, FORMS[1]);
+      await page.fill("#website", typed);
+      sendMode = "held";
+      await page.getByRole("button", { name: "Request free audit" }).click();
+      await page.waitForFunction(() => document.title === "held");
+      ok(posts.at(-1).website_url === sent, `${typed} was sent as ${posts.at(-1).website_url}`);
+      ok(lastKeys.join() === "_captcha,_subject,_template,_next,_honey,name,email,website_url", `fields: ${lastKeys}`);
+    }
+    await page.goto(`${BASE}/audit`);
+    for (const bad of ["none", "me@example.com", "two words.ca", "https:a.ca", "  "]) {
+      await page.fill("#website", bad);
+      ok(await page.$eval("#website", (e) => !e.checkValidity()), `"${bad}" was accepted`);
+    }
   });
 
   await check("no product page offers a price, booking or payment", async () => {

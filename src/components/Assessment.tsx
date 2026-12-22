@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import AttributionFields from "@/components/AttributionFields";
 import { FORM_ACTION, THANKS_URL } from "@/components/ContactForm";
+import LeadForm, { SendButton } from "@/components/LeadForm";
 import { Check, ChevLink } from "@/components/ui";
 import { ANSWER_LABELS, answeredCount, findings, QUESTIONS, summaryText, type Answer, type Answers } from "@/lib/self-check";
 
@@ -33,6 +34,8 @@ export default function Assessment() {
   const [answers, setAnswers] = useState<Answers>({});
   const [shown, setShown] = useState(false);
   const [summary, setSummary] = useState("");
+  /** The answers came back after a send that failed, so the box shows without the questions being answered again. */
+  const [restored, setRestored] = useState(false);
   const resultHeading = useRef<HTMLHeadingElement>(null);
 
   const count = answeredCount(answers);
@@ -45,13 +48,15 @@ export default function Assessment() {
   };
   const show = () => {
     setShown(true);
-    setSummary(summaryText(answers));
+    // Showing the result with nothing answered must not wipe answers that came back.
+    if (count > 0 || !restored) setSummary(summaryText(answers));
     requestAnimationFrame(() => resultHeading.current?.focus());
   };
   const reset = () => {
     setAnswers({});
     setShown(false);
     setSummary("");
+    setRestored(false);
   };
 
   return (
@@ -198,10 +203,14 @@ export default function Assessment() {
             </p>
           </div>
 
-          <form
+          <LeadForm
             action={FORM_ACTION}
-            method="POST"
-            data-lead-form="assessment"
+            lead="assessment"
+            onDraft={(d) => {
+              if (!d.self_check) return;
+              setSummary((now) => now || d.self_check);
+              setRestored(true);
+            }}
             className="card-tile bg-white p-7 md:p-10 space-y-5 ring-1 ring-line"
           >
             <input type="hidden" name="_captcha" value="false" />
@@ -221,6 +230,10 @@ export default function Assessment() {
                 name="message"
                 rows={3}
                 required
+                onInput={(e) => {
+                  const v = e.currentTarget.value;
+                  e.currentTarget.setCustomValidity(v && !v.trim() ? "Write a short message" : "");
+                }}
                 placeholder="For example: customers say they filled in our form, but we never got it"
                 className="field resize-none leading-[1.5]"
                 aria-describedby="message-help"
@@ -232,15 +245,15 @@ export default function Assessment() {
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="field-label">Name</label>
-                <input type="text" id="name" name="name" required className="field" autoComplete="name" />
+                <input type="text" id="name" name="name" required pattern=".*\S.*" title="Enter your name" className="field" autoComplete="name" />
               </div>
               <div>
                 <label htmlFor="business" className="field-label">Business name</label>
-                <input type="text" id="business" name="business_name" required className="field" autoComplete="organization" />
+                <input type="text" id="business" name="business_name" required pattern=".*\S.*" title="Enter your business name" className="field" autoComplete="organization" />
               </div>
               <div>
                 <label htmlFor="email" className="field-label">Email</label>
-                <input type="email" id="email" name="email" required className="field" autoComplete="email" />
+                <input type="email" id="email" name="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address such as you@example.com" className="field" autoComplete="email" />
               </div>
               <div>
                 <label htmlFor="phone" className="field-label">Phone (optional)</label>
@@ -271,7 +284,7 @@ export default function Assessment() {
                 ))}
               </div>
             </fieldset>
-            {shown && count > 0 && (
+            {((shown && count > 0) || restored) && (
               <div>
                 <label htmlFor="self-check" className="field-label">Your answers (optional)</label>
                 <textarea
@@ -289,9 +302,7 @@ export default function Assessment() {
               </div>
             )}
             <AttributionFields />
-            <button type="submit" className="pill pill-red w-full">
-              Request my assessment
-            </button>
+            <SendButton>Request my assessment</SendButton>
             <p className="text-center text-[13px] text-ink-2 leading-[1.5]">
               Your request is sent through FormSubmit, a third-party form service, to our inbox. We use your
               answers only to prepare your assessment and reply to you. We don&apos;t sell them.{" "}
@@ -299,7 +310,7 @@ export default function Assessment() {
                 Privacy
               </Link>
             </p>
-          </form>
+          </LeadForm>
         </div>
       </section>
     </>
