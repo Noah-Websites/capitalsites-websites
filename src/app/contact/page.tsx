@@ -4,7 +4,7 @@ import { resolveAll } from "@/lib/lifecycle";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Request a Free Automation Consultation | CapitalSites",
+  title: "Contact CapitalSites | Free Automation Consultation",
   description:
     "Tell us about one office job in your contracting company. The first call is free and takes 20 to 30 minutes. For contractors in Ontario and across Canada.",
   path: "/contact",

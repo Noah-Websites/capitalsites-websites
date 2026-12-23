@@ -1,0 +1,23 @@
+/** The HVAC page picture: notes beside a draft that leaves one of them out, which is why a person checks. */
+export default function NotesPicture() {
+  return (
+    <figure>
+      <picture>
+        <source media="(max-width: 700px)" srcSet="/contractors/notes-phone-750.webp 750w, /contractors/notes-phone-1200.webp 1200w" sizes="100vw" width={1200} height={1200} />
+        <img
+          src="/contractors/notes-wide-1440.webp"
+          srcSet="/contractors/notes-wide-1440.webp 1440w, /contractors/notes-wide-2200.webp 2200w"
+          sizes="100vw"
+          width={2880}
+          height={1200}
+          fetchPriority="high"
+          alt="A technician's typed notes beside a draft summary. The note that the blower is louder than last year is underlined in red, and someone has added it to the draft in red pencil. At the bottom of the draft it says: check before sending."
+          className="block w-full h-auto max-h-[760px] object-cover"
+        />
+      </picture>
+      <figcaption className="wrap pt-3 text-[15px] leading-[1.45] text-ink-2">
+        Example with made-up details. The draft missed the louder blower. The person checking it added it.
+      </figcaption>
+    </figure>
+  );
+}

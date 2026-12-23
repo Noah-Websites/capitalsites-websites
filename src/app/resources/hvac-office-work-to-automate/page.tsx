@@ -69,8 +69,8 @@ export default function HvacOfficeGuide() {
       <H3>An example of a deadline that&apos;s easy to miss</H3>
       <P>
         Lennox asks for residential equipment to be{" "}
-        <Out href="https://www.lennox.com/owners/register-and-review/product-registration">registered within 60 days of installation</Out>,
-        with different rules in Quebec. Other manufacturers have their own terms. If you install several brands, write each
+        <Out href="https://www.lennox.com/owners/register-and-review/product-registration">registered within 60 days of installation</Out>{" "}
+        in existing homes. New homes and some places, including Quebec, have different rules. Other manufacturers have their own terms. If you install several brands, write each
         deadline down once, from the manufacturer&apos;s own page.
       </P>
 

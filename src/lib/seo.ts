@@ -4,7 +4,7 @@ export const SITE_URL = "https://www.capitalsites.ca";
 export const SITE_NAME = "CapitalSites";
 export const SLOGAN = "Better systems. Better business.";
 /** Shown when a page is shared. */
-const SHARE_IMAGE = { url: "/share.jpg", width: 1200, height: 630, alt: "CapitalSites: AI automation for contractors" };
+const SHARE_IMAGE = { url: "/share.jpg", width: 1200, height: 630, alt: "CapitalSites, AI automation for contractors. A bill and order whose totals match, and a service request with a red clip that asks: which address?" };
 
 /** Per-page metadata: title, description, canonical URL, Open Graph and Twitter tags. */
 export function pageMeta({

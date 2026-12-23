@@ -23,7 +23,7 @@ const features: { name: string; rows: [string, ReactNode][] }[] = [
     name: "Following up on quotes and invoices",
     rows: [
       ["Jobber", <><Out href="https://help.getjobber.com/en/articles/automations/">Two follow-ups for each</Out>, on the Connect plan and higher.</>],
-      ["Housecall Pro", <>Invoice reminders are listed from the first plan. Quotes go through <Out href="https://help.housecallpro.com/en/articles/6185127-getting-started-with-pipeline">Pipeline</Out>, a paid add-on.</>],
+      ["Housecall Pro", <>Invoice reminders are listed from the <Out href="https://www.housecallpro.com/pricing/">first plan</Out>. Quotes go through <Out href="https://help.housecallpro.com/en/articles/6185127-getting-started-with-pipeline">Pipeline</Out>, a paid add-on.</>],
       ["ServiceTitan", <>Automatic balance reminders need <Out href="https://help.servicetitan.com/roofing/docs/what-is-the-best-way-to-automatically-send-out-reminders-for-outstanding-balance">Marketing Pro</Out>, a paid add-on.</>],
     ],
   },

@@ -65,6 +65,7 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
   const options = picked?.hidden ? [picked, ...listedOptions] : listedOptions;
   const groups = [...new Set(options.map((o) => o.group))];
   // Optional, and only with a custom AI enquiry. A blank answer has no name, so it isn't sent at all.
+  const [phone, setPhone] = useState("");
   const [trade, setTrade] = useState("");
   const [software, setSoftware] = useState("");
   const interestOnly = offer && offer.availability !== "available";
@@ -88,12 +89,12 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
         </p>
         <p
           aria-live="polite"
-          className={`mt-6 max-w-[440px] rounded-2xl bg-white ring-1 ring-line px-4 py-3 text-[14px] leading-[1.45] text-ink-2 ${picked ? "" : "hidden"}`}
+          className={`max-lg:hidden mt-6 max-w-[440px] rounded-2xl bg-white ring-1 ring-line px-4 py-3 text-[14px] leading-[1.45] text-ink-2 ${picked ? "" : "hidden"}`}
           data-testid="picked-summary"
         >
           {picked && (
             <>
-              You picked: <span className="font-semibold text-ink">{offer ? offer.name : picked.label}</span>
+              You picked: <span className="font-semibold text-ink">{offer ? offer.name : (picked.display ?? picked.label)}</span>
               {offer ? ` (${priceLine(offer)})` : ""}
               {interestOnly ? `. ${availabilityInfo[offer.availability].status}.` : ""}
               {product ? `. ${product.label}.` : ""}
@@ -105,8 +106,9 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
       <LeadForm
         action={FORM_ACTION}
         lead="contact"
-        // These two fields aren't on the page until custom AI is chosen, so a failed send puts them back here.
+        // These fields aren't on the page until custom AI is chosen, so a failed send puts them back here.
         onDraft={(d) => {
+          if (d.phone) setPhone((now) => now || d.phone);
           if (d.industry) setTrade((now) => now || d.industry);
           if (d.current_software) setSoftware((now) => now || d.current_software);
         }}
@@ -184,10 +186,10 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
             {picked?.slug === "custom-ai" && (
               <>
                 <p className="text-[15px] font-semibold text-ink" data-testid="service-price">
-                  Quoted per project
+                  Free first call, then quoted per project
                 </p>
                 <p className="text-[14px] text-ink-2 mt-1 leading-[1.45]" data-testid="service-description">
-                  The first consultation is free and takes 20 to 30 minutes. If it&apos;s a fit, you get a written scope and
+                  The call takes 20 to 30 minutes. If it&apos;s a fit, you get a written scope and
                   quote. Asking doesn&apos;t commit you to anything.
                 </p>
               </>
@@ -257,6 +259,21 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
           <fieldset className="grid gap-5 sm:grid-cols-2" data-testid="contractor-questions">
             <legend className="sr-only">Optional details</legend>
             <div>
+              <label htmlFor="phone" className="field-label">Phone (optional)</label>
+              <input
+                type="tel"
+                id="phone"
+                name={phone.trim() ? "phone" : undefined}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value.replace(/[^\d+().x\s-]/gi, ""))}
+                maxLength={30}
+                className="field"
+                autoComplete="tel"
+                aria-describedby="phone-help"
+              />
+              <p id="phone-help" className="text-[13px] text-ink-2 mt-1.5">Used only to answer your enquiry.</p>
+            </div>
+            <div>
               <label htmlFor="trade" className="field-label">Your trade (optional)</label>
               <select id="trade" name={trade ? "industry" : undefined} value={trade} onChange={(e) => setTrade(e.target.value)} className="field field-select">
                 <option value="">Choose one</option>
@@ -265,7 +282,7 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
                 ))}
               </select>
             </div>
-            <div>
+            <div className="sm:col-span-2">
               <label htmlFor="software" className="field-label">Software you use (optional)</label>
               <input
                 type="text"

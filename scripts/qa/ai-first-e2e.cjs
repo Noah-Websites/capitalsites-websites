@@ -30,6 +30,18 @@ const ok = (v, m) => {
   const engine = process.env.BROWSER || "chrome";
   const browser = engine === "chrome" ? await playwright.chromium.launch({ channel: "chrome", args: ["--proxy-server=http://127.0.0.1:9"] }) : await playwright[engine].launch();
   console.log(`Browser: ${engine} ${browser.version()}`);
+  // With the Mac's display off, WebKit sends every mouse click to the wrong place, and good pages look broken.
+  {
+    const p = await browser.newPage();
+    await p.setContent("<script>addEventListener('mousedown', (e) => (document.title = `${e.clientX},${e.clientY}`))</script>");
+    await p.mouse.click(200, 100);
+    if ((await p.title()) !== "200,100") {
+      console.log(`FAIL test browser: a click at 200,100 arrived at ${await p.title()}. Turn the display on and run this again.`);
+      await browser.close();
+      process.exit(1);
+    }
+    await p.close();
+  }
   // Second lock in Chrome: anything that got past the blocking below would hit a dead proxy (localhost skips it).
   const outside = [];
   const posts = [];
@@ -143,18 +155,19 @@ const ok = (v, m) => {
     return posts.at(-1);
   };
 
-  await check("from the HVAC page to an enquiry: trade, software and campaign tags arrive, in the agreed order", async () => {
+  await check("from the HVAC page to an enquiry: phone, trade, software and campaign tags arrive, in the agreed order", async () => {
     const p = await open(1280);
     await p.goto(`${BASE}/hvac-automation?utm_source=meta&utm_medium=social&utm_campaign=qa`);
     await p.locator("main").getByRole("link", { name: "Request a free consultation" }).first().click();
     await p.waitForURL("**/contact?service=custom-ai");
     for (const [k, v] of Object.entries(person)) await p.fill(k, v);
+    await p.fill("#phone", "613-555-0142 | call");
     await p.selectOption("#trade", "HVAC");
     await p.fill("#software", "Jobber | QuickBooks");
     const sent = await sendHeld(p);
-    ok(sent.service === "custom-ai" && sent.package === "Custom AI consultation" && sent.industry === "HVAC" && sent.current_software === "Jobber / QuickBooks", JSON.stringify(sent));
+    ok(sent.service === "custom-ai" && sent.package === "Custom AI consultation" && sent.phone?.trim() === "613-555-0142" && sent.industry === "HVAC" && sent.current_software === "Jobber / QuickBooks", JSON.stringify(sent));
     ok(sent.utm_source === "meta" && sent.utm_campaign === "qa", "campaign tags missing");
-    ok(lastKeys.join().startsWith(`${ORDER},industry,current_software,utm_source`), `fields: ${lastKeys}`);
+    ok(lastKeys.join().startsWith(`${ORDER},phone,industry,current_software,utm_source`), `fields: ${lastKeys}`);
     await p.context().close();
   });
 
@@ -182,11 +195,12 @@ const ok = (v, m) => {
     for (const [k, v] of Object.entries(person)) await p.fill(k, v);
     await p.selectOption("#trade", "Electrical");
     await p.fill("#software", "Excel");
+    await p.fill("#phone", "613-555-0142");
     await failSend(p, () => p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit()));
     await p.goto(`${BASE}/contact?service=fix`);
     await p.waitForFunction(() => document.querySelector("#trade")?.value === "Electrical" && document.querySelector("#software").value === "Excel");
     const sent = await sendHeld(p);
-    ok(sent.industry === "Electrical" && sent.current_software === "Excel" && sent.message === "Held locally", JSON.stringify(sent));
+    ok(sent.phone === "613-555-0142" && sent.industry === "Electrical" && sent.current_software === "Excel" && sent.message === "Held locally", JSON.stringify(sent));
     await p.context().close();
   });
 
@@ -513,6 +527,8 @@ const ok = (v, m) => {
     };
     await preset("ai-assistant", "Not sure yet", "old AI Assistant Setup link");
     await preset("ai-workforce", "Custom AI consultation", "old AI Workforce link");
+    await preset("integration", "Software Integration (discovery enquiry)", "old Software Integration link");
+    ok(!/\$\s?(149|799)/.test(await page.locator("main").innerText()), "the old integration price is visible");
     await preset("booking", "Online Booking (setups from December 23)", "booking value changed");
     ok(!/December 23/.test(await page.locator("main").innerText()), "the old booking date is visible");
   });

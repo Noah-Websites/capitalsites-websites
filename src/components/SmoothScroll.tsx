@@ -12,7 +12,9 @@ export default function SmoothScroll() {
       const el = document.getElementById(id);
       if (!el) return;
       e.preventDefault();
-      el.scrollIntoView({ behavior: "smooth" });
+      // Asking for smooth here overrides the style sheet, so the visitor's reduced-motion choice is checked here too.
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: still ? "auto" : "smooth" });
       // Update hash without triggering scroll
       window.history.pushState(null, "", `#${id}`);
     }

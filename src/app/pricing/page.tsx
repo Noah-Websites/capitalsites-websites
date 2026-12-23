@@ -73,8 +73,8 @@ const faqs = [
     a: `${listNames(pilots.map((o) => o.name))} start with a founding pilot of up to three businesses. Apply through the contact form; applying doesn't commit you to anything. Installation starts only after the system passes our own testing, so no payment is taken before then and no date is promised. Pilot customers get a check-in two weeks after handover.`,
   },
   {
-    q: `What do ${badge("discovery")} and ${badge("coming-soon")} mean?`,
-    a: `${getOffer("integration").name}: tell us which tools you use. We quote paid work only for connections we've already validated; if yours isn't one of them, we'll say so. ${getOffer("care").name} is coming soon: join the waitlist. Prices for services that aren't available yet are planned introductory prices. No payment is taken before a service has passed our testing, and no date is promised.`,
+    q: `What does ${badge("coming-soon")} mean?`,
+    a: `${getOffer("care").name} isn't available yet, but you can join the waitlist. Prices for services that aren't available yet are planned introductory prices. No payment is taken before a service has passed our testing, and no date is promised.`,
   },
   {
     q: "Do I own my accounts and data?",

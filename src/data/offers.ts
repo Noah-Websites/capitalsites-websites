@@ -55,6 +55,8 @@ export type Offer = {
   /** Set on a service shown as part of a product rather than as a product of its own. */
   partOf?: OfferSlug;
   availability: Availability;
+  /** Kept for old links and existing quotes only: on no page and in no list, and shown without a price. */
+  unlisted?: true;
   /** Replaces the status badge's wording where "Available" alone would say too much, e.g. setups from a date. */
   badge?: string;
   /** What the form shows for this offer, when that differs from the value it submits (contactLabel). */
@@ -170,10 +172,10 @@ export const offers: Offer[] = [
     availability: "pilot",
     summary: "Every estimate request in one organized list you own.",
     description:
-      "A quote or estimate request form on your website that lands in one organized list you own (Google Sheets or your existing job software), an email alert to you for every new request, duplicate and spam filtering, and a reminder when a request hasn't been answered. Alerts aren't instant: new requests are checked about every 5 minutes, and email delivery times can vary. Works with tools you already have; no new subscription needed in most cases. We set it up, test it with you and hand it over.",
+      "A quote or estimate request form on your website that lands in one organized list you own (Google Sheets, or your job software if we've checked that it can receive them), an email alert to you for every new request, duplicate and spam filtering, and a reminder when a request hasn't been answered. Alerts aren't instant: new requests are checked about every 5 minutes, and email delivery times can vary. Works with tools you already have; no new subscription needed in most cases. We set it up, test it with you and hand it over.",
     includes: [
       "Estimate request form on your website",
-      "One organized list you own: Google Sheets or your job software",
+      "One organized list you own, in Google Sheets or in job software we've checked",
       "An email alert for every new request (checked every 5 minutes, not instant)",
       "Duplicate and spam filtering",
       "A reminder when a request hasn't been answered",
@@ -223,6 +225,8 @@ export const offers: Offer[] = [
     name: "Software Integration",
     group: "operations",
     availability: "discovery",
+    // Off the public pages since December 23, 2026: no connection has been tested, and custom work has no list price.
+    unlisted: true,
     summary: "Stop typing the same customer twice.",
     description:
       "Connect two tools you already use so the same customer isn't typed twice. One trigger, one direction, tested, with an alert if it stops working. Narrow scope; we confirm your tools are supported before quoting.",
@@ -352,6 +356,7 @@ export function priceNote(o: Offer): string {
 
 /** One-line price, e.g. for tables, the contact form and metadata. */
 export function priceLine(o: Offer): string {
+  if (o.unlisted) return "quoted per project";
   const p = o.price;
   switch (p.kind) {
     case "one-time":
@@ -398,6 +403,7 @@ export const PAYMENT_RULES = {
 export function allPriceAmounts(): string[] {
   const out = new Set<string>();
   for (const o of serviceList) {
+    if (o.unlisted) continue;
     const p = o.price;
     if (p.kind === "one-time") out.add(cad(p.amount));
     if (p.kind === "plan") [p.upfront, p.monthly, p.after, p.monthly * p.months].forEach((n) => out.add(cad(n)));
@@ -433,9 +439,9 @@ export const availabilityInfo: Record<Availability, { badge: string; status: str
     note: "We're validating this service before taking paying customers. Enquiries are open; no payment is taken until it's validated, and no date is promised.",
   },
   discovery: {
-    badge: "Discovery enquiries open",
-    status: "Discovery enquiries open",
-    note: "Tell us which tools you use, for example your job software and your accounting software (such as Jobber and QuickBooks). We quote paid work only for connections we've already validated; if yours isn't one of them, we'll say so.",
+    badge: "Quoted per project",
+    status: "Quoted after a free first call",
+    note: "Tell us which tools you use. We haven't tested a connection to contractor software yet, so we check what's possible before we quote.",
   },
   "coming-soon": {
     badge: "Coming soon",
@@ -458,7 +464,7 @@ export const groups: { id: GroupId; name: string; title: string; intro: string }
     name: "Digital Operations",
     title: "Digital Operations.",
     intro:
-      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Online Booking is open for enquiries, and we confirm each setup date in writing. Estimate Request Setup and Quote Follow-up are open for founding pilot applications, and Software Integration for discovery enquiries; none of these three takes payment before it has passed our testing, and no date is promised.",
+      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Online Booking is open for enquiries, and we confirm each setup date in writing. Estimate Request Setup and Quote Follow-up are open for founding pilot applications; neither takes payment before it has passed our testing, and no date is promised.",
   },
   {
     id: "care",
@@ -470,12 +476,12 @@ export const groups: { id: GroupId; name: string; title: string; intro: string }
 
 /** The products in a group (the eight products only). */
 export function offersIn(group: GroupId): Offer[] {
-  return offers.filter((o) => o.group === group);
+  return offers.filter((o) => o.group === group && !o.unlisted);
 }
 
 /** The products in a group, each followed by the services shown as part of it (price tables, service cards). */
 export function rowsIn(group: GroupId): Offer[] {
-  return serviceList.filter((o) => o.group === group);
+  return serviceList.filter((o) => o.group === group && !o.unlisted);
 }
 
 export function getOffer(slug: OfferSlug): Offer {
@@ -519,6 +525,7 @@ export const aiEnquiries: ContactOption[] = [
   {
     slug: "custom-ai",
     label: "Custom AI consultation",
+    display: "Free automation consultation",
     group: "Automation for contractors",
     placeholder: "For example: every evening I rewrite the technicians' notes so we can send them to customers. It's about ten visits a day.",
   },
@@ -544,7 +551,7 @@ export const aiEnquiries: ContactOption[] = [
 /** The contact form's "What do you need?" options, in this order. */
 export const contactOptions: ContactOption[] = [
   ...aiEnquiries,
-  ...serviceList.map((o) => ({ slug: o.slug, label: o.contactLabel, display: o.contactDisplay, offer: o, group: "Website services and setups" as const })),
+  ...serviceList.map((o) => ({ slug: o.slug, label: o.contactLabel, display: o.contactDisplay, offer: o, hidden: o.unlisted, group: "Website services and setups" as const })),
   NOT_SURE,
 ];
 

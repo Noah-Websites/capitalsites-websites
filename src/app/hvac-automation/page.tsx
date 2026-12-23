@@ -1,4 +1,5 @@
 import { CONSULT, ConsultClosing, PageHero, Questions, Section, Stage } from "@/components/ai";
+import NotesPicture from "@/components/NotesPicture";
 import { ServiceSchema } from "@/components/marketing";
 import { ChevLink, Pill } from "@/components/ui";
 import { answers } from "@/data/custom-ai";
@@ -11,12 +12,12 @@ export const metadata = pageMeta({ title: "AI Automation for HVAC Companies | Ca
 
 /** One job, in the order it happens. Wording agreed with Marketing, which quotes it: change it there too. */
 const visit = [
-  { when: "The request arrives", now: "Someone reads the email and types the details into a job.", could: "A draft job record. When a request is missing a detail you always need, custom AI can draft the question.", decides: "The office checks the record and sends the question." },
-  { when: "The technician finishes", now: "Short notes, written in a cold driveway, need to make sense to a homeowner.", could: "Custom AI can turn typed notes into a draft summary, using only what the notes say.", decides: "Someone reads it before the customer does." },
-  { when: "A part should be replaced", now: "The recommendation sits in the notes until somebody remembers it.", could: "Custom AI can list recommended work it finds in typed notes.", decides: "You check the list against your notes and quotes." },
-  { when: "The supplier's bill comes in", now: "It gets paid if it looks about right.", could: "Custom AI can flag a bill total that's higher than the order. Totals only, before tax and freight.", decides: "Someone who knows the job accepts it or asks." },
-  { when: "Equipment is under warranty", now: "Registrations and claims wait for a quiet day.", could: "A list of installations to register, and a list of replaced parts with no claim, could be built.", decides: "Your team registers and files. The list doesn't file a claim or decide anything." },
-  { when: "The next season gets closer", now: "Maintenance customers are in a list, and visits are in a calendar.", could: "Automation can list maintenance visits that are behind or not booked, from a spreadsheet. It needs no AI, and some software already does it.", decides: "You choose who to contact, and when." },
+  { when: "The request arrives", now: "Someone reads the email and types the details into a job.", could: "A draft job record. If a detail you always need is missing, a drafted question to go with it.", decides: "The office checks the record and sends the question." },
+  { when: "The technician finishes", now: "Short notes, written in a cold driveway, need to make sense to a homeowner.", could: "A draft summary written by custom AI from the typed notes, using only what they say.", decides: "Someone reads it before the customer does." },
+  { when: "A part should be replaced", now: "The recommendation sits in the notes until somebody remembers it.", could: "A list of recommended work, found in typed notes by custom AI.", decides: "You check the list against your notes and quotes." },
+  { when: "The supplier's bill comes in", now: "It gets paid if it looks about right.", could: "A flag when a bill total is higher than the order. Totals only, before tax and freight.", decides: "Someone who knows the job accepts it or asks." },
+  { when: "Equipment is under warranty", now: "Registrations and claims wait for a quiet day.", could: "A list of installations to register, and a list of replaced parts with no claim.", decides: "Your team registers and files. The list doesn't file a claim or decide anything." },
+  { when: "The next season gets closer", now: "Maintenance customers are in a list, and visits are in a calendar.", could: "A list of maintenance visits that are behind or not booked, from a spreadsheet. No AI needed, and some software already does it.", decides: "You choose who to contact, and when." },
 ];
 
 export default function HvacPage() {
@@ -26,11 +27,14 @@ export default function HvacPage() {
       <PageHero
         trail={[hvacPage]}
         title="AI automation for HVAC companies, after the truck leaves."
-        lead="The visit takes an hour. The notes, parts, bills and warranty dates follow it around the office for weeks. We build custom automation for that part, for service and maintenance companies."
+        lead="The visit takes an hour. The notes, parts, bills and warranty dates can follow it around the office for weeks. We build custom automation for that part, for service and maintenance companies."
       >
         <Pill href={CONSULT.href}>{CONSULT.label}</Pill>
         <ChevLink href="#example">See an example</ChevLink>
       </PageHero>
+      <div className="bg-white pb-12 md:pb-16">
+        <NotesPicture />
+      </div>
 
       <Section id="visit" tone="snow" title="Follow one job through the office." lead="How it may go today, what a system could prepare, and who still decides. You'd start with one of these, not all six.">
         <ol>
@@ -73,7 +77,7 @@ export default function HvacPage() {
         <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2 text-[19px] leading-[1.55]">
           <p>
             Reminders, follow-ups, maintenance plans and even answering calls are now part of the bigger contractor programs,
-            sometimes on a higher plan. If yours covers the job, switching it on will usually beat a custom build.
+            sometimes on a higher plan, according to their own pages on December 23, 2026. If yours covers the job, switching it on will usually beat a custom build.
           </p>
           <p className="text-ink-2">
             What&apos;s left is usually specific to you: a manufacturer&apos;s form, a supplier who bills in an odd way, a report nobody

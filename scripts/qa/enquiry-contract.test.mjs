@@ -26,14 +26,17 @@ test("no product is in the public list, but an old link still picks and submits 
     assert.ok(!listedOptions.some((o) => o.slug === id), id);
     if (id !== "ai-workforce") assert.equal(resolveContactSlug(id).slug, id);
   }
-  assert.equal(listedOptions.length, contactOptions.length - (aiEnquiries.length - 1));
+  // Every AI product, and Software Integration.
+  assert.equal(listedOptions.length, contactOptions.length - (aiEnquiries.length - 1) - 1);
 });
 
 test("the contractor questions are sent only when answered, on one line, without the inbox's separator", () => {
+  assert.ok(form.includes('name={phone.trim() ? "phone" : undefined}'));
   assert.ok(form.includes('name={trade ? "industry" : undefined}'));
   assert.ok(form.includes('name={software.trim() ? "current_software" : undefined}'));
   assert.ok(form.includes('replaceAll("|", "/")'));
-  assert.ok(form.indexOf("{customAi && (") < form.indexOf('"industry"'));
+  assert.ok(form.indexOf("{customAi && (") < form.indexOf('"phone" : undefined'));
+  assert.ok(form.indexOf('"phone" : undefined') < form.indexOf('"industry"'));
   assert.ok(form.indexOf('name="message"') < form.indexOf('"industry"'));
   assert.ok(form.indexOf('"current_software"') < form.indexOf("ATTRIBUTION_KEYS.map"));
   for (const x of TRADES) assert.match(x, /^[A-Za-z ]{1,40}$/);
@@ -43,6 +46,9 @@ test("withdrawn and unavailable services can't be picked, and their old links st
   for (const s of ["ai-assistant", "ai-workforce"]) assert.ok(!contactOptions.some((o) => o.slug === s), s);
   assert.equal(resolveContactSlug("ai-assistant").slug, "not-sure");
   assert.equal(resolveContactSlug("ai-workforce").slug, "custom-ai");
+  assert.equal(resolveContactSlug("integration").slug, "integration");
+  assert.ok(!listedOptions.some((o) => o.slug === "integration"));
+  assert.equal(contactOptions.find((o) => o.slug === "integration").label, "Software Integration (discovery enquiry)");
   for (const w of withdrawnServices) assert.ok(!serviceList.includes(w), w.name);
 });
 

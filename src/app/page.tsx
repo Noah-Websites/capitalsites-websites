@@ -25,9 +25,9 @@ export default function Home() {
   return (
     <>
       <section className="bg-white">
-        <div className="wrap pt-12 md:pt-20 pb-12 md:pb-16">
-          <h1 className="h-hero max-w-[1080px] text-[clamp(2.5rem,6.6vw,5.25rem)]!">AI automation for contractors, one office job at a time.</h1>
-          <div className="mt-8 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="wrap pt-12 pb-10">
+          <h1 className="h-hero max-w-[1080px] text-[clamp(2.5rem,6vw,4.75rem)]!">AI automation for contractors, one office job at a time.</h1>
+          <div className="mt-7 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <p className="lead max-w-[640px]">
               Rewriting service notes. Checking supplier bills. Typing the same address twice. CapitalSites builds custom
               automation for HVAC, plumbing and electrical companies that does the repetitive part and leaves the decision to you.
@@ -100,7 +100,7 @@ export default function Home() {
       </Section>
 
       <Section id="control" tone="black" title="Your team keeps the last word." lead="AI makes mistakes. We design for that on every project.">
-        <Safeguards />
+        <Safeguards short />
       </Section>
 
       <section className="bg-white" aria-labelledby="start">
@@ -109,7 +109,7 @@ export default function Home() {
             <h2 id="start" className="h-sec">New company, and honest about it.</h2>
             <p className="lead mt-4">
               I&apos;m Noah. I started CapitalSites and build each project myself. We have no contractor stories to show yet, so
-              we show you working test examples first, and you decide on what you see.
+              you try yours on test examples before it touches real work, and you decide on what you see.
             </p>
             <p className="mt-6">
               <ChevLink href="/about">About CapitalSites</ChevLink>

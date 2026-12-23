@@ -40,7 +40,7 @@ export default function PrivacyPage() {
             <p>
               What you type in. The contact form asks for your name, business name, email, current website (optional), a
               message and the service you&apos;re asking about. For a custom AI consultation it also asks, if you want to say, for
-              your trade and the software you use. Please don&apos;t put passwords, customer records or confidential
+              your phone number, which we use only to answer your enquiry, your trade and the software you use. Please don&apos;t put passwords, customer records or confidential
               documents in any of our forms. The audit form asks for your name, email and website
               address. The{" "}
               <Link href="/assessment" className="text-ink underline underline-offset-3 hover:text-red">

@@ -11,8 +11,8 @@ export default function JobSheets() {
           width={2880}
           height={1280}
           fetchPriority="high"
-          alt="Three job sheets hanging side by side. Service notes: summary drafted. Supplier bill: matches order. The third is held by a red clip. Two addresses: needs you."
-          className="block w-full h-auto max-h-[760px] object-cover"
+          alt="Three sheets on a wire. A service request: details complete. A bill and order: totals match. A second service request has a red clip and asks: which address?"
+          className="block w-full h-auto max-h-[760px] object-cover min-[701px]:aspect-[2.65] min-[701px]:object-[50%_40%]"
         />
       </picture>
       <figcaption className="wrap pt-3 text-[14px] leading-[1.45] text-ink-2">Example with made-up details. Bill totals are compared with order totals, and anything unclear waits for a person.</figcaption>

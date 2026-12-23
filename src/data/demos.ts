@@ -84,7 +84,7 @@ export const scenarios = {
     },
     found: [
       { f: "order", label: "Order", value: "PO-208, on your order list" },
-      { f: "sum", label: "Arithmetic", value: "The lines add up, and HST is 13%" },
+      { f: "sum", label: "Tax", value: "HST is 13% of the subtotal" },
       { f: "difference", label: "Doesn't match", value: "The order was 308.00, so the bill is 38.00 higher" },
     ],
     unsure: "It can't know whether the price changed or the order was wrong. Someone who knows the job decides.",
@@ -144,8 +144,8 @@ export const scenarios = {
       title: "On this week's list",
       lines: ["Okafor, furnace HF-80", "Ask the technician for the serial number", "Register by January 11"],
     },
-    approve: { label: "Mark as registered", done: "Marked. Your team registers the equipment, and the list only keeps track." },
-    hold: { label: "Ask for the serial number", done: "Kept on the list until the serial number is in." },
+    approve: { label: "Ask for the serial number", done: "Asked. In a real setup, the technician would now see the question, and the deadline stays on the list." },
+    hold: { label: "Leave it on the list", done: "Kept. It stays on the list until your team registers the equipment." },
   },
 } satisfies Record<string, Scenario>;
 export type ScenarioId = keyof typeof scenarios;

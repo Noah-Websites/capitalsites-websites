@@ -108,10 +108,10 @@ export function Journey({ detailed = false }: { detailed?: boolean }) {
   );
 }
 
-export function Safeguards() {
+export function Safeguards({ short }: { short?: boolean }) {
   return (
-    <ul className="grid gap-x-12 md:grid-cols-2">
-      {safeguards.map((s) => (
+    <ul className={`grid gap-x-12 ${short ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+      {safeguards.slice(0, short ? 3 : undefined).map((s) => (
         <li key={s.title} className="border-t border-white/25 py-6">
           <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{s.title}</h3>
           <p className="mt-2 text-[17px] leading-[1.5] text-night-muted">{s.text}</p>

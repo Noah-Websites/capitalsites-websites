@@ -148,7 +148,7 @@ export const faq: { title: string; items: (QA & { id: string })[] }[] = [
       { id: "wrong", q: "What if it gets something wrong?", a: "It will sometimes. That's why doubtful results go to a person, sums are done by fixed rules, and we agree before launch how accurate it has to be." },
       { id: "sends", q: "Will it send messages to customers by itself?", a: "Only if you decide it should, and only for exact messages you've approved in advance. We start with drafts that a person sends." },
       { id: "data", q: "Is our information used to train someone's AI?", a: "That depends on the AI service and the plan you choose. We explain the terms of the one we recommend, in writing, before you decide." },
-      { id: "phone", q: "Can it answer our phone?", a: "We don't offer phone or voice systems. Several contractor programs sell that as an add-on, so ask your software company first." },
+      { id: "phone", q: "Can it answer our phone?", a: "We don't offer phone or voice systems. Ask the company behind your contractor software whether it does." },
       { id: "technical", q: "Will it make technical or safety decisions?", a: "No. Diagnosis, gas, refrigerant and electrical decisions stay with your licensed people. A system can prepare the paperwork around them." },
     ],
   },
