@@ -147,6 +147,11 @@ export default function Assessment() {
                   ))}
                 </ol>
               )}
+              {list.some((q) => q.area !== "Website") && (
+                <p className="mt-4 text-[17px] leading-[1.5]">
+                  Is somebody retyping or chasing this by hand every week? <ChevLink href="/contact?service=custom-ai">Request a free consultation</ChevLink>
+                </p>
+              )}
               {count > 0 && (
                 <p className="text-[14px] text-ink-2 mt-4 leading-[1.5]">
                   This is based only on your answers. Nobody has looked at your website or your systems yet.

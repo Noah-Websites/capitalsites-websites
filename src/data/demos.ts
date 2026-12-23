@@ -84,12 +84,12 @@ export const scenarios = {
     },
     found: [
       { f: "order", label: "Order", value: "PO-208, on your order list" },
-      { f: "difference", label: "Doesn't match", value: "The order total was 348.04, so the bill is 42.94 higher" },
+      { f: "difference", label: "Doesn't match", value: "The order total was 348.04 with HST, so the bill is 42.94 higher" },
     ],
-    unsure: "A price change, tax or freight could explain the difference, so someone who knows the job decides.",
+    unsure: "HST is in both totals. A price change or freight could explain the difference, so someone who knows the job decides.",
     output: {
       title: "Waiting for your decision",
-      lines: ["Northgate Supply, bill 4471, order PO-208", "Order total 348.04, bill total 390.98", "Difference: 42.94"],
+      lines: ["Northgate Supply, bill 4471, order PO-208", "Order total 348.04, bill total 390.98, both with HST", "Difference: 42.94"],
     },
     approve: { label: "Accept the bill", done: "Accepted. In a real setup, it would now go to whoever pays your bills. The system never pays anything." },
     hold: { label: "Ask the supplier", done: "Held. The bill stays on the list until you have an answer." },

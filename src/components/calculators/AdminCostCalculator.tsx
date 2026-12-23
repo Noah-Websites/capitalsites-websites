@@ -4,10 +4,10 @@ import { adminCost, amount, dollars } from "@/lib/calculators";
 import { CalculatorShell, Figure, IMPROVEMENT_COSTS, improvementFrom, NumberField, ScenarioTable, useFields, type FieldDef } from "./fields";
 
 const TASKS: FieldDef[] = [
-  { key: "messages", label: "Answering calls, emails and messages", unit: "hours", max: 168, example: "4" },
-  { key: "scheduling", label: "Booking and moving appointments", unit: "hours", max: 168, example: "2" },
-  { key: "quotes", label: "Writing and chasing quotes", unit: "hours", max: 168, example: "3" },
-  { key: "paperwork", label: "Invoices, records and retyping", unit: "hours", max: 168, example: "2" },
+  { key: "messages", label: "Answering calls, emails and messages", unit: "hours", max: 1000, example: "4" },
+  { key: "scheduling", label: "Booking and moving appointments", unit: "hours", max: 1000, example: "2" },
+  { key: "quotes", label: "Writing and chasing quotes", unit: "hours", max: 1000, example: "3" },
+  { key: "paperwork", label: "Invoices, records and retyping", unit: "hours", max: 1000, example: "2" },
 ];
 const RATE: FieldDef[] = [
   {
@@ -35,7 +35,7 @@ const START = { weeks: "48" };
 export default function AdminCostCalculator() {
   const f = useFields(ALL, START);
   const total = TASKS.reduce((sum, t) => sum + (f.num(t.key) ?? 0), 0);
-  const tooManyHours = total > 168;
+  const tooManyHours = total > 1000;
   const ready = !f.hasErrors && f.missing.length === 0 && !tooManyHours;
   const improvement = improvementFrom(f);
   const r = ready
@@ -78,7 +78,7 @@ export default function AdminCostCalculator() {
       results={
         tooManyHours && !f.hasErrors ? (
           <p className="text-[17px] mt-4 leading-[1.5] font-semibold">
-            That adds up to more than 168 hours, which is a whole week. For a team, work out one person at a time.
+            That adds up to more than 1,000 hours a week. Check the numbers above.
           </p>
         ) : r ? (
           <>

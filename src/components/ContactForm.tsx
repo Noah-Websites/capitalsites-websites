@@ -189,8 +189,8 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
                   Free first call, then quoted per project
                 </p>
                 <p className="text-[14px] text-ink-2 mt-1 leading-[1.45]" data-testid="service-description">
-                  The call takes 20 to 30 minutes. If it&apos;s a fit, you get a written scope and
-                  quote. Asking doesn&apos;t commit you to anything.
+                  The call takes 20 to 30 minutes. Noah, who would build it, reads your message.
+                  Asking doesn&apos;t commit you to anything.
                 </p>
               </>
             )}

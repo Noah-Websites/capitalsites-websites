@@ -38,7 +38,7 @@ export const QUESTIONS: Question[] = [
     question: "On a phone, can a customer call you, book or ask for a quote in one tap from your home page?",
     finding: "Phone visitors have to work to reach you.",
     possible: "Phone visitors might have to work to reach you.",
-    why: "Someone with a leak or a flat tire won't hunt for a phone number. They go back to the search results.",
+    why: "Someone with a leak or no heat won't hunt for a phone number. They go back to the search results.",
     doFirst: "Open your site on your own phone and try to contact yourself. Count the taps.",
     link: { href: "/resources/small-business-website-checklist", label: "The 15-minute website checklist" },
   },

@@ -54,7 +54,7 @@ export const workflows: Workflow[] = [
     question: "Does anyone compare a supplier's bill with what you ordered?",
     could: "The total on the bill is compared with the total on the order. A bill that's higher goes on a list with both numbers side by side. It doesn't check each line, and tax or freight can explain a difference.",
     person: "Someone who knows the job accepts it or asks the supplier. The system never pays anything.",
-    sheet: { title: "Bill 4471, order PO-208", rows: [["Order total", "348.04"], ["Bill total", "390.98"], ["Difference", "42.94"]], waiting: "Accept it or ask the supplier" },
+    sheet: { title: "Bill 4471, order PO-208", rows: [["Order, with HST", "348.04"], ["Bill, with HST", "390.98"], ["Difference", "42.94"]], waiting: "Accept it or ask the supplier" },
     kind: "Mostly fixed rules",
   },
   {

@@ -57,7 +57,7 @@ export default function HowWeWorkPage() {
         </div>
       </Section>
 
-      <Section id="safeguards" tone="black" title="Rules we build in." lead="This is how we work on each project. These aren't certifications, and we don't claim any.">
+      <Section id="safeguards" tone="black" title="Rules we build in." lead="This is how we'll work on your project. These are our own rules, not certifications.">
         <Safeguards />
       </Section>
 
