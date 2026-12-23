@@ -1,16 +1,17 @@
 import ContactForm, { type ProductStatus } from "@/components/ContactForm";
-import { products } from "@/data/products";
+import registry from "@/data/registry/products.json";
+import { resolveAll } from "@/lib/lifecycle";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Contact CapitalSites | AI Consultations and Websites",
+  title: "Request a Free Automation Consultation | CapitalSites",
   description:
-    "Request a custom AI consultation, register interest in an AI product, or ask about a website. For businesses in Ottawa, London, Ontario and across Canada.",
+    "Tell us about one office job in your contracting company. The first call is free and takes 20 to 30 minutes. For contractors in Ontario and across Canada.",
   path: "/contact",
 });
 
-/** Product status for the form, worked out on the server from the registry. */
-const status: ProductStatus = Object.fromEntries(products.map((p) => [p.id, { label: p.policy.label, statement: p.policy.statement }]));
+/** For old links that name an AI product: its status, worked out on the server from the registry. */
+const status: ProductStatus = Object.fromEntries(resolveAll(registry).map((p) => [p.id, { label: p.policy.label, statement: p.policy.statement }]));
 
 export default function ContactPage() {
   return (

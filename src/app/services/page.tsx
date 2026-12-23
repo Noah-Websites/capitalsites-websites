@@ -38,7 +38,7 @@ export default function ServicesPage() {
         <Breadcrumbs trail={[webHub]} />
         <h1 className="h-page mt-10 md:mt-14 max-w-[960px]">Websites that work, and tools that go with them.</h1>
         <p className="lead mt-6 max-w-[680px]">
-          CapitalSites Web Solutions covers website repair, new websites, online booking and the setups in between, for
+          Our website services cover website repair, new websites, online booking and the setups in between, for
           contractors and small businesses in Canada. Prices are published, and scope is agreed in writing.
         </p>
         <nav aria-label="Service groups" className="mt-9 flex flex-wrap gap-x-8 gap-y-3">
@@ -47,7 +47,7 @@ export default function ServicesPage() {
               {g.name}
             </ChevLink>
           ))}
-          <ChevLink href={customAiHub.path}>Looking for custom AI?</ChevLink>
+          <ChevLink href={customAiHub.path}>Looking for contractor automation?</ChevLink>
         </nav>
         </div>
       </section>

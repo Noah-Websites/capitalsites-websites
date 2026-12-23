@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
       // Retired page from an earlier campaign.
       { source: "/silentstack", destination: "/services", permanent: true },
       { source: "/silentstack/:path*", destination: "/services", permanent: true },
+      // December 2026: the site now serves contractors. Retired pages go to the closest page that answers the same need.
+      { source: "/products", destination: "/custom-ai", permanent: true },
+      { source: "/products/:slug", destination: "/custom-ai", permanent: true },
+      { source: "/custom-ai/reduce-admin-work", destination: "/custom-ai", permanent: true },
+      { source: "/custom-ai/industries/contractors", destination: "/hvac-automation", permanent: true },
+      { source: "/custom-ai/capture-every-enquiry", destination: "/resources/stop-missing-customer-enquiries", permanent: true },
+      { source: "/solutions", destination: "/services", permanent: true },
+      { source: "/solutions/:slug", destination: "/services", permanent: true },
       // Concept demos moved to static pages under /demos (Dec 2026 portfolio upgrade).
       ...["fade-and-co", "ember-kitchen", "maison-noir", "ironhill"].map((slug) => ({
         source: `/portfolio/${slug}`,

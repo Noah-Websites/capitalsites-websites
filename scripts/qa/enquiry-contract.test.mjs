@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { aiEnquiries, contactOptions, resolveContactSlug, serviceList, withdrawnServices } from "../../src/data/offers.ts";
+import { aiEnquiries, contactOptions, listedOptions, resolveContactSlug, serviceList, TRADES, withdrawnServices } from "../../src/data/offers.ts";
 import { PRODUCT_IDS, PRODUCT_NAMES } from "../../src/lib/lifecycle.ts";
 
 const form = readFileSync("src/components/ContactForm.tsx", "utf8");
@@ -18,6 +18,25 @@ test("every product we offer has one option, named as the product", () => {
   const offered = PRODUCT_IDS.filter((id) => id !== "ai-workforce");
   for (const id of offered) assert.equal(aiEnquiries.find((o) => o.slug === id)?.label, PRODUCT_NAMES[id]);
   assert.equal(aiEnquiries.length, offered.length + 1);
+});
+
+test("no product is in the public list, but an old link still picks and submits it", () => {
+  assert.ok(listedOptions.some((o) => o.slug === "custom-ai"));
+  for (const id of PRODUCT_IDS) {
+    assert.ok(!listedOptions.some((o) => o.slug === id), id);
+    if (id !== "ai-workforce") assert.equal(resolveContactSlug(id).slug, id);
+  }
+  assert.equal(listedOptions.length, contactOptions.length - (aiEnquiries.length - 1));
+});
+
+test("the contractor questions are sent only when answered, on one line, without the inbox's separator", () => {
+  assert.ok(form.includes('name={trade ? "industry" : undefined}'));
+  assert.ok(form.includes('name={software.trim() ? "current_software" : undefined}'));
+  assert.ok(form.includes('replaceAll("|", "/")'));
+  assert.ok(form.indexOf("{customAi && (") < form.indexOf('"industry"'));
+  assert.ok(form.indexOf('name="message"') < form.indexOf('"industry"'));
+  assert.ok(form.indexOf('"current_software"') < form.indexOf("ATTRIBUTION_KEYS.map"));
+  for (const x of TRADES) assert.match(x, /^[A-Za-z ]{1,40}$/);
 });
 
 test("withdrawn and unavailable services can't be picked, and their old links still work", () => {

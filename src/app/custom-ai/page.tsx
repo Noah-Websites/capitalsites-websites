@@ -1,77 +1,101 @@
-import { CONSULT, ConsultClosing, entryRows, GoRows, Journey, PageHero, Questions, Section, Stage, StaysWithPeople } from "@/components/ai";
+import { CONSULT, ConsultClosing, PageHero, Questions, Section, Stage, StaysWithPeople } from "@/components/ai";
 import { ServiceSchema } from "@/components/marketing";
 import { ChevLink, Pill } from "@/components/ui";
-import { capabilities } from "@/data/custom-ai";
-import { customAiHub, howWeWork, industryEntries, problemEntries } from "@/data/pages";
+import { answers, workflows } from "@/data/custom-ai";
+import { calculatorPages, contractorGuides, customAiHub, howWeWork, hvacPage } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const description =
-  "Custom AI agents, workflow automation, integrations and AI applications for Canadian businesses. Scoped, quoted and tested with you before launch.";
-export const metadata = pageMeta({ title: "Custom AI Solutions for Canadian Business | CapitalSites", description, path: customAiHub.path });
+  "Contractor workflow automation for six office jobs: service notes, quote lists, requests, supplier bills, warranty dates and maintenance visits.";
+export const metadata = pageMeta({ title: "Contractor Workflow Automation: Six Jobs | CapitalSites", description, path: customAiHub.path });
 
-const questions = [
-  { q: "What does it cost?", a: "It depends on the job, so we don't publish a price. After a free consultation you get a written scope and a quote, including an estimate of the AI service's running costs. Nothing starts until you agree." },
-  { q: "What happens in the consultation?", a: "It's a free call of 20 to 30 minutes. You tell us about the job, and we tell you whether AI fits and what we'd build first. We aim to answer your enquiry within two business days." },
-  { q: "Is there ever a cost before the project starts?", a: "Sometimes. A complex project may need paid technical discovery before we can quote it properly. If yours does, we explain why and agree on the price in writing first." },
-  { q: "How long does it take?", a: "We give you a schedule with the scope, once we know what's involved. We'd rather build one small thing that works than plan a large one." },
-  { q: "Do we need to understand AI?", a: "No. You need to know how the job is done today and what a good result looks like. We handle the rest and explain it in plain words." },
-  { q: "What if AI isn't the answer?", a: "Then we say so. Often a simple rule, a form or a feature in software you already pay for does the job." },
-  { q: "Who will I be working with?", a: "Noah, who founded CapitalSites, plans and builds each project and stays your contact throughout." },
-];
-
-export default function CustomAiPage() {
+export default function WhatWeAutomatePage() {
   return (
     <>
-      <ServiceSchema name="CapitalSites Custom AI Solutions" description={description} path={customAiHub.path} serviceType="Custom AI implementation" />
+      <ServiceSchema name="Custom automation for contractors" description={description} path={customAiHub.path} serviceType="Contractor workflow automation" />
       <PageHero
         trail={[customAiHub]}
-        title="AI built around one job in your business."
-        lead="Pick the work that takes too much time. We build a system that does the repetitive part, fits the software you use and leaves the decisions to your team."
+        title="Six office jobs we could take on."
+        lead="None of these is a product you install. Each one would be built around how your company does the job today, then tested with you before it's used."
       >
         <Pill href={CONSULT.href}>{CONSULT.label}</Pill>
         <ChevLink href="#example">See an example</ChevLink>
       </PageHero>
 
-      <Section id="build" tone="snow" title="What we can build for you." lead="Each one starts from a problem, not from a tool.">
+      <Section id="jobs" tone="snow" title="The jobs, and who decides.">
         <ul className="border-b border-line">
-          {capabilities.map((c) => (
-            <li key={c.id} id={c.id} className="border-t border-line py-9 grid gap-x-12 gap-y-4 lg:grid-cols-[1fr_1.35fr]">
+          {workflows.map((w) => (
+            <li key={w.id} id={w.id} className="border-t border-line py-10 grid gap-x-12 gap-y-5 lg:grid-cols-[1fr_1.35fr]">
               <div>
-                <h3 className="go-title">{c.name}</h3>
-                <p className="mt-2 text-[17px] leading-[1.5] text-ink-2 max-w-[400px]">{c.problem}</p>
+                <h3 className="go-title">{w.name}</h3>
+                <p className="mt-3 text-[15px] font-semibold">{w.kind}</p>
               </div>
               <div>
-                <p className="text-[19px] leading-[1.5]">{c.text}</p>
-                <p className="mt-3 text-[17px] leading-[1.5] text-ink-2">For example: {c.example.charAt(0).toLowerCase() + c.example.slice(1)}</p>
+                <p className="text-[17px] leading-[1.5] text-ink-2">{w.question}</p>
+                <p className="mt-3 text-[19px] leading-[1.5]">{w.could}</p>
+                <p className="mt-3 text-[17px] leading-[1.5]">
+                  <strong className="font-semibold">A person decides:</strong> {w.person}
+                </p>
               </div>
             </li>
           ))}
         </ul>
-      </Section>
-
-      <Stage
-        title="Watch two roles share one job."
-        lead="One prepares the reply, another checks it, and a person has the last word."
-        show={["ai-workforce", "ai-sales-assistant"]}
-      />
-
-      <Section id="problems" title="Start with the problem you have.">
-        <GoRows items={[...entryRows(problemEntries), ...entryRows(industryEntries)]} />
-      </Section>
-
-      <Section id="journey" tone="snow" title="How we get there." lead="Five steps. Each one is agreed with you before it starts.">
-        <Journey detailed />
-        <p className="mt-8">
-          <ChevLink href={howWeWork.path}>Safeguards, data and what to prepare</ChevLink>
+        <p className="mt-10 max-w-[680px] text-[17px] leading-[1.55]">
+          Your job isn&apos;t here? If it repeats, follows steps you could explain to a new employee and ends in something a person
+          can check, it&apos;s worth asking about.
         </p>
       </Section>
 
-      <Section id="limits" title="What stays with people." lead="We don't build AI that does these things. We may be able to help with the admin around them, once we've checked the data and the risks.">
-        <StaysWithPeople />
+      <Stage title="One supplier bill, one email." lead="The first is mostly arithmetic. The second needs AI, because someone wrote it in their own words." show={["supplier-bill", "service-request"]} />
+
+      <Section id="fit" title="When it's worth it, and when it isn't.">
+        <div className="grid gap-x-16 gap-y-12 md:grid-cols-2">
+          <div className="border-t-2 border-ink pt-5">
+            <h3 className="text-[21px] font-semibold tracking-[-0.015em]">Worth a conversation</h3>
+            <ul className="mt-4 list-disc pl-5 space-y-2.5 text-[17px] leading-[1.5]">
+              <li>The same job comes up every week, and takes hours in total.</li>
+              <li>The information already exists in typed notes, emails, files or a program.</li>
+              <li>Someone can tell a good result from a bad one in a minute.</li>
+            </ul>
+          </div>
+          <div className="border-t-2 border-ink pt-5">
+            <h3 className="text-[21px] font-semibold tracking-[-0.015em]">Leave it for now</h3>
+            <ul className="mt-4 list-disc pl-5 space-y-2.5 text-[17px] leading-[1.5]">
+              <li>Your current software has a setting for it.</li>
+              <li>It takes less than an hour a week.</li>
+              <li>The notes are handwritten, or everyone does the job differently.</li>
+            </ul>
+          </div>
+        </div>
+        <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+          <ChevLink href={contractorGuides.hvac.path}>How to choose the first job</ChevLink>
+          <ChevLink href={calculatorPages.admin.path}>Work out what it costs you now</ChevLink>
+        </p>
       </Section>
 
-      <Questions items={questions} />
-      <ConsultClosing title="Bring us one job." text="Tell us what it is, how often it comes up and which software it touches. That's enough to start." />
+      <Section id="trades" tone="snow" title="HVAC first. Plumbing and electrical welcome.">
+        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2 text-[19px] leading-[1.55]">
+          <p>
+            We&apos;re starting with HVAC service and maintenance companies, because one visit there leads to so much paperwork:
+            notes, recommended parts, warranty dates and next season&apos;s maintenance.{" "}
+            <ChevLink href={hvacPage.path}>HVAC automation</ChevLink>
+          </p>
+          <p className="text-ink-2">
+            Plumbing and electrical service companies often have the same kinds of office work: technicians&apos; notes, supplier
+            bills and emailed requests. We haven&apos;t specialized in those trades, so we&apos;d ask more questions on the first call.
+          </p>
+        </div>
+      </Section>
+
+      <Section id="limits" title="What stays with people." lead="We don't build systems that do these things. We may be able to help with the paperwork around them, once we've checked the information and the risks.">
+        <StaysWithPeople />
+        <p className="mt-10">
+          <ChevLink href={howWeWork.path}>How a project works, step by step</ChevLink>
+        </p>
+      </Section>
+
+      <Questions items={answers("cost", "product", "wrong", "time")} />
+      <ConsultClosing title="Bring us one job." text="Tell us what it is, who does it and how often. That's enough for a first call." />
     </>
   );
 }

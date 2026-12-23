@@ -104,10 +104,10 @@ export default function PricingPage() {
             Website and setup prices in Canadian dollars. {TERMS_NOTE}
           </p>
           <p className="mt-6 max-w-[680px] text-[17px] leading-[1.5]">
-            Custom AI is quoted per project, after a free consultation. AI products in development have no price yet.
+            Automation for contractors is quoted per project, after a free consultation, so it has no price here.
           </p>
           <p className="mt-3">
-            <ChevLink href={customAiHub.path}>How custom AI projects are scoped</ChevLink>
+            <ChevLink href={customAiHub.path}>What we can automate</ChevLink>
           </p>
         </div>
       </section>

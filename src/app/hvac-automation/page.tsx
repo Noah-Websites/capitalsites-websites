@@ -1,0 +1,104 @@
+import { CONSULT, ConsultClosing, PageHero, Questions, Section, Stage } from "@/components/ai";
+import { ServiceSchema } from "@/components/marketing";
+import { ChevLink, Pill } from "@/components/ui";
+import { answers } from "@/data/custom-ai";
+import { contractorGuides, customAiHub, hvacPage, softwarePage } from "@/data/pages";
+import { pageMeta } from "@/lib/seo";
+
+const description =
+  "Office automation for HVAC service and maintenance companies: draft visit summaries, quote lists, bill checks and warranty dates. Your team approves.";
+export const metadata = pageMeta({ title: "AI Automation for HVAC Companies | CapitalSites", description, path: hvacPage.path });
+
+/** One job, in the order it happens. Wording agreed with Marketing, which quotes it: change it there too. */
+const visit = [
+  { when: "The request arrives", now: "Someone reads the email and types the details into a job.", could: "A draft job record. When a request is missing a detail you always need, custom AI can draft the question.", decides: "The office checks the record and sends the question." },
+  { when: "The technician finishes", now: "Short notes, written in a cold driveway, need to make sense to a homeowner.", could: "Custom AI can turn typed notes into a draft summary, using only what the notes say.", decides: "Someone reads it before the customer does." },
+  { when: "A part should be replaced", now: "The recommendation sits in the notes until somebody remembers it.", could: "Custom AI can list recommended work it finds in typed notes.", decides: "You check the list against your notes and quotes." },
+  { when: "The supplier's bill comes in", now: "It gets paid if it looks about right.", could: "Custom AI can flag a bill total that's higher than the order. Totals only, before tax and freight.", decides: "Someone who knows the job accepts it or asks." },
+  { when: "Equipment is under warranty", now: "Registrations and claims wait for a quiet day.", could: "A list of installations to register, and a list of replaced parts with no claim, could be built.", decides: "Your team registers and files. The list doesn't file a claim or decide anything." },
+  { when: "The next season gets closer", now: "Maintenance customers are in a list, and visits are in a calendar.", could: "Automation can list maintenance visits that are behind or not booked, from a spreadsheet. It needs no AI, and some software already does it.", decides: "You choose who to contact, and when." },
+];
+
+export default function HvacPage() {
+  return (
+    <>
+      <ServiceSchema name="HVAC office automation" description={description} path={hvacPage.path} serviceType="HVAC office automation" />
+      <PageHero
+        trail={[hvacPage]}
+        title="AI automation for HVAC companies, after the truck leaves."
+        lead="The visit takes an hour. The notes, parts, bills and warranty dates follow it around the office for weeks. We build custom automation for that part, for service and maintenance companies."
+      >
+        <Pill href={CONSULT.href}>{CONSULT.label}</Pill>
+        <ChevLink href="#example">See an example</ChevLink>
+      </PageHero>
+
+      <Section id="visit" tone="snow" title="Follow one job through the office." lead="How it may go today, what a system could prepare, and who still decides. You'd start with one of these, not all six.">
+        <ol>
+          {visit.map((v, i) => (
+            <li key={v.when} className="border-t border-line py-8 grid gap-x-10 gap-y-4 lg:grid-cols-[48px_1fr_1.1fr_1.1fr]">
+              <span className="font-[family-name:var(--font-display)] text-[24px] font-bold tabular" aria-hidden>{i + 1}</span>
+              <div>
+                <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{v.when}</h3>
+                <p className="mt-2 text-[17px] leading-[1.5] text-ink-2">{v.now}</p>
+              </div>
+              <p className="text-[17px] leading-[1.5]">
+                <strong className="block font-semibold">Could be prepared</strong>
+                {v.could}
+              </p>
+              <p className="text-[17px] leading-[1.5]">
+                <strong className="block font-semibold">A person decides</strong>
+                {v.decides}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Stage title="From driveway notes to a draft you can send." lead="A made-up maintenance visit, and a warranty date that needs no AI at all." show={["service-notes", "warranty-dates"]} />
+
+      <Section id="licensed" title="Your licensed people make every technical call.">
+        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2 text-[19px] leading-[1.55]">
+          <p>
+            Diagnosis, gas, refrigerant and electrical work, and anything about safety, stay with your licensed and certified
+            technicians. So do the records and sign-offs that go with that work.
+          </p>
+          <p className="text-ink-2">
+            A no-heat call or a safety concern goes straight to a person. We don&apos;t build systems that judge how urgent it is,
+            tell a homeowner what to do or decide whether equipment can run.
+          </p>
+        </div>
+      </Section>
+
+      <Section id="software" tone="snow" title="Already paying for HVAC software?" lead="Good. It may do some of this already.">
+        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2 text-[19px] leading-[1.55]">
+          <p>
+            Reminders, follow-ups, maintenance plans and even answering calls are now part of the bigger contractor programs,
+            sometimes on a higher plan. If yours covers the job, switching it on will usually beat a custom build.
+          </p>
+          <p className="text-ink-2">
+            What&apos;s left is usually specific to you: a manufacturer&apos;s form, a supplier who bills in an odd way, a report nobody
+            else needs. That&apos;s where custom work can make sense.
+          </p>
+        </div>
+        <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+          <ChevLink href={contractorGuides.software.path}>Software or custom automation?</ChevLink>
+          <ChevLink href={softwarePage.path}>How we work around your software</ChevLink>
+        </p>
+      </Section>
+
+      <Section id="first" title="Which job should go first?">
+        <p className="max-w-[760px] text-[19px] leading-[1.55]">
+          Pick the one that comes up every week, follows the same steps and ends in something a person can check in a minute. It&apos;s
+          rarely the most impressive one. Our guide walks you through the choice, and you can do it without us.
+        </p>
+        <p className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+          <ChevLink href={contractorGuides.hvac.path}>How to choose the first job</ChevLink>
+          <ChevLink href={customAiHub.path}>All six jobs we could take on</ChevLink>
+        </p>
+      </Section>
+
+      <Questions title="Questions an HVAC owner should ask." items={answers("technical", "connect", "customers", "cost")} />
+      <ConsultClosing title="Tell us about last week's paperwork." text="Which part of it would you gladly hand over? The first call is free and takes 20 to 30 minutes." />
+    </>
+  );
+}

@@ -91,21 +91,25 @@ for b in chrome firefox webkit; do
   then PASSED+=("browser tests in $b"); else FAILED+=("browser tests in $b, see reports/e2e-$b.log"); fi
 done
 
-# ---- Lighthouse on a phone profile ----
-echo; echo "--- Lighthouse: speed 90 or more, the rest 95 or more"
-for p in / /custom-ai /custom-ai/how-we-work /custom-ai/capture-every-enquiry /custom-ai/industries/contractors /products /products/ai-document-processor /products/ai-workforce /about /services /pricing /contact /audit /assessment /portfolio /solutions/contractors /services/online-booking \
-         /resources/admin-cost-calculator /resources/small-business-website-checklist; do
-  n=$(echo "${p#/}" | tr / _); n=${n:-home}
-  node "$LH" "$BASE$p" --quiet --chrome-flags="--headless=new" --no-enable-error-reporting \
-    --blocked-url-patterns="*formsubmit.co*" --blocked-url-patterns="*google-analytics.com*" --blocked-url-patterns="*googletagmanager.com*" --blocked-url-patterns="*calendly.com*" \
-    --output=json --output-path="reports/$n.json" 2>"reports/$n.log"
-  if node -e '
-    let c; try { c = JSON.parse(require("fs").readFileSync(process.argv[1])).categories } catch { console.log(process.argv[2].padEnd(46), "NO REPORT"); process.exit(1) }
-    const want = { performance: 90, accessibility: 95, "best-practices": 95, seo: 95 };
-    const got = Object.keys(want).map((k) => [k, c[k]?.score == null ? -1 : Math.round(c[k].score * 100)]);
-    const low = got.filter(([k, v]) => v < want[k]);
-    console.log(process.argv[2].padEnd(46), got.map(([k, v]) => `${k} ${v < 0 ? "none" : v}`).join("  "), low.length ? "  BELOW TARGET" : "");
-    process.exit(low.length ? 1 : 0)' "$PWD/reports/$n.json" "$p"
-  then PASSED+=("Lighthouse $p"); else FAILED+=("Lighthouse $p"); fi
+# ---- Lighthouse, on a phone profile and on a desktop one ----
+echo; echo "--- Lighthouse: speed 95 or more, the rest 100"
+for form in mobile desktop; do
+  preset=(); [ $form = desktop ] && preset=(--preset=desktop)
+  echo "- $form"
+  for p in / /hvac-automation /custom-ai /custom-ai/how-we-work /custom-ai/connect-your-software /faq /about /contact /audit /assessment /resources /resources/hvac-office-work-to-automate /resources/contractor-software-or-custom-automation \
+           /resources/admin-cost-calculator /resources/missed-enquiry-calculator /resources/small-business-website-checklist /services /services/online-booking /pricing /portfolio /demo /privacy; do
+    n=$(echo "${p#/}" | tr / _); n=${n:-home}-$form
+    node "$LH" "$BASE$p" --quiet "${preset[@]}" --chrome-flags="--headless=new" --no-enable-error-reporting \
+      --blocked-url-patterns="*formsubmit.co*" --blocked-url-patterns="*google-analytics.com*" --blocked-url-patterns="*googletagmanager.com*" --blocked-url-patterns="*calendly.com*" \
+      --output=json --output-path="reports/$n.json" 2>"reports/$n.log"
+    if node -e '
+      let c; try { c = JSON.parse(require("fs").readFileSync(process.argv[1])).categories } catch { console.log(process.argv[2].padEnd(56), "NO REPORT"); process.exit(1) }
+      const want = { performance: 95, accessibility: 100, "best-practices": 100, seo: 100 };
+      const got = Object.keys(want).map((k) => [k, c[k]?.score == null ? -1 : Math.round(c[k].score * 100)]);
+      const low = got.filter(([k, v]) => v < want[k]);
+      console.log(process.argv[2].padEnd(56), got.map(([k, v]) => `${k} ${v < 0 ? "none" : v}`).join("  "), low.length ? "  BELOW TARGET" : "");
+      process.exit(low.length ? 1 : 0)' "$PWD/reports/$n.json" "$p"
+    then PASSED+=("Lighthouse $form $p"); else FAILED+=("Lighthouse $form $p"); fi
+  done
 done
 finish

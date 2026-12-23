@@ -8,21 +8,21 @@ web
 
 ## Users
 
-Owners and managers of Canadian businesses whose people lose time to repetitive work: enquiries, follow-ups, estimates, documents and retyping between systems. Contractors and home-service companies come first. They aren't technical. They ask what it does, what it costs, who controls it and what happens when it's wrong. Many also need a working website, which we still sell.
+Owners and office managers of contracting companies in Ontario and the rest of Canada. HVAC service and maintenance companies come first; plumbing and electrical are adjacent. They aren't technical. They ask what it does, what it costs, who controls it, whether it works with what they have and what happens when it's wrong. A few visitors still need a website, which we still sell.
 
 ## Product Purpose
 
-CapitalSites is a Canadian AI technology and automation company with three divisions:
+CapitalSites builds custom AI automation for contractors (owner's direction, 2026-12-23): find one office job that costs a company time, then build around it.
 
-1. **Custom AI Solutions** (flagship): agents, workflow automation, integrations, AI applications, multi-agent systems and company-specific AI, each scoped and quoted per project.
-2. **AI Products**: eight products. Their status, price and claims come only from `src/data/registry/products.json`.
-3. **Web Solutions**: website repair, websites, booking and related setups. Prices, terms and availability live in `src/data/offers.ts`.
+1. **Custom automation for contractors** (the business): scoped and quoted per project, starting with a free 20 to 30 minute consultation.
+2. **Website services**: repair, websites, booking and related setups. Prices, terms and availability live in `src/data/offers.ts`. Kept and honoured, never the headline.
+3. **AI prototypes**: not for sale, not listed, no pages. Their status lives in `src/data/registry/products.json`.
 
-Slogan: "Better systems. Better business." About 90% of the site's emphasis is AI and 10% is web services. That is emphasis, not a reason to remove a web service. The business is Noah Potter solo; credibility outranks volume.
+Slogan: "Better systems. Better business." The business is Noah Potter solo; credibility outranks volume.
 
 ## Positioning
 
-Lead with the job the customer wants gone, then show it done, with a person approving the result. Say "AI applications", not "AI-powered". Everything is built in accounts the customer owns and agreed in writing before work starts. Never describe a product as available, tested or priced beyond what the registry says.
+Name the job the owner wants gone, show what could be prepared, and name the person who decides. Order of advice: the software they already pay for, then the gap it leaves, then custom work. Say "could be built", never "works today". Don't claim a tested connection, a partnership, a customer or a saving. Ask about problems; don't assert what contractors say. Technical and safety decisions always stay with licensed people. Say "AI" only where text is read or written; otherwise "automation" or "fixed rules".
 
 ## Operating Context
 
@@ -36,7 +36,7 @@ Lead with the job the customer wants gone, then show it done, with a person appr
 ## Capabilities and Constraints
 
 - Offers, prices, payment structure and availability: `src/data/offers.ts` is the only source. No price is hard-coded elsewhere; `scripts/check-prices.mjs` enforces it. Unsettled terms read "Terms confirmed in your written scope before any work starts."
-- Forms submit via FormSubmit.co to `capitalsitesottawa@gmail.com`. Do not change action URLs, field names, or hidden fields.
+- Forms submit via FormSubmit.co to `capitalsitesottawa@gmail.com`. Do not change action URLs, field names, or hidden fields without agreeing it with whoever reads the inbox. `industry` and `current_software` are sent only with a custom AI enquiry, and only when filled in.
 - Calendly consult link: `https://calendly.com/capitalsitesottawa/website-consult`. Do not change.
 - No third-party payment, checkout, or analytics scripts added without explicit request.
 - Stack: Next.js 15 App Router, React 19, Tailwind CSS v4 (@theme), Framer Motion, next/image with Unsplash remotePatterns, Vercel auto-deploy on push to main.
@@ -45,7 +45,7 @@ Lead with the job the customer wants gone, then show it done, with a person appr
 ## Brand Commitments
 
 - Name: CapitalSites. The "Capital" is a holdover from Ottawa-origin branding; kept as the brand's given name, never treated as a geographic claim.
-- Positioning (owner, 2026-12-21): "a Canadian AI technology and automation company". It replaces "a small Canadian web studio" (2026-11-26). Never name a specific city or province as the studio's base; no street address anywhere. No flag, maple leaf, "Canada" wordmark or government-style imagery, and nothing implying government affiliation. Exception: the owner's logo includes a Peace Tower-style tower, which the owner approved keeping (2026-11-26).
+- Positioning (owner, 2026-12-23): AI automation for contractors, HVAC service first. It replaces "a Canadian AI technology and automation company" (2026-12-21). Never name a specific city or province as the studio's base; no street address anywhere. No flag, maple leaf, "Canada" wordmark or government-style imagery, and nothing implying government affiliation. Exception: the owner's logo includes a Peace Tower-style tower, which the owner approved keeping (2026-11-26).
 - The "ottawa" in capitalsitesottawa@gmail.com and the Calendly URL is a live-inbox constraint, not positioning; do not change those addresses.
 - Voice: direct, operator-to-operator, zero agency jargon. Plain and specific about what a setup does, customer-side. Never promise more customers, revenue, rankings or response-time improvements. Not "we craft digital experiences," not "AI-powered."
 - Honesty rule: no invented clients, testimonials, reviews, stats, case studies, or results. Numbers on the site must be true (plan price, response time, upfront cost = $0, "1 person building").

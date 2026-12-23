@@ -3,14 +3,8 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.capitalsites.ca";
 export const SITE_NAME = "CapitalSites";
 export const SLOGAN = "Better systems. Better business.";
-export const VALUE_PROPOSITION =
-  "AI implementation, business automation and digital operations for small businesses: we help you manage customer enquiries, organize estimates, schedule appointments and connect your digital systems.";
-/** Page descriptions: AI first, and only what is open today. */
-export const SITE_SUMMARY =
-  "Custom AI, business automation and websites for small businesses in Canada. Custom AI is open for consultations, and website services are available now.";
-
-/** Shown when a page is shared. The logo, because it's the only brand image that fits every page. */
-const SHARE_IMAGE = { url: "/logo-full.png", width: 424, height: 411, alt: "CapitalSites" };
+/** Shown when a page is shared. */
+const SHARE_IMAGE = { url: "/share.jpg", width: 1200, height: 630, alt: "CapitalSites: AI automation for contractors" };
 
 /** Per-page metadata: title, description, canonical URL, Open Graph and Twitter tags. */
 export function pageMeta({
@@ -37,7 +31,7 @@ export function pageMeta({
       type: "website",
       images: [SHARE_IMAGE],
     },
-    twitter: { card: "summary", title, description, images: [SHARE_IMAGE.url] },
+    twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE.url] },
     ...(noindex ? { robots: { index: false, follow: false } } : {}),
   };
 }

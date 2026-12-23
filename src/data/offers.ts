@@ -501,7 +501,9 @@ export type ContactOption = {
   display?: string;
   offer?: Offer;
   /** Heading the option sits under in the list. */
-  group: "Custom AI" | "AI Products" | "Web Solutions and setups" | "Something else";
+  group: "Automation for contractors" | "Earlier enquiries" | "Website services and setups" | "Something else";
+  /** Not in the public list: nothing is for sale. An old link that names it still works and still submits its value. */
+  hidden?: true;
   /** Message placeholder, for options without an offer. */
   placeholder?: string;
 };
@@ -517,8 +519,8 @@ export const aiEnquiries: ContactOption[] = [
   {
     slug: "custom-ai",
     label: "Custom AI consultation",
-    group: "Custom AI",
-    placeholder: "Which job takes too much time, how often does it come up, and which software does it touch?",
+    group: "Automation for contractors",
+    placeholder: "For example: every evening I rewrite the technicians' notes so we can send them to customers. It's about ten visits a day.",
   },
   ...(
     [
@@ -533,7 +535,8 @@ export const aiEnquiries: ContactOption[] = [
   ).map(([slug, label]) => ({
     slug,
     label,
-    group: "AI Products" as const,
+    group: "Earlier enquiries" as const,
+    hidden: true as const,
     placeholder: "How do you handle this work today, and what would you want it to do for you?",
   })),
 ];
@@ -541,9 +544,15 @@ export const aiEnquiries: ContactOption[] = [
 /** The contact form's "What do you need?" options, in this order. */
 export const contactOptions: ContactOption[] = [
   ...aiEnquiries,
-  ...serviceList.map((o) => ({ slug: o.slug, label: o.contactLabel, display: o.contactDisplay, offer: o, group: "Web Solutions and setups" as const })),
+  ...serviceList.map((o) => ({ slug: o.slug, label: o.contactLabel, display: o.contactDisplay, offer: o, group: "Website services and setups" as const })),
   NOT_SURE,
 ];
+
+/** What visitors can choose from. */
+export const listedOptions = contactOptions.filter((o) => !o.hidden);
+
+/** The optional questions for contractors, shown only with a custom AI enquiry. Plain words: the inbox reads them. */
+export const TRADES = ["HVAC", "Plumbing", "Electrical", "Another trade", "Not a contractor"];
 
 /**
  * Older ?service= values still in use (live outreach emails, the Instagram bio link and

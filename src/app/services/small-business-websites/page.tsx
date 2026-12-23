@@ -2,7 +2,7 @@ import { OfferCard } from "@/components/offers";
 import { Closing, DarkHero, Faq, Related, SectionTitle, ServiceSchema } from "@/components/marketing";
 import { ChevLink, IPhone, MacBook, Pill } from "@/components/ui";
 import { contactHref, firstYearNote, getOffer, paymentOf, planNumbers, TERMS_NOTE } from "@/data/offers";
-import { calculatorPages, guidePages, servicePages, solutionPages, webHub } from "@/data/pages";
+import { calculatorPages, guidePages, servicePages, webHub } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const plan = getOffer("plan");
@@ -115,7 +115,7 @@ export default function SmallBusinessWebsitesPage() {
       </section>
 
       <Faq items={faqs} />
-      <Related pages={[guidePages.checklist, calculatorPages.missed, solutionPages.contractors, solutionPages.cleaning]} />
+      <Related pages={[guidePages.checklist, calculatorPages.missed, servicePages.repair, servicePages.booking]} />
       <Closing
         title="Tell us about your business."
         text="What you do, where you work and what customers should be able to do on your site."

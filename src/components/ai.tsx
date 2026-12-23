@@ -1,18 +1,17 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/marketing";
-import { Pill } from "@/components/ui";
+import { ChevLink, Pill } from "@/components/ui";
 import WorkRun from "@/components/WorkRun";
 import { journey, safeguards, staysWithPeople } from "@/data/custom-ai";
 import { scenarios, type Scenario, type ScenarioId } from "@/data/demos";
 import { contactHref } from "@/data/offers";
-import type { PageEntry } from "@/data/pages";
-import type { Product } from "@/data/products";
-import type { DemoKind, Lifecycle } from "@/lib/lifecycle";
+import { faqPage, type PageEntry } from "@/data/pages";
+import type { DemoKind } from "@/lib/lifecycle";
 
-/** Building blocks for the Custom AI and AI Products pages. Visual rules: DESIGN.md. */
+/** Building blocks for the contractor pages. Visual rules: DESIGN.md. */
 
-export const CONSULT = { href: contactHref("custom-ai"), label: "Request a consultation" };
+export const CONSULT = { href: contactHref("custom-ai"), label: "Request a free consultation" };
 
 export function Arrow({ className = "go-icon" }: { className?: string }) {
   return (
@@ -62,45 +61,6 @@ export function Stage({ title, lead, show, kind = "illustrative" }: { title: str
         </div>
       </div>
     </section>
-  );
-}
-
-const statusStyle: Record<Lifecycle, string> = {
-  "in-development": "",
-  "internal-validation": "",
-  "pilot-authorized": "",
-  "commercially-released": "status-solid",
-  "temporarily-suspended": "status-muted",
-};
-
-export function StatusBadge({ state, label }: { state: Lifecycle; label: string }) {
-  return (
-    <span className={`status ${statusStyle[state]}`} data-lifecycle={state}>
-      {label}
-    </span>
-  );
-}
-
-/** Products as rows, each with its status in words. */
-export function ProductRows({ items, headingLevel = 3 }: { items: Product[]; headingLevel?: 2 | 3 }) {
-  const H = headingLevel === 2 ? "h2" : "h3";
-  return (
-    <ul className="border-b border-line">
-      {items.map((p) => (
-        <li key={p.id}>
-          <Link href={p.path} className="go md:grid-cols-[1.05fr_1.25fr_150px_auto]!">
-            <H className="go-title text-[1.375rem]! md:text-[1.5rem]!">{p.name}</H>
-            <p className="col-start-1 md:col-start-auto text-[17px] leading-[1.45] text-ink-2">{p.short}</p>
-            <span className="col-start-1 md:col-start-auto mt-2 md:mt-0">
-              <StatusBadge state={p.state} label={p.policy.label} />
-            </span>
-            <span className="row-start-1 col-start-2 md:row-start-auto md:col-start-auto">
-              <Arrow />
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -161,11 +121,16 @@ export function Safeguards() {
   );
 }
 
-export function Questions({ items }: { items: { q: string; a: string }[] }) {
+export function Questions({ items, title = "Questions." }: { items: { q: string; a: string }[]; title?: string }) {
   return (
     <section className="bg-white">
       <div className="wrap py-20 md:py-28 grid gap-x-16 gap-y-8 lg:grid-cols-[320px_1fr]">
-        <h2 className="h-sec">Questions people ask.</h2>
+        <div>
+          <h2 className="h-sec">{title}</h2>
+          <p className="mt-6">
+            <ChevLink href={faqPage.path}>All questions</ChevLink>
+          </p>
+        </div>
         <dl className="border-b border-line">
           {items.map(({ q, a }) => (
             <div key={q} className="border-t border-line py-6">

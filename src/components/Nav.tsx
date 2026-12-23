@@ -5,27 +5,26 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-/* The order is the business: Custom AI first, then the products, then who it's for. Web Solutions covers pricing,
-   portfolio and booking. The consultation button stays in reach at every width. */
+/* HVAC comes first because it's where the business starts. Website services sit in the smaller list and the footer.
+   The consultation button stays in reach at every width. */
 const links = [
-  { href: "/custom-ai", label: "Custom AI" },
-  { href: "/products", label: "AI Products" },
-  { href: "/solutions", label: "Industries" },
-  { href: "/services", label: "Web Solutions" },
+  { href: "/hvac-automation", label: "HVAC" },
+  { href: "/custom-ai", label: "What we can automate" },
+  { href: "/custom-ai/how-we-work", label: "How it works" },
+  { href: "/resources", label: "Guides" },
   { href: "/about", label: "About" },
 ];
 const more = [
-  { href: "/custom-ai/how-we-work", label: "How a project works" },
-  { href: "/pricing", label: "Website pricing" },
-  { href: "/portfolio", label: "Concept websites" },
-  { href: "/resources", label: "Free guides and calculators" },
+  { href: "/custom-ai/connect-your-software", label: "Your current software" },
+  { href: "/faq", label: "Questions" },
+  { href: "/services", label: "Website services" },
   { href: "/contact", label: "Contact" },
 ];
-const consult = { href: "/contact?service=custom-ai", label: "Request a consultation", short: "Get in touch" };
-/** Custom AI pages for one industry belong under Industries in the menu. */
+const consult = { href: "/contact?service=custom-ai", label: "Request a free consultation", short: "Free call" };
+/** The longest match wins, so "How it works" doesn't also light up its parent. */
 function isActive(pathname: string, href: string) {
-  if (pathname.startsWith("/custom-ai/industries/")) return href === "/solutions";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const under = (h: string) => pathname === h || pathname.startsWith(`${h}/`);
+  return under(href) && !links.some((l) => l.href.length > href.length && under(l.href));
 }
 
 export default function Nav() {

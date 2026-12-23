@@ -11,9 +11,11 @@ import {
   availabilityInfo,
   contactOptions,
   getContactOption,
+  listedOptions,
   placeholderFor,
   priceLine,
   resolveContactSlug,
+  TRADES,
   type ContactSlug,
 } from "@/data/offers";
 
@@ -23,7 +25,6 @@ export const THANKS_URL = "https://www.capitalsites.ca/thanks";
 /** What the form says about each AI product, from the product registry. */
 export type ProductStatus = Record<string, { label: string; statement: string }>;
 
-const GROUPS = [...new Set(contactOptions.map((o) => o.group))];
 
 /* Tells the form about ?service=, now and when another link changes it. Must sit inside <Suspense>. */
 function ServiceLink({ onService }: { onService: (service: string | null) => void }) {
@@ -59,6 +60,13 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
   const picked = getContactOption(value);
   const offer = picked?.offer;
   const product = picked && status[picked.slug];
+  const customAi = picked?.slug === "custom-ai";
+  // An old product link still shows and submits its own option; nobody else sees it.
+  const options = picked?.hidden ? [picked, ...listedOptions] : listedOptions;
+  const groups = [...new Set(options.map((o) => o.group))];
+  // Optional, and only with a custom AI enquiry. A blank answer has no name, so it isn't sent at all.
+  const [trade, setTrade] = useState("");
+  const [software, setSoftware] = useState("");
   const interestOnly = offer && offer.availability !== "available";
   // Campaign tags of the link that brought the visitor (src/lib/attribution.ts). Read after hydration, so the
   // prerendered form and a visit without tags send exactly the fields they always did.
@@ -74,10 +82,9 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
         <ServiceLink onService={applyService} />
       </Suspense>
       <div className="pt-2">
-        <h1 className="h-page">Let&apos;s talk.</h1>
+        <h1 className="h-page">Start with one job.</h1>
         <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 max-w-[440px]">
-          Tell us about the job that takes too much time, or the website that needs work. We aim to reply by
-          email within two business days.
+          Tell us about the office job that takes too much time, or the website that needs work. We aim to reply by email within two business days.
         </p>
         <p
           aria-live="polite"
@@ -98,6 +105,11 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
       <LeadForm
         action={FORM_ACTION}
         lead="contact"
+        // These two fields aren't on the page until custom AI is chosen, so a failed send puts them back here.
+        onDraft={(d) => {
+          if (d.industry) setTrade((now) => now || d.industry);
+          if (d.current_software) setSoftware((now) => now || d.current_software);
+        }}
         className="card-tile bg-white p-7 md:p-10 space-y-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)] lg:col-start-2 lg:row-start-1 lg:row-span-2"
       >
         <input type="hidden" name="_captcha" value="false" />
@@ -135,9 +147,9 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
               <option value="" disabled>
                 Choose one
               </option>
-              {GROUPS.map((g) => (
+              {groups.map((g) => (
                 <optgroup key={g} label={g}>
-                  {contactOptions
+                  {options
                     .filter((o) => o.group === g)
                     .map((o) => (
                       <option key={o.slug} value={o.label}>
@@ -222,7 +234,7 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
           </div>
         </div>
         <div>
-          <label htmlFor="message" className="field-label">Message</label>
+          <label htmlFor="message" className="field-label">{customAi ? "Which job would you hand over?" : "Message"}</label>
           <textarea
             id="message"
             name="message"
@@ -237,10 +249,39 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
             aria-describedby="message-help"
           />
           <p id="message-help" className="text-[13px] text-ink-2 mt-1.5 leading-[1.45]">
-            {picked?.slug === "custom-ai" && "Helpful to know: the job, how often it comes up and the software it touches. A few sentences is enough. "}
+            {picked?.slug === "custom-ai" && "Helpful to know: who does the job, how often, and what goes wrong. A few sentences is enough. "}
             Please leave out passwords, customer records and confidential documents.
           </p>
         </div>
+        {customAi && (
+          <fieldset className="grid gap-5 sm:grid-cols-2" data-testid="contractor-questions">
+            <legend className="sr-only">Optional details</legend>
+            <div>
+              <label htmlFor="trade" className="field-label">Your trade (optional)</label>
+              <select id="trade" name={trade ? "industry" : undefined} value={trade} onChange={(e) => setTrade(e.target.value)} className="field field-select">
+                <option value="">Choose one</option>
+                {TRADES.map((x) => (
+                  <option key={x}>{x}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="software" className="field-label">Software you use (optional)</label>
+              <input
+                type="text"
+                id="software"
+                name={software.trim() ? "current_software" : undefined}
+                value={software}
+                // The inbox separates fields with this character.
+                onChange={(e) => setSoftware(e.target.value.replaceAll("|", "/"))}
+                maxLength={200}
+                placeholder="Jobber, QuickBooks"
+                className="field"
+                autoComplete="off"
+              />
+            </div>
+          </fieldset>
+        )}
         {/* Only the tags the link carried; none at all without them. Last, so they're the last rows of the email. */}
         {ATTRIBUTION_KEYS.map((k) =>
           attribution[k] ? <input key={k} type="hidden" name={k} value={attribution[k]} data-testid="attribution-field" /> : null,
@@ -269,7 +310,7 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
             <h2 className="text-[17px] font-semibold">What happens next</h2>
             <ol className="mt-3 list-decimal pl-5 space-y-2 text-[17px] leading-[1.45] text-ink-2">
               <li>Noah, who founded CapitalSites and builds each project, reads your message. We aim to reply by email within two business days.</li>
-              <li>If AI could help, we arrange a free call of 20 to 30 minutes.</li>
+              <li>If automation could help, we arrange a free call of 20 to 30 minutes.</li>
               <li>You get a plain recommendation. If it&apos;s a fit, a written scope and quote follow, and nothing starts until you agree.</li>
             </ol>
           </div>

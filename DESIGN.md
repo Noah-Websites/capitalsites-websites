@@ -239,7 +239,18 @@ components:
 
 # Design System: CapitalSites
 
-## AI-first system (December 2026): read this first
+## Contractor site (December 23, 2026): read this first
+
+The system below is unchanged. What changed is the subject.
+
+- **Audience:** contractor owners. Words, examples and pictures come from their office: job sheets, supplier bills, service notes.
+- **Picture:** one real-looking photograph on the home page (`JobSheets`): paper job sheets in daylight, one held by a red clip. Red marks the one thing that needs a person. No red tags, pipes, valves or gauges: in Ontario a red tag means condemned gas equipment.
+- **Pictures elsewhere:** none by default. The red stage and the type carry the other pages.
+- **Rows with a decision** (HVAC page, What we can automate): what happens, what could be prepared, who decides. Keep the three together.
+- **Numbers:** the only large number is the visitor's own (`OfficeCost`), always with the line that it isn't a saving.
+- `ProductRows`, `StatusBadge`, `IndustryPage` and the product pages are gone.
+
+## AI-first system (December 2026)
 
 This section replaces the older rules below wherever they disagree. The older text still describes the parts that were kept: offer cards, price tables, badges, fields, device frames, the `/demo` console and the concept sites.
 
@@ -249,9 +260,8 @@ This section replaces the older rules below wherever they disagree. The older te
 - **The stage** (`Stage`, `WorkRun`): one solid red, full-width section per page holding a white desk with three columns: what came in, what it picks out, and the result with its two decisions. Source words are underlined in red and fill red when their finding is chosen. Every stage carries the "Illustration" or "Working demonstration" note.
 - **Alignment:** everything starts at the left edge of one 1168px container (`.wrap`, 24px gutters). Only product shots on the older web pages stay centred.
 - **Type:** Poppins 700 for headings: `.h-hero` (42 to 92px, home only), `.h-page` (38 to 68px), `.h-sec` (30 to 48px), `.go-title` (22 to 32px). Inter for the rest: `.lead` (18 to 22px), 21px titles, 19px and 17px body, 15px notes, 14px small labels, 13px minimum.
-- **Lists over cards:** hairline rows (`GoRows`, `ProductRows`) for anything that leads somewhere. Cards are for the three divisions, offers and forms.
+- **Lists over cards:** hairline rows (`GoRows`) for anything that leads somewhere. Cards are for the three divisions, offers and forms.
 - **Corners:** 10px for the desk and division panels, 6px for choices inside it, full pills for buttons and status labels. Older offer cards keep 28px.
-- **Status labels** (`StatusBadge`): outlined for anything unreleased, solid ink only for Available. They come from the product registry and are never typed by hand.
 - **Motion:** one moment, the result line revealing after a decision. Hover changes are colour and a 4px arrow shift. All of it stops with reduced motion.
 - **Retired:** the red nav and hero, `.tile-hero`, `.tile-glow`, the hero link pill and the Steps cards. The project steps are now the `Journey` list.
 - **Avoid:** eyebrow labels, gradients, glowing AI imagery, robots, icon grids, numbered headings that aren't a sequence, and claims in badges.

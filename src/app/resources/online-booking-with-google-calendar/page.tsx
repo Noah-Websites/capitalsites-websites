@@ -1,7 +1,7 @@
 import { Guide, H, H3, Ol, Out, P, Ul } from "@/components/Guide";
 import { ChevLink } from "@/components/ui";
 import { contactHref, getOffer } from "@/data/offers";
-import { guidePages, servicePages, solutionPages } from "@/data/pages";
+import { guidePages, servicePages, contractorGuides } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const page = guidePages.booking;
@@ -17,7 +17,7 @@ export default function BookingGuide() {
       page={page}
       description={description}
       lead="Google Calendar can show customers your free times and let them book one. Here's how to set it up so it works for visits, not only video calls."
-      related={[servicePages.booking, guidePages.enquiries, solutionPages.automotive, solutionPages.contractors]}
+      related={[servicePages.booking, guidePages.enquiries, guidePages.quotes, contractorGuides.software]}
       closing={{
         title: "Prefer to have it done?",
         text: "We set up booking in your own Google account, with your hours, travel time and notice period.",

@@ -1,5 +1,5 @@
 import { Guide, H, H3, Message, P, Ul } from "@/components/Guide";
-import { assessmentPage, calculatorPages, guidePages, solutionPages } from "@/data/pages";
+import { assessmentPage, calculatorPages, guidePages, contractorGuides } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const page = guidePages.quotes;
@@ -13,7 +13,7 @@ export default function QuotesGuide() {
       page={page}
       description={description}
       lead="Silence usually means busy, not no. Three short messages are enough to find out, and none of them has to feel pushy."
-      related={[guidePages.enquiries, solutionPages.contractors, calculatorPages.missed, calculatorPages.admin]}
+      related={[guidePages.enquiries, contractorGuides.hvac, calculatorPages.missed, calculatorPages.admin]}
       closing={{
         title: "What else is slipping?",
         text: "Nine questions about your website, enquiries and admin. Up to three suggestions on the spot.",

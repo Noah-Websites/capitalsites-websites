@@ -1,174 +1,131 @@
 import Link from "next/link";
-import { Arrow, CONSULT, ConsultClosing, GoRows, Journey, ProductRows, Safeguards, Section, Stage } from "@/components/ai";
+import { Arrow, CONSULT, ConsultClosing, GoRows, Journey, Safeguards, Section, Stage } from "@/components/ai";
+import OfficeCost from "@/components/OfficeCost";
+import JobSheets from "@/components/JobSheets";
 import { ChevLink, Pill } from "@/components/ui";
-import { AvailabilityBadge } from "@/components/offers";
-import { capabilities } from "@/data/custom-ai";
-import { firstYearNote, getOffer, priceFigure, priceNote } from "@/data/offers";
-import { customAiHub, howWeWork, industryEntries, productsHub, servicePages, webHub } from "@/data/pages";
-import { catalogueStatus, products } from "@/data/products";
+import { workflows } from "@/data/custom-ai";
+import { calculatorPages, contractorGuides, customAiHub, howWeWork, hvacPage, softwarePage } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Custom AI and Automation for Business | CapitalSites",
+  title: "AI Automation for Contractors | CapitalSites",
   description:
-    "Custom AI, workflow automation and software integration for Canadian businesses. We take on the repetitive work, and a person approves what matters.",
+    "Custom automation for HVAC, plumbing and electrical companies: service notes, supplier bills and job details, with your team approving the result.",
   path: "/",
 });
 
-/** Outcomes in the owner's words, each leading to the page that deals with it. */
-const outcomes = [
-  { title: "Catch the enquiries you're missing", text: "Requests that arrive at night, on weekends or while you're with a customer.", href: "/custom-ai/capture-every-enquiry" },
-  { title: "Follow up every lead", text: "The right one first, with a reply ready for you to approve.", href: "/custom-ai/capture-every-enquiry" },
-  { title: "Cut the administrative work", text: "Notes, proposals and routine messages prepared for you.", href: "/custom-ai/reduce-admin-work" },
-  { title: "Stop typing things twice", text: "Invoices and forms read, checked and ready to enter.", href: "/custom-ai/reduce-admin-work" },
-  { title: "Get your software working together", text: "Information entered once and passed to the tools that need it.", href: "/custom-ai/connect-your-software" },
+/** How this differs from buying software. In the order an owner should consider them. */
+const choices = [
+  { title: "First, the software you have", text: "Booking, reminders, quotes and invoices are probably in it already. If a setting solves your problem, we'll tell you, and you won't need us." },
+  { title: "Then, the gap it leaves", text: "Every office has a job that no program does the way you do it. That job is what we'd build for, and nothing more." },
+  { title: "And always, a person", text: "The system prepares and compares. Someone you name decides. You try it on test examples before it sees a real customer." },
 ];
-
-const webOffers = [getOffer("fix"), getOffer("plan")];
 
 export default function Home() {
   return (
     <>
       <section className="bg-white">
-        <div className="wrap pt-12 md:pt-20 pb-14 md:pb-20">
-          <h1 className="h-hero max-w-[1060px]">
-            <span className="block">Less time on admin. </span>
-            <span className="block">You still decide.</span>
-          </h1>
-          <div className="mt-8 md:mt-10 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="wrap pt-12 md:pt-20 pb-12 md:pb-16">
+          <h1 className="h-hero max-w-[1080px] text-[clamp(2.5rem,6.6vw,5.25rem)]!">AI automation for contractors, one office job at a time.</h1>
+          <div className="mt-8 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <p className="lead max-w-[640px]">
-              CapitalSites builds custom AI and automation for Canadian businesses. It takes on the repetitive work, connects
-              to software you already use and stops for your approval where it counts.
+              Rewriting service notes. Checking supplier bills. Typing the same address twice. CapitalSites builds custom
+              automation for HVAC, plumbing and electrical companies that does the repetitive part and leaves the decision to you.
             </p>
             <div className="flex flex-wrap gap-3">
               <Pill href={CONSULT.href}>{CONSULT.label}</Pill>
-              <Pill href={customAiHub.path} variant="ghost">
-                See what we build
+              <Pill href={hvacPage.path} variant="ghost">
+                See it for HVAC
               </Pill>
             </div>
           </div>
         </div>
+        <JobSheets />
       </section>
 
-      <Stage title="See how the work gets done." show={["ai-lead-manager", "ai-document-processor", "ai-administrative-assistant"]} />
-
-      <Section id="outcomes" title="What would you hand over first?" lead="Start with the job that costs you the most time. The technology comes second.">
-        <GoRows items={outcomes} />
-      </Section>
-
-      {/* Three divisions. The sizes follow the business: Custom AI is the main one. */}
-      <section className="bg-snow" aria-labelledby="divisions">
-        <div className="wrap py-20 md:py-28">
-          <h2 id="divisions" className="h-sec max-w-[820px]">
-            Built for you, or built to be shared.
-          </h2>
-          <div className="mt-10 md:mt-14 grid gap-4 lg:grid-cols-[1.7fr_1fr] lg:grid-rows-2">
-            <div className="bg-night text-white on-dark rounded-[10px] p-7 md:p-12 lg:row-span-2 flex flex-col">
-              <h3 className="h-sec">CapitalSites Custom AI Solutions</h3>
-              <p className="lead mt-4 max-w-[560px]">
-                One system for one job in your business, scoped and quoted in writing before we build anything.
-              </p>
-              <ul className="mt-10 mb-10 grid gap-x-10 sm:grid-cols-2">
-                {capabilities.map((c) => (
-                  <li key={c.id} className="border-t border-white/25">
-                    <Link href={`${customAiHub.path}#${c.id}`} className="flex items-center justify-between gap-4 min-h-[60px] py-3 text-[17px] font-medium underline-offset-4 hover:underline">
-                      {c.name}
-                      <Arrow className="w-5 h-5 flex-none" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto">
-                <Pill href={CONSULT.href} variant="white">
-                  {CONSULT.label}
-                </Pill>
-              </div>
-            </div>
-            <div className="bg-white rounded-[10px] p-7 md:p-9 flex flex-col">
-              <h3 className="text-[26px] font-[family-name:var(--font-display)] font-semibold tracking-[-0.02em] leading-[1.15]">CapitalSites AI Products</h3>
-              <p className="mt-3 mb-6 text-[17px] leading-[1.5] text-ink-2">
-                Eight products for common jobs, each with its current status shown.
-              </p>
-              <p className="mt-auto">
-                <ChevLink href={productsHub.path}>See all eight products</ChevLink>
-              </p>
-            </div>
-            <div className="bg-white rounded-[10px] p-7 md:p-9 flex flex-col">
-              <h3 className="text-[26px] font-[family-name:var(--font-display)] font-semibold tracking-[-0.02em] leading-[1.15]">CapitalSites Web Solutions</h3>
-              <p className="mt-3 mb-6 text-[17px] leading-[1.5] text-ink-2">
-                Website repair, new websites and online booking, at published prices.
-              </p>
-              <p className="mt-auto">
-                <ChevLink href={webHub.path}>See web services</ChevLink>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Section id="journey" title="From first call to daily use." lead="You see the scope, the price and the test results before anything goes live.">
-        <Journey />
-        <p className="mt-12">
-          <ChevLink href={howWeWork.path}>Read how a project works</ChevLink>
-        </p>
-      </Section>
-
-      <Section id="control" tone="black" title="You stay in control of it." lead="AI makes mistakes. We design for that, on every project.">
-        <Safeguards />
-      </Section>
-
-      <Section id="products" title="AI products, and where each one stands." lead={catalogueStatus()}>
-        <ProductRows items={products} />
-      </Section>
-
-      <section className="bg-snow" aria-labelledby="industries">
-        <div className="wrap py-20 md:py-28 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-          <div>
-            <h2 id="industries" className="h-sec">Work on site? Run the office from there.</h2>
-            <p className="lead mt-4">
-              Contractors and home-service companies lose hours to quotes, follow-ups and supplier invoices. Here&apos;s
-              where we think AI could help, and where it shouldn&apos;t decide.
-            </p>
-          </div>
-          <div>
-            <GoRows
-              items={[
-                { title: industryEntries[0].name, text: industryEntries[0].blurb, href: industryEntries[0].path },
-                { title: "Other industries", text: "Cleaning companies, auto shops and other service businesses.", href: "/solutions" },
-              ]}
-            />
-          </div>
-        </div>
-      </section>
-
-      <Section id="web" title="Need your website sorted first?" lead="We still fix, build and look after websites. These two are available now.">
-        <ul className="grid gap-x-12 md:grid-cols-2">
-          {webOffers.map((o) => (
-            <li key={o.slug} className="border-t border-line py-7">
-              <div className="flex flex-wrap items-center gap-3">
-                <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{o.name}</h3>
-                <AvailabilityBadge availability={o.availability} label={o.badge} />
-              </div>
-              <p className="mt-2 text-[17px] leading-[1.5] text-ink-2">{o.summary}</p>
-              <p className="mt-3 text-[17px] leading-[1.5]">
-                <strong className="font-semibold tabular">{priceFigure(o)} CAD</strong> {priceNote(o)}
-                {o.slug === "plan" && ` (${firstYearNote()})`}.
-              </p>
-              <p className="mt-4">
-                <ChevLink href={o.slug === "fix" ? servicePages.repair.path : servicePages.websites.path}>
-                  {o.slug === "fix" ? "How the Website Fix works" : "How the Website Plan works"}
-                </ChevLink>
-              </p>
+      <Section id="jobs" title="Does this happen in your office?" lead="Six jobs we could take on for a contractor. Start with the one that annoys you most.">
+        <ul className="border-b border-line">
+          {workflows.map((w) => (
+            <li key={w.id}>
+              <Link href={`${customAiHub.path}#${w.id}`} className="go md:grid-cols-[1.25fr_1fr_auto]! md:gap-x-12!">
+                <h3 className="go-title text-[1.375rem]! md:text-[1.625rem]!">{w.question}</h3>
+                <p className="col-start-1 md:col-start-auto text-[17px] leading-[1.45] text-ink-2">{w.name}</p>
+                <span className="row-start-1 col-start-2 md:row-start-auto md:col-start-auto">
+                  <Arrow />
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
       </Section>
 
-      <ConsultClosing
-        title="Tell us about the job you'd hand over."
-        text="A few sentences is enough. We'll tell you whether AI makes sense for it, and what we'd build first."
-        secondary={{ href: "/custom-ai/how-we-work", label: "See how a project works" }}
-      />
+      <Stage title="See one job go through." lead="Made-up examples from a heating and cooling company. You make the last decision." show={["service-notes", "supplier-bill", "service-request"]} />
+
+      <Section id="different" title="We check your software before we build anything." lead="Generic AI tools come ready-made, and your office has to fit around them. We start with how your office works now.">
+        <ol className="grid gap-x-10 gap-y-10 md:grid-cols-3">
+          {choices.map((c) => (
+            <li key={c.title} className="border-t-2 border-ink pt-5">
+              <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{c.title}</h3>
+              <p className="mt-2 text-[17px] leading-[1.5] text-ink-2">{c.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+          <ChevLink href={softwarePage.path}>Working around your software</ChevLink>
+          <ChevLink href={contractorGuides.software.path}>What contractor software already does</ChevLink>
+        </p>
+      </Section>
+
+      <section className="bg-snow" aria-labelledby="worth">
+        <div className="wrap py-20 md:py-28 grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div>
+            <h2 id="worth" className="h-sec">What does the job cost you now?</h2>
+            <p className="lead mt-4 max-w-[520px]">
+              Repeated office work is easy to overlook because nobody sends a bill for it. Put a number on one job, then compare
+              any quote with it, ours included.
+            </p>
+            <p className="mt-6">
+              <ChevLink href={calculatorPages.admin.path}>Do the full sum, with a payback time</ChevLink>
+            </p>
+          </div>
+          <OfficeCost />
+        </div>
+      </section>
+
+      <Section id="journey" title="From a free call to daily use." lead="You see the scope, the price and the test results before anything goes live.">
+        <Journey />
+        <p className="mt-12">
+          <ChevLink href={howWeWork.path}>How a project works</ChevLink>
+        </p>
+      </Section>
+
+      <Section id="control" tone="black" title="Your team keeps the last word." lead="AI makes mistakes. We design for that on every project.">
+        <Safeguards />
+      </Section>
+
+      <section className="bg-white" aria-labelledby="start">
+        <div className="wrap py-20 md:py-28 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <h2 id="start" className="h-sec">New company, and honest about it.</h2>
+            <p className="lead mt-4">
+              I&apos;m Noah. I started CapitalSites and build each project myself. We have no contractor stories to show yet, so
+              we show you working test examples first, and you decide on what you see.
+            </p>
+            <p className="mt-6">
+              <ChevLink href="/about">About CapitalSites</ChevLink>
+            </p>
+          </div>
+          <GoRows
+            items={[
+              { title: "HVAC service and maintenance", text: "Where we're starting, from the first request to the warranty date.", href: hvacPage.path },
+              { title: "Plumbing and electrical", text: "Similar office work, with the same rules about who decides.", href: `${customAiHub.path}#trades` },
+              { title: "Not sure what to automate?", text: contractorGuides.hvac.blurb, href: contractorGuides.hvac.path },
+            ]}
+          />
+        </div>
+      </section>
+
+      <ConsultClosing title="Which job would you hand over?" text="Tell us in a few sentences. The first call is free, takes 20 to 30 minutes and doesn't commit you to anything." secondary={{ href: "/faq", label: "Read the questions" }} />
     </>
   );
 }

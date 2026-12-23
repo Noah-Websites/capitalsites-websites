@@ -9,9 +9,9 @@ import { pageMeta, SITE_URL } from "@/lib/seo";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-poppins" });
 
-const SITE_TITLE = "Custom AI and Automation for Business | CapitalSites";
+const SITE_TITLE = "AI Automation for Contractors | CapitalSites";
 const SITE_DESCRIPTION =
-  "Custom AI, workflow automation and software integration for Canadian businesses. We take on the repetitive work, and a person approves what matters.";
+  "Custom automation for HVAC, plumbing and electrical companies: service notes, supplier bills and job details, with your team approving the result.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,12 +30,11 @@ const ORG_SCHEMA = {
       logo: `${SITE_URL}/logo-full.png`,
       email: "capitalsitesottawa@gmail.com",
       description:
-        "Canadian AI technology and automation company: custom AI, workflow automation, software integration and web services for businesses in Ottawa, London, Ontario and remotely across Canada.",
+        "Canadian company that builds custom AI automation for contractors, starting with HVAC service and maintenance companies. Works remotely with contractors in Ontario and across Canada.",
       slogan: "Better systems. Better business.",
-      knowsAbout: ["Custom AI agents", "Business workflow automation", "Software integration", "AI applications", "Website development"],
+      knowsAbout: ["HVAC office automation", "Contractor workflow automation", "Custom AI solutions", "Software integration", "Website development"],
       areaServed: [
-        { "@type": "City", name: "Ottawa", containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
-        { "@type": "City", name: "London", containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
+        { "@type": "AdministrativeArea", name: "Ontario" },
         { "@type": "Country", name: "Canada" },
       ],
       contactPoint: {

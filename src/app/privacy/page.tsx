@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { contactOptions } from "@/data/offers";
+import { listedOptions } from "@/data/offers";
 import { pageMeta } from "@/lib/seo";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
 
@@ -11,7 +11,7 @@ export const metadata = pageMeta({
   path: "/privacy",
 });
 
-const enquiryTypes = contactOptions.map((o) => o.display ?? o.label);
+const enquiryTypes = listedOptions.map((o) => o.display ?? o.label);
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
           <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 leading-[1.45]">
             What happens to the information you send through this website. It describes how the site works today.
           </p>
-          <p className="text-[14px] text-ink-2 mt-4">Last updated 22 December 2026.</p>
+          <p className="text-[14px] text-ink-2 mt-4">Last updated 23 December 2026.</p>
         </div>
       </section>
       <section className="bg-white px-6 pb-24 md:pb-32">
@@ -39,7 +39,8 @@ export default function PrivacyPage() {
           <Block title="What the forms collect">
             <p>
               What you type in. The contact form asks for your name, business name, email, current website (optional), a
-              message and the service you&apos;re asking about. Please don&apos;t put passwords, customer records or confidential
+              message and the service you&apos;re asking about. For a custom AI consultation it also asks, if you want to say, for
+              your trade and the software you use. Please don&apos;t put passwords, customer records or confidential
               documents in any of our forms. The audit form asks for your name, email and website
               address. The{" "}
               <Link href="/assessment" className="text-ink underline underline-offset-3 hover:text-red">
@@ -135,8 +136,9 @@ export default function PrivacyPage() {
           </Block>
           <Block title="The AI examples">
             <p>
-              The examples on our custom AI and product pages are fixed text about fictional businesses. They run in your
-              browser: no AI service is called, and nothing is sent or saved.
+              The examples on our contractor pages are fixed text about fictional businesses. They run in your
+              browser: no AI service is called, and nothing is sent or saved. The office cost sum on the home page works the
+              same way.
             </p>
           </Block>
           <Block title="Booking a call">

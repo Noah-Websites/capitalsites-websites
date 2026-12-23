@@ -2,7 +2,7 @@ import { AvailabilityBadge } from "@/components/offers";
 import { CheckList, Closing, DarkHero, Faq, Related, SectionTitle, ServiceSchema } from "@/components/marketing";
 import { ChevLink, Pill } from "@/components/ui";
 import { contactHref, getOffer, paymentOf, priceFigure, priceNote } from "@/data/offers";
-import { guidePages, servicePages, solutionPages, webHub } from "@/data/pages";
+import { guidePages, servicePages, webHub } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const booking = getOffer("booking");
@@ -102,7 +102,7 @@ export default function OnlineBookingPage() {
       </section>
 
       <Faq items={faqs} />
-      <Related pages={[guidePages.booking, guidePages.enquiries, solutionPages.contractors, solutionPages.automotive]} />
+      <Related pages={[guidePages.booking, guidePages.enquiries, guidePages.quotes, servicePages.websites]} />
       <Closing
         title="How do customers book today?"
         text="Tell us which calendar you use and what kind of visits you take. We'll say whether this fits."

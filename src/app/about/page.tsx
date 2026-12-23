@@ -1,20 +1,20 @@
 import { CONSULT, ConsultClosing, PageHero, Section } from "@/components/ai";
 import { ChevLink, Pill } from "@/components/ui";
-import { aboutPage, customAiHub, howWeWork, productsHub, webHub } from "@/data/pages";
+import { aboutPage, customAiHub, howWeWork, hvacPage, webHub } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "About CapitalSites | Canadian AI and Automation Company",
+  title: "About CapitalSites | Automation for Contractors, Canada",
   description:
-    "CapitalSites is a Canadian AI technology and automation company founded by Noah. Custom AI, AI products in development, and web services, Canada-wide.",
+    "CapitalSites is a new Canadian company founded by Noah. It builds custom automation for contractors, starting with HVAC service and maintenance.",
   path: "/about",
 });
 
 const principles = [
+  { title: "The problem comes first", text: "We ask how the job is done today before we talk about technology. If you don't need us, we say so." },
   { title: "Written scope first", text: "Nothing starts until we've agreed in writing what the work includes and what it costs." },
-  { title: "Accounts you own", text: "AI and operations systems are set up in your accounts, such as your Google account or your job software. For websites, your agreement says when the site becomes yours." },
+  { title: "Accounts you own", text: "Systems are set up in your accounts. For websites, your agreement says when the site becomes yours." },
   { title: "No handoffs", text: "The person you speak to is the person who builds it." },
-  { title: "Honest status", text: "If something is still in development, we say so. We don't take payment for a service that isn't ready." },
 ];
 
 export default function AboutPage() {
@@ -22,22 +22,22 @@ export default function AboutPage() {
     <>
       <PageHero
         trail={[aboutPage]}
-        title="Useful AI, built carefully, for Canadian businesses."
-        lead="CapitalSites is a Canadian AI technology and automation company. We take on the repetitive work between a customer's first message and a finished job."
+        title="We build for the office behind the truck."
+        lead="CapitalSites is a new Canadian company that builds custom automation for contractors. HVAC service and maintenance companies are where we're starting."
       >
         <Pill href={CONSULT.href}>{CONSULT.label}</Pill>
-        <ChevLink href={customAiHub.path}>See what we build</ChevLink>
+        <ChevLink href={customAiHub.path}>What we can automate</ChevLink>
       </PageHero>
 
       <Section id="noah" tone="snow" title="Hi, I'm Noah.">
         <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2 text-[19px] leading-[1.55]">
           <p>
-            I&apos;m a Canadian developer, and I founded CapitalSites to help businesses with the digital side of the work:
-            the enquiries, the estimates that follow, the paperwork and the tools in between.
+            I&apos;m a Canadian developer, and I founded CapitalSites. I plan and build every project myself, so you explain your
+            office once, to the person doing the work.
           </p>
           <p className="text-ink-2">
-            CapitalSites began with websites. Our focus now is custom AI and automation, because that&apos;s where the
-            repetitive work is. I plan and build every project myself, and we still fix, build and look after websites.
+            CapitalSites began with websites and now builds automation for contractors. The trade knowledge is yours, not mine. So
+            expect questions about how your office really works, and expect your own people to make every technical decision.
           </p>
         </div>
       </Section>
@@ -52,43 +52,40 @@ export default function AboutPage() {
           ))}
         </ul>
         <p className="mt-10">
-          <ChevLink href={howWeWork.path}>How a custom AI project works</ChevLink>
+          <ChevLink href={howWeWork.path}>How a project works</ChevLink>
         </p>
       </Section>
 
-      <Section id="today" tone="black" title="Where we are today." lead="We're a new company, and we'd rather tell you that than dress it up.">
+      <Section id="today" tone="black" title="Where we are today." lead="We'd rather tell you now than have you find out later.">
         <ul className="grid gap-x-12 md:grid-cols-3">
           {[
-            { t: "Custom AI", d: "Open for consultations. Each project is scoped and quoted on its own.", href: customAiHub.path, l: "Custom AI Solutions" },
-            { t: "AI products", d: "Eight in the catalogue. Each page shows its current status.", href: productsHub.path, l: "Product status" },
-            { t: "Web services", d: "Website repairs and websites are available now, at published prices.", href: webHub.path, l: "Web Solutions" },
+            { t: "No contractor customers yet", d: "So there are no testimonials or case studies here. We'll show client work once clients give permission." },
+            { t: "No product for sale", d: "We have AI prototypes that we test ourselves. None is certified or for sale. What we offer is custom work." },
+            { t: "No tested connections yet", d: "We aren't partners of any software company, and we check what's possible before we quote." },
           ].map((x) => (
             <li key={x.t} className="border-t border-white/25 py-6">
               <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{x.t}</h3>
-              <p className="mt-2 mb-4 text-[17px] leading-[1.5] text-night-muted">{x.d}</p>
-              <ChevLink href={x.href}>{x.l}</ChevLink>
+              <p className="mt-2 text-[17px] leading-[1.5] text-night-muted">{x.d}</p>
             </li>
           ))}
         </ul>
         <p className="mt-10 max-w-[760px] text-[17px] leading-[1.55] text-night-muted">
-          We have no customer stories to show yet. The examples, the operations demo and the concept websites on this site are
-          fictional, and they&apos;re labelled that way. We&apos;ll show client work once clients give permission.
+          The examples, the operations demo and the concept websites on this site are fictional, and they&apos;re labelled that way.
         </p>
       </Section>
 
-      <Section id="ai-use" title="Which of our services use AI?">
+      <Section id="more" title="We still look after websites.">
         <p className="max-w-[760px] text-[19px] leading-[1.55]">
-          Custom AI projects and the AI products do. The products are still being built. In a custom project, we agree in
-          writing what the AI may read and who approves its work, and no customer information goes to an AI service without
-          your authorization.
+          Website repairs and websites are still available at published prices, and everything we&apos;ve already quoted stands. They
+          don&apos;t use AI.
         </p>
-        <p className="mt-5 max-w-[760px] text-[17px] leading-[1.55] text-ink-2">
-          Estimate Request Setup, Quote Follow-up, Online Booking, Digital Care and the connections we set up between your
-          tools don&apos;t use AI.
+        <p className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+          <ChevLink href={webHub.path}>Website services</ChevLink>
+          <ChevLink href={hvacPage.path}>HVAC automation</ChevLink>
         </p>
       </Section>
 
-      <ConsultClosing title="Start with a conversation." text="Tell us what takes too much of your time. We'll tell you what we'd do about it." secondary={{ href: "/pricing", label: "See website pricing" }} />
+      <ConsultClosing title="Tell me about your office." text="Which job would you be happy never to do again? The first call is free." />
     </>
   );
 }

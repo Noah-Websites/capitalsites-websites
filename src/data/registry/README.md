@@ -23,6 +23,9 @@ npm run build && node scripts/check-registry.mjs
 The sync refuses an older revision, a changed file with the same revision, a missing or renamed product, and any
 release without the founder's recorded approval. It copies only known fields.
 
+**Where the site shows this.** Since the site serves contractors, products have no pages and aren't in the enquiry
+form's list. Old product links go to `/custom-ai`, and an old enquiry link still shows the product's status.
+
 **To open a pilot or a release,** the founder's entry in `release` needs `approved: true`, `approvedState` equal to the
 product's `lifecycle` (a pilot approval can't open a sale), `approvedOn`, and a `reference` that starts with `FD-`. At least
 one capability in `technical` must have an evidence reference such as `PD-20261221-name`.

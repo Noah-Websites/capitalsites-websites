@@ -44,7 +44,7 @@ export function Guide({
           <h1 className="display text-[40px] sm:text-[48px] md:text-[56px] mt-10">{page.name}</h1>
           <p className="subhead text-[19px] md:text-[24px] text-ink-2 mt-5">{lead}</p>
           <p className="text-[14px] text-ink-2 mt-5">
-            CapitalSites · Updated <time dateTime={page.updated}>{longDate(page.updated)}</time>
+            By CapitalSites. Updated <time dateTime={page.updated}>{longDate(page.updated)}</time>
           </p>
           <div className="mt-10 border-t border-line pt-2">{children}</div>
         </div>

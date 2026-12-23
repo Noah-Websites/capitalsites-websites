@@ -1,5 +1,5 @@
 /**
- * End-to-end check of the AI-first site in installed Chrome. Sends nothing: every request that leaves localhost is
+ * End-to-end check of the site, in installed Chrome unless BROWSER says otherwise. Sends nothing: every request that leaves localhost is
  * blocked, and the enquiry form's request is answered here. Usage (release-check.sh runs it for you):
  *   NODE_PATH=<toolkit>/node_modules node scripts/qa/ai-first-e2e.cjs http://localhost:3100 <screenshot folder>
  */
@@ -87,11 +87,11 @@ const ok = (v, m) => {
   const xml = await (await page.request.get(`${BASE}/sitemap.xml`)).text();
   const routes = [...xml.matchAll(/<loc>([^<]+)/g)].map((m) => new URL(m[1]).pathname).filter((p) => !p.startsWith("/demos/"));
 
-  if (routes.length < 35) throw new Error(`only ${routes.length} pages in the sitemap`);
+  if (routes.length < 28) throw new Error(`only ${routes.length} pages in the sitemap`);
 
-  await check(`${routes.length} pages load without script errors, overflow or accessibility violations at 375 and 1440`, async () => {
+  await check(`${routes.length} pages load without script errors, overflow or accessibility violations at 320, 375, 768 and 1440`, async () => {
     const bad = [];
-    for (const width of [375, 1440]) {
+    for (const width of [320, 375, 768, 1440]) {
       const p = await open(width);
       p.on("pageerror", (e) => bad.push(`${p.url()} ${e.message}`));
       for (const r of routes) {
@@ -108,42 +108,145 @@ const ok = (v, m) => {
   });
 
   await check("old addresses still work", async () => {
-    for (const [from, to] of [["/silentstack", "/services"], ["/silentstack/x", "/services"], ["/portfolio/ironhill", "/demos/ironhill/index.html"]]) {
-      await page.goto(BASE + from);
-      ok(new URL(page.url()).pathname === to, `${from} went to ${page.url()}`);
+    for (const [from, to] of [["/silentstack", "/services"], ["/silentstack/x", "/services"], ["/portfolio/ironhill", "/demos/ironhill/index.html"],
+      ["/products", "/custom-ai"], ["/products/ai-lead-manager", "/custom-ai"], ["/products/ai-workforce", "/custom-ai"], ["/custom-ai/reduce-admin-work", "/custom-ai"], ["/custom-ai/industries/contractors", "/hvac-automation"],
+      ["/custom-ai/capture-every-enquiry", "/resources/stop-missing-customer-enquiries"], ["/solutions", "/services"], ["/solutions/contractors", "/services"], ["/solutions/automotive", "/services"]]) {
+      const first = await page.request.get(`${BASE}${from}?utm_source=qa`, { maxRedirects: 0 });
+      ok(first.status() === 308, `${from} answered ${first.status()}`);
+      await page.goto(`${BASE}${from}?utm_source=qa`);
+      const now = new URL(page.url());
+      ok(now.pathname === to && now.searchParams.get("utm_source") === "qa", `${from} went to ${page.url()}`);
     }
   });
 
   await check("the example works by keyboard and sends nothing", async () => {
     await page.goto(BASE);
-    const approve = page.getByRole("button", { name: "Approve the reply" });
+    const approve = page.getByRole("button", { name: "Approve the draft" });
     await approve.focus();
     await page.keyboard.press("Enter");
     ok((await page.getByTestId("verdict").innerText()).startsWith("Approved"), "no result shown");
     ok(await page.evaluate(() => document.activeElement !== document.body), "focus was lost");
-    await page.getByRole("button", { name: "Supplier invoice" }).click();
-    ok(await page.getByRole("button", { name: "Approve without a PO" }).isVisible(), "example didn't switch");
+    await page.getByRole("button", { name: "Supplier bill" }).click();
+    ok(await page.getByRole("button", { name: "Accept the bill" }).isVisible(), "example didn't switch");
   });
 
-  await check("product page to enquiry keeps the product and the campaign tags", async () => {
-    await page.goto(`${BASE}/products/ai-lead-manager?utm_source=meta&utm_medium=paid&utm_campaign=qa`);
-    await page.getByRole("link", { name: "Register interest" }).first().click();
-    await page.waitForURL("**/contact?service=ai-lead-manager");
-    await page.fill("#name", "TEST - QA");
-    await page.fill("#business", "Test business");
-    await page.fill("#email", "test@example.com");
-    await page.fill("#message", "Held locally");
-    await page.getByRole("button", { name: "Send message" }).click();
-    await page.waitForFunction(() => document.title === "held");
-    const p = posts.at(-1);
-    ok(p.service === "ai-lead-manager" && p.package === "AI Lead Manager", JSON.stringify(p));
-    ok(p.utm_source === "meta" && p.utm_campaign === "qa", "campaign tags missing");
+  const sendState = (p) => p.evaluate(() => {
+    const b = document.querySelector("form[data-lead-form] button[type=submit]");
+    return { button: b.textContent, busy: b.getAttribute("aria-disabled"), disabled: b.disabled, focused: document.activeElement === b, status: document.querySelector("[data-testid=send-status]").textContent };
+  });
+  const ORDER = "_captcha,_subject,_template,_next,_honey,service,package,name,business_name,email,current_website,message";
+  const person = { "#name": "TEST - QA", "#business": "Test business", "#email": "test@example.com", "#message": "Held locally" };
+  const sendHeld = async (p) => {
+    sendMode = "held";
+    await p.locator("form[data-lead-form] button[type=submit]").click();
+    await p.waitForFunction(() => document.title === "held");
+    return posts.at(-1);
+  };
+
+  await check("from the HVAC page to an enquiry: trade, software and campaign tags arrive, in the agreed order", async () => {
+    const p = await open(1280);
+    await p.goto(`${BASE}/hvac-automation?utm_source=meta&utm_medium=social&utm_campaign=qa`);
+    await p.locator("main").getByRole("link", { name: "Request a free consultation" }).first().click();
+    await p.waitForURL("**/contact?service=custom-ai");
+    for (const [k, v] of Object.entries(person)) await p.fill(k, v);
+    await p.selectOption("#trade", "HVAC");
+    await p.fill("#software", "Jobber | QuickBooks");
+    const sent = await sendHeld(p);
+    ok(sent.service === "custom-ai" && sent.package === "Custom AI consultation" && sent.industry === "HVAC" && sent.current_software === "Jobber / QuickBooks", JSON.stringify(sent));
+    ok(sent.utm_source === "meta" && sent.utm_campaign === "qa", "campaign tags missing");
+    ok(lastKeys.join().startsWith(`${ORDER},industry,current_software,utm_source`), `fields: ${lastKeys}`);
+    await p.context().close();
+  });
+
+  await check("the contractor questions are optional, and never travel with another service", async () => {
+    const p = await open(1280);
+    await p.goto(`${BASE}/contact?service=custom-ai`);
+    for (const [k, v] of Object.entries(person)) await p.fill(k, v);
+    await p.fill("#software", "   ");
+    await sendHeld(p);
+    ok(lastKeys.join() === ORDER, `blank answers were sent: ${lastKeys}`);
+    await p.goto(`${BASE}/contact?service=custom-ai`);
+    await p.selectOption("#trade", "Plumbing");
+    await p.selectOption("#package", "Website Fix");
+    ok(!(await p.getByTestId("contractor-questions").count()), "still shown for a website fix");
+    for (const [k, v] of Object.entries(person)) await p.fill(k, v);
+    await sendHeld(p);
+    ok(lastKeys.join() === ORDER, `fields: ${lastKeys}`);
+    await p.context().close();
+  });
+
+  await check("the contractor answers survive a failed send", async () => {
+    const p = await open(375);
+    await p.goto(`${BASE}/contact?service=fix`);
+    await p.selectOption("#package", "Custom AI consultation");
+    for (const [k, v] of Object.entries(person)) await p.fill(k, v);
+    await p.selectOption("#trade", "Electrical");
+    await p.fill("#software", "Excel");
+    await failSend(p, () => p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit()));
+    await p.goto(`${BASE}/contact?service=fix`);
+    await p.waitForFunction(() => document.querySelector("#trade")?.value === "Electrical" && document.querySelector("#software").value === "Excel");
+    const sent = await sendHeld(p);
+    ok(sent.industry === "Electrical" && sent.current_software === "Excel" && sent.message === "Held locally", JSON.stringify(sent));
+    await p.context().close();
+  });
+
+  await check("Back and Forward: pages, the link's service and the kept text stay right", async () => {
+    const p = await open(1280);
+    await p.goto(`${BASE}/hvac-automation`);
+    await p.locator("main").getByRole("link", { name: "Request a free consultation" }).first().click();
+    await p.waitForURL("**/contact?service=custom-ai");
+    await p.waitForFunction(() => document.querySelector("#package").value === "Custom AI consultation");
+    await p.goBack();
+    await p.waitForURL("**/hvac-automation");
+    ok((await p.locator("h1").innerText()).includes("HVAC"), "Back showed another page");
+    await p.goForward();
+    await p.waitForURL("**/contact?service=custom-ai");
+    await p.waitForFunction(() => document.querySelector("#package")?.value === "Custom AI consultation");
+    for (const [k, v] of Object.entries(person)) await p.fill(k, v);
+    await p.selectOption("#trade", "HVAC");
+    await failSend(p, () => p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit()));
+    // Straight to another page, then Back and Forward over it.
+    await p.goto(`${BASE}/contact?service=custom-ai`);
+    await p.goto(`${BASE}/about`);
+    await p.goBack();
+    await p.waitForFunction(() => document.querySelector("#message")?.value === "Held locally" && document.querySelector("#trade")?.value === "HVAC");
+    ok((await sendState(p)).busy === null, "the button stayed locked");
+    await p.goForward();
+    await p.waitForURL("**/about");
+    await p.goBack();
+    await p.waitForFunction(() => document.querySelector("#message")?.value === "Held locally");
+    await p.context().close();
+  });
+
+  await check("no AI product is listed, and an old product link still works", async () => {
+    const p = await open(1280);
+    const listed = () => p.locator("#package option").allTextContents();
+    await p.goto(`${BASE}/contact`);
+    ok(!(await listed()).some((x) => /AI (Lead|Receptionist|Admin|Document|Sales|Business|Customer|Workforce)/.test(x)), (await listed()).join());
+    await p.goto(`${BASE}/contact?service=ai-lead-manager`);
+    await p.waitForFunction(() => document.querySelector("#package").value === "AI Lead Manager");
+    for (const [k, v] of Object.entries(person)) await p.fill(k, v);
+    const sent = await sendHeld(p);
+    ok(sent.service === "ai-lead-manager" && sent.package === "AI Lead Manager", JSON.stringify(sent));
+    ok(lastKeys.join() === ORDER, `fields: ${lastKeys}`);
+    await p.context().close();
+  });
+
+  await check("the office cost sum follows the visitor's numbers and handles bad ones", async () => {
+    await page.goto(BASE);
+    const cost = page.getByTestId("office-cost");
+    ok((await cost.innerText()) === "7,200", await cost.innerText());
+    await page.fill("#cost-hours", "2.5");
+    await page.fill("#cost-rate", "40");
+    ok((await cost.innerText()) === "4,800", await cost.innerText());
+    await page.fill("#cost-hours", "lots");
+    ok((await cost.innerText()) === "Enter two numbers" && (await page.locator("#cost-hours-error").isVisible()), "a word was accepted");
   });
 
   await check("the form keeps typed text, refuses blanks and offers no booking beside a product", async () => {
     await page.goto(`${BASE}/contact?service=fix`);
     await page.fill("#message", "Keep me");
-    await page.getByRole("banner").getByRole("link", { name: "Request a consultation" }).click();
+    await page.getByRole("banner").getByRole("link", { name: /^(Request a free consultation|Free call)$/ }).first().click();
     await page.waitForURL("**/contact?service=custom-ai");
     ok((await page.inputValue("#message")) === "Keep me", "typed text was lost");
     await page.fill("#name", "   ");
@@ -159,10 +262,6 @@ const ok = (v, m) => {
     { path: "/audit", button: "Request free audit", fill: { "#name": "TEST - QA", "#email": "test@example.com", "#website": "yourbusiness.ca" } },
     { path: "/assessment", button: "Request my assessment", fill: { "#name": "TEST - QA", "#business": "Test business", "#email": "test@example.com", "#message": "Held locally" } },
   ];
-  const sendState = (p) => p.evaluate(() => {
-    const b = document.querySelector("form[data-lead-form] button[type=submit]");
-    return { button: b.textContent, busy: b.getAttribute("aria-disabled"), disabled: b.disabled, focused: document.activeElement === b, status: document.querySelector("[data-testid=send-status]").textContent };
-  });
   // A service that never answers. Chrome can't be read while a page is waiting to leave, so the page holds and counts
   // the sends itself, after the form has decided. The real request is counted in the rapid-press check below.
   const holdSends = (p) => p.evaluate(() => {
@@ -396,8 +495,8 @@ const ok = (v, m) => {
     await page.context().close();
   });
 
-  await check("no product page offers a price, booking or payment", async () => {
-    for (const r of routes.filter((x) => /^\/products\/./.test(x))) {
+  await check("no contractor page offers a price, booking or payment", async () => {
+    for (const r of ["/", ...routes.filter((x) => /^\/(custom-ai|hvac-automation|faq|about)/.test(x))]) {
       await page.goto(BASE + r);
       const main = page.locator("main");
       ok(!/\$\d/.test(await main.innerText()), `${r} shows a price`);
@@ -416,8 +515,6 @@ const ok = (v, m) => {
     await preset("ai-workforce", "Custom AI consultation", "old AI Workforce link");
     await preset("booking", "Online Booking (setups from December 23)", "booking value changed");
     ok(!/December 23/.test(await page.locator("main").innerText()), "the old booking date is visible");
-    await page.goto(`${BASE}/products/ai-workforce`);
-    ok(!(await page.locator('main a[href^="/contact"]').count()), "AI Workforce invites an enquiry");
   });
 
   await check("the phone menu opens, closes with Escape and returns focus", async () => {
@@ -431,9 +528,9 @@ const ok = (v, m) => {
     await p.context().close();
   });
 
-  for (const [w, h, name] of [[1440, 900, "desktop"], [390, 844, "mobile"]]) {
+  for (const [w, h, name] of [[1440, 900, "desktop"], [820, 1180, "tablet"], [390, 844, "mobile"]]) {
     const p = await open(w, h, { reducedMotion: "reduce" });
-    for (const r of ["/", "/custom-ai", "/custom-ai/industries/contractors", "/products", "/products/ai-document-processor", "/services", "/pricing", "/about", "/contact?service=custom-ai"]) {
+    for (const r of ["/", "/hvac-automation", "/custom-ai", "/custom-ai/how-we-work", "/custom-ai/connect-your-software", "/faq", "/about", "/resources", "/resources/hvac-office-work-to-automate", "/resources/contractor-software-or-custom-automation", "/services", "/pricing", "/contact?service=custom-ai"]) {
       await p.goto(BASE + r);
       await p.screenshot({ path: `${SHOTS}/${name}-${r.replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "") || "home"}.png`, fullPage: true });
     }
