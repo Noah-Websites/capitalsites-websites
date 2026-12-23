@@ -1,6 +1,7 @@
 import AdminCostCalculator from "@/components/calculators/AdminCostCalculator";
 import CalculatorPage from "@/components/calculators/CalculatorPage";
-import { assessmentPage, calculatorPages, guidePages, servicePages } from "@/data/pages";
+import { CONSULT } from "@/components/ai";
+import { calculatorPages, guidePages, servicePages } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const page = calculatorPages.admin;
@@ -36,8 +37,8 @@ export default function AdminCostPage() {
       related={[calculatorPages.missed, guidePages.enquiries, guidePages.booking, servicePages.booking]}
       closing={{
         title: "Found a big number?",
-        text: "Answer nine questions to see which part is worth fixing first.",
-        primary: { href: assessmentPage.path, label: "Take the free assessment" },
+        text: "Tell us which job it is. On a free call we'll say whether automation could help, or whether software you already have could do it.",
+        primary: CONSULT,
       }}
     />
   );

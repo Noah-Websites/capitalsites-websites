@@ -1,6 +1,7 @@
 import CalculatorPage from "@/components/calculators/CalculatorPage";
 import MissedEnquiriesCalculator from "@/components/calculators/MissedEnquiriesCalculator";
-import { assessmentPage, calculatorPages, guidePages, servicePages } from "@/data/pages";
+import { CONSULT } from "@/components/ai";
+import { calculatorPages, guidePages, servicePages } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const page = calculatorPages.missed;
@@ -36,8 +37,8 @@ export default function MissedEnquiryPage() {
       related={[guidePages.enquiries, guidePages.form, calculatorPages.admin, servicePages.repair]}
       closing={{
         title: "Where do they get lost?",
-        text: "Answer nine questions and see up to three places to look first.",
-        primary: { href: assessmentPage.path, label: "Take the free assessment" },
+        text: "Tell us how requests reach you and what happens next. The first call is free.",
+        primary: CONSULT,
       }}
     />
   );

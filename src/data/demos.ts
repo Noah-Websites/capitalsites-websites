@@ -86,7 +86,7 @@ export const scenarios = {
       { f: "order", label: "Order", value: "PO-208, on your order list" },
       { f: "difference", label: "Doesn't match", value: "The order total was 348.04, so the bill is 42.94 higher" },
     ],
-    unsure: "It compares the two totals, not each line. A price change, tax or freight could explain the difference, so someone who knows the job decides.",
+    unsure: "A price change, tax or freight could explain the difference, so someone who knows the job decides.",
     output: {
       title: "Waiting for your decision",
       lines: ["Northgate Supply, bill 4471, order PO-208", "Order total 348.04, bill total 390.98", "Difference: 42.94"],

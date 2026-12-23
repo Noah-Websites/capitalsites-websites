@@ -27,7 +27,7 @@ export const workflows: Workflow[] = [
     question: "Does someone rewrite the technician's notes before the customer sees them?",
     could: "The typed notes become a draft summary in plain language. It uses only what the technician wrote, so it adds no diagnosis, price or safety statement.",
     person: "Someone in your office reads it, edits it and sends it.",
-    sheet: { title: "Draft summary", text: "Today we cleaned the burners and changed your filter. We recommend replacing the humidifier pad, which has scale on it.", waiting: "Read it before it goes out" },
+    sheet: { title: "Draft summary", text: "Today we cleaned the burners and changed your filter. We recommend replacing the humidifier pad, which has scale on it. The blower was louder than last year, and we'd like to check it again in spring.", waiting: "Read it before it goes out" },
     kind: "AI reads and drafts",
   },
   {
@@ -136,7 +136,7 @@ export const faq: { title: string; items: (QA & { id: string })[] }[] = [
     title: "Starting",
     items: [
       { id: "consultation", q: "What happens in the free consultation?", a: "It's a call of 20 to 30 minutes. You describe one office job, and we tell you whether automation fits, whether software you already have could do it, and what we'd build first. We aim to answer your enquiry within two business days." },
-      { id: "cost", q: "What does custom automation cost?", a: "It depends on the job, so we don't publish a price. After the consultation you get a written scope and a quote, including an estimate of running costs. Nothing starts until you agree." },
+      { id: "cost", q: "What does custom automation cost?", a: "It depends mostly on four things: how many programs are involved, how different one case is from the next, how much testing it needs, and what the AI service charges to run. One job in one inbox is at the small end. We don't publish a price because we'd be guessing. After the consultation you get a written scope and a quote, including an estimate of running costs. Nothing starts until you agree." },
       { id: "discovery", q: "Is there ever a cost before the project starts?", a: "Sometimes. A complex project may need paid technical discovery before we can quote it properly. If yours does, we explain why and agree on the price in writing first." },
       { id: "time", q: "How long does it take?", a: "You get a schedule with the scope, once we know what's involved. We'd rather build one small thing that works than plan a large one." },
       { id: "size", q: "Is my company too small for this?", a: "Maybe. If a job takes less than an hour a week, automation probably won't pay for itself, and we'll tell you. Our admin cost calculator helps you check before you call." },

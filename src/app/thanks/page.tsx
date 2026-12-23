@@ -1,5 +1,6 @@
 import ThanksMarker from "@/components/ThanksMarker";
 import { Pill, ChevLink } from "@/components/ui";
+import { howWeWork, resourcesHub } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -25,10 +26,10 @@ export default function ThanksPage() {
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Pill href="/">Back to home</Pill>
-          <Pill href="/pricing" variant="ghost">See pricing</Pill>
+          <Pill href={howWeWork.path} variant="ghost">How a project works</Pill>
         </div>
         <div className="mt-8">
-          <ChevLink href="/portfolio">Look at the concept work</ChevLink>
+          <ChevLink href={resourcesHub.path}>Free guides and calculators</ChevLink>
         </div>
       </div>
     </section>

@@ -5,13 +5,13 @@ import { adminCost, amount, dollars, missedEnquiries, parseNumber, paybackText, 
 import { QUESTIONS, findings, summaryText } from "../../src/lib/self-check.ts";
 
 test("parseNumber accepts the ways people type numbers", () => {
-  for (const [raw, v] of [["1,200", 1200], ["$45", 45], ["30 %", 30], [" 2.5 ", 2.5], [".5", 0.5], ["0", 0]])
+  for (const [raw, v] of [["1,200", 1200], ["$45", 45], ["30 %", 30], [" 2.5 ", 2.5], [".5", 0.5], ["0", 0], ["7,5", 7.5], ["$32,50", 32.5], ["1,234,567.5", 1234567.5], ["1 200", 1200]])
     assert.deepEqual(parseNumber(raw), { ok: true, value: v }, raw);
 });
 test("parseNumber rejects blanks, words, negatives and values over the limit", () => {
   assert.equal(parseNumber("").reason, "empty");
   assert.equal(parseNumber("   ").reason, "empty");
-  for (const bad of ["abc", "1.2.3", "12x", "1e5", "--1", "$", "%", "NaN", "Infinity"]) assert.equal(parseNumber(bad).reason, "invalid", bad);
+  for (const bad of ["abc", "1.2.3", "12x", "1e5", "--1", "$", "%", "NaN", "Infinity", "7,", "1,2,3", "12,34,567", "7,5.5", "1234,5678"]) assert.equal(parseNumber(bad).reason, "invalid", bad);
   assert.equal(parseNumber("-5").reason, "negative");
   assert.equal(parseNumber("-$5").reason, "negative");
   assert.equal(parseNumber("101", 100).reason, "too-big");

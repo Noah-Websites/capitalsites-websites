@@ -1,6 +1,7 @@
 import { Guide, H, H3, Message, Ol, P, Ul } from "@/components/Guide";
 import { ChevLink } from "@/components/ui";
-import { assessmentPage, calculatorPages, guidePages, servicePages } from "@/data/pages";
+import { CONSULT } from "@/components/ai";
+import { calculatorPages, guidePages, servicePages } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const page = guidePages.enquiries;
@@ -16,9 +17,9 @@ export default function EnquiriesGuide() {
       lead="You don't need new software to stop losing requests. You need one list, one reply and one time of day to look."
       related={[guidePages.quotes, guidePages.form, calculatorPages.missed, guidePages.booking]}
       closing={{
-        title: "Find the leak.",
-        text: "Nine questions about your website, enquiries and admin. Up to three suggestions on the spot.",
-        primary: { href: assessmentPage.path, label: "Take the free assessment" },
+        title: "Still typing every request twice?",
+        text: "If requests arrive by email and somebody retypes them, tell us how. The first call is free, and the answer may be a setting you already have.",
+        primary: CONSULT,
       }}
     >
       <H>Write down every door</H>

@@ -23,7 +23,7 @@ export default function WhatWeAutomatePage() {
         <ChevLink href="#example">See an example</ChevLink>
       </PageHero>
 
-      <Section id="jobs" tone="snow" title="The jobs, and what you'd get." lead="The sheets show made-up results. A red clip means a person still has to decide.">
+      <Section id="jobs" tone="snow" title="The jobs, and what you'd get." lead="The sheets show made-up results. The red line on each one says what a person still has to decide.">
         <ul className="border-b border-line">
           {workflows.map((w) => (
             <li key={w.id} id={w.id} className="border-t border-line py-12 md:py-16 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_420px] lg:items-center">

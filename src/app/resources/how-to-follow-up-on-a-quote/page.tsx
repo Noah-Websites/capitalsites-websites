@@ -1,5 +1,6 @@
 import { Guide, H, H3, Message, P, Ul } from "@/components/Guide";
-import { assessmentPage, calculatorPages, guidePages, contractorGuides } from "@/data/pages";
+import { CONSULT } from "@/components/ai";
+import { calculatorPages, guidePages, contractorGuides } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const page = guidePages.quotes;
@@ -15,9 +16,9 @@ export default function QuotesGuide() {
       lead="Silence usually means busy, not no. Three short messages are enough to find out, and none of them has to feel pushy."
       related={[guidePages.enquiries, contractorGuides.hvac, calculatorPages.missed, calculatorPages.admin]}
       closing={{
-        title: "What else is slipping?",
-        text: "Nine questions about your website, enquiries and admin. Up to three suggestions on the spot.",
-        primary: { href: assessmentPage.path, label: "Take the free assessment" },
+        title: "Who remembers what to quote?",
+        text: "If recommended work gets lost in technicians' notes, tell us how you track it today. The first call is free.",
+        primary: CONSULT,
       }}
     >
       <H>Make the quote easy to answer</H>

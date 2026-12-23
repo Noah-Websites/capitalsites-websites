@@ -1,4 +1,4 @@
-/** The HVAC page picture: notes beside a draft that a person has corrected. */
+/** Notes beside a draft that a person has corrected. Sits below the fold on the HVAC page. */
 export default function NotesPicture() {
   return (
     <figure>
@@ -10,7 +10,7 @@ export default function NotesPicture() {
           sizes="100vw"
           width={2880}
           height={1200}
-          fetchPriority="high"
+          loading="lazy"
           alt="A technician's typed notes beside a draft summary. A person has underlined the note that the blower is louder than last year, and added it to the draft in red pencil. At the bottom of the draft it says: check before sending."
           className="block w-full h-auto max-h-[760px] object-cover"
         />

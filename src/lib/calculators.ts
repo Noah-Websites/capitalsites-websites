@@ -14,11 +14,13 @@
 
 export type Parsed = { ok: true; value: number } | { ok: false; reason: "empty" | "invalid" | "negative" | "too-big" };
 
-/** Reads a typed number: thousands commas, a leading dollar sign and a trailing % all work. Blank, words, negatives and values over max don't. */
+/** Reads a typed number: thousands commas, a decimal comma (7,5), a leading dollar sign and a trailing % all work. Blank, words, negatives and values over max don't. */
 export function parseNumber(raw: string, max = Number.MAX_SAFE_INTEGER): Parsed {
   const t = raw.trim();
   if (!t) return { ok: false, reason: "empty" };
-  const cleaned = t.replace(/[\s,]/g, "").replace(/^(-?)\$/, (_m, sign: string) => sign).replace(/%$/, "");
+  let cleaned = t.replace(/\s/g, "").replace(/^(-?)\$/, (_m, sign: string) => sign).replace(/%$/, "");
+  if (/^-?\d{1,3}(,\d{3})+(\.\d*)?$/.test(cleaned)) cleaned = cleaned.replace(/,/g, "");
+  else if (/^-?\d*,\d{1,2}$/.test(cleaned)) cleaned = cleaned.replace(",", ".");
   if (!/^-?(\d+\.?\d*|\.\d+)$/.test(cleaned)) return { ok: false, reason: "invalid" };
   const value = Number(cleaned);
   if (!Number.isFinite(value)) return { ok: false, reason: "invalid" };

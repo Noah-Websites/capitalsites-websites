@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AvailabilityBadge } from "@/components/offers";
 import { Check, ChevLink, Pill } from "@/components/ui";
 import { availabilityInfo, contactHref, firstYearNote, getService, priceFigure, priceNote, type ServiceSlug } from "@/data/offers";
-import { assessmentPage, detailPath, type PageEntry } from "@/data/pages";
+import { assessmentPage, detailPath, howWeWork, type PageEntry } from "@/data/pages";
 import { SITE_URL } from "@/lib/seo";
 
 /** Shared sections for the service, industry and resource pages. Visual rules: DESIGN.md. */
@@ -175,7 +175,8 @@ export function Closing({
   title,
   text,
   primary,
-  secondary = { href: assessmentPage.path, label: "Take the free assessment" },
+  // Automation pages stay with automation. The assessment starts with questions about a website.
+  secondary = primary.href.includes("service=custom-ai") ? { href: howWeWork.path, label: "How it works" } : { href: assessmentPage.path, label: "Take the free assessment" },
 }: {
   title: string;
   text: string;
