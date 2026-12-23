@@ -45,9 +45,9 @@ export const workflows: Workflow[] = [
   },
   {
     id: "supplier-bills",
-    name: "Supplier bills checked against orders",
+    name: "Supplier bills compared with orders",
     question: "Does anyone compare a supplier's bill with what you ordered?",
-    could: "The bill total is compared with the order total, before tax and freight. A bill that's higher goes on a list with both numbers side by side.",
+    could: "The total on the bill is compared with the total on the order. A bill that's higher goes on a list with both numbers side by side. It doesn't check each line, and tax or freight can explain a difference.",
     person: "Someone who knows the job accepts it or asks the supplier. The system never pays anything.",
     kind: "Mostly fixed rules",
   },

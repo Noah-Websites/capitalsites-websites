@@ -7,7 +7,7 @@ import { contractorGuides, customAiHub, hvacPage, softwarePage } from "@/data/pa
 import { pageMeta } from "@/lib/seo";
 
 const description =
-  "Office automation for HVAC service and maintenance companies: draft visit summaries, quote lists, bill checks and warranty dates. Your team approves.";
+  "Office automation for HVAC service and maintenance companies: draft visit summaries, quote lists, bill totals and warranty dates. Your team approves.";
 export const metadata = pageMeta({ title: "AI Automation for HVAC Companies | CapitalSites", description, path: hvacPage.path });
 
 /** One job, in the order it happens. Wording agreed with Marketing, which quotes it: change it there too. */
@@ -15,7 +15,7 @@ const visit = [
   { when: "The request arrives", now: "Someone reads the email and types the details into a job.", could: "A draft job record. If a detail you always need is missing, a drafted question to go with it.", decides: "The office checks the record and sends the question." },
   { when: "The technician finishes", now: "Short notes, written in a cold driveway, need to make sense to a homeowner.", could: "A draft summary written by custom AI from the typed notes, using only what they say.", decides: "Someone reads it before the customer does." },
   { when: "A part should be replaced", now: "The recommendation sits in the notes until somebody remembers it.", could: "A list of recommended work, found in typed notes by custom AI.", decides: "You check the list against your notes and quotes." },
-  { when: "The supplier's bill comes in", now: "It gets paid if it looks about right.", could: "A flag when a bill total is higher than the order. Totals only, before tax and freight.", decides: "Someone who knows the job accepts it or asks." },
+  { when: "The supplier's bill comes in", now: "It gets paid if it looks about right.", could: "A flag when the total on a bill is higher than the total on the order. It doesn't check each line.", decides: "Someone who knows the job accepts it or asks." },
   { when: "Equipment is under warranty", now: "Registrations and claims wait for a quiet day.", could: "A list of installations to register, and a list of replaced parts with no claim.", decides: "Your team registers and files. The list doesn't file a claim or decide anything." },
   { when: "The next season gets closer", now: "Maintenance customers are in a list, and visits are in a calendar.", could: "A list of maintenance visits that are behind or not booked, from a spreadsheet. No AI needed, and some software already does it.", decides: "You choose who to contact, and when." },
 ];

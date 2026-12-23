@@ -29,7 +29,7 @@ export default function Home() {
           <h1 className="h-hero max-w-[1080px] text-[clamp(2.5rem,6vw,4.75rem)]!">AI automation for contractors, one office job at a time.</h1>
           <div className="mt-7 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <p className="lead max-w-[640px]">
-              Rewriting service notes. Checking supplier bills. Typing the same address twice. CapitalSites builds custom
+              Rewriting service notes. Comparing supplier bills with orders. Typing the same address twice. CapitalSites builds custom
               automation for HVAC, plumbing and electrical companies that does the repetitive part and leaves the decision to you.
             </p>
             <div className="flex flex-wrap gap-3">

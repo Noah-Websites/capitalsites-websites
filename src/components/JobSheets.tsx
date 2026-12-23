@@ -15,7 +15,7 @@ export default function JobSheets() {
           className="block w-full h-auto max-h-[760px] object-cover min-[701px]:aspect-[2.65] min-[701px]:object-[50%_40%]"
         />
       </picture>
-      <figcaption className="wrap pt-3 text-[14px] leading-[1.45] text-ink-2">Example with made-up details. Bill totals are compared with order totals, and anything unclear waits for a person.</figcaption>
+      <figcaption className="wrap pt-3 text-[14px] leading-[1.45] text-ink-2">Example with made-up details. It compares the total on the bill with the total on the order. It doesn&apos;t check each line, and a person decides what to pay.</figcaption>
     </figure>
   );
 }

@@ -1,4 +1,4 @@
-/** The HVAC page picture: notes beside a draft that leaves one of them out, which is why a person checks. */
+/** The HVAC page picture: notes beside a draft that a person has corrected. */
 export default function NotesPicture() {
   return (
     <figure>
@@ -11,12 +11,12 @@ export default function NotesPicture() {
           width={2880}
           height={1200}
           fetchPriority="high"
-          alt="A technician's typed notes beside a draft summary. The note that the blower is louder than last year is underlined in red, and someone has added it to the draft in red pencil. At the bottom of the draft it says: check before sending."
+          alt="A technician's typed notes beside a draft summary. A person has underlined the note that the blower is louder than last year, and added it to the draft in red pencil. At the bottom of the draft it says: check before sending."
           className="block w-full h-auto max-h-[760px] object-cover"
         />
       </picture>
       <figcaption className="wrap pt-3 text-[15px] leading-[1.45] text-ink-2">
-        Example with made-up details. The draft missed the louder blower. The person checking it added it.
+        Example with made-up details. The draft missed the louder blower, and the person checking it added it. Drafts can go wrong in other ways too, so someone reads every one.
       </figcaption>
     </figure>
   );
