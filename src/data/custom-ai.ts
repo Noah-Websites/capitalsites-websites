@@ -16,6 +16,8 @@ export type Workflow = {
   /** Says honestly whether the job needs AI at all. */
   kind: "AI reads and drafts" | "Fixed rules, no AI needed" | "Mostly fixed rules";
   scenario?: ScenarioId;
+  /** A made-up result, drawn as a sheet: what the office would get, and what still waits for a person. */
+  sheet: { title: string; text?: string; rows?: [string, string][]; waiting: string };
 };
 
 export const workflows: Workflow[] = [
@@ -25,6 +27,7 @@ export const workflows: Workflow[] = [
     question: "Does someone rewrite the technician's notes before the customer sees them?",
     could: "The typed notes become a draft summary in plain language. It uses only what the technician wrote, so it adds no diagnosis, price or safety statement.",
     person: "Someone in your office reads it, edits it and sends it.",
+    sheet: { title: "Draft summary", text: "Today we cleaned the burners and changed your filter. We recommend replacing the humidifier pad, which has scale on it.", waiting: "Read it before it goes out" },
     kind: "AI reads and drafts",
   },
   {
@@ -33,6 +36,7 @@ export const workflows: Workflow[] = [
     question: "When a technician notes that a part should be replaced, who makes sure it gets quoted?",
     could: "Recommended work found in typed notes goes on one list, with the technician's own words beside each item.",
     person: "You check the list against the notes and decide what to quote.",
+    sheet: { title: "To quote", rows: [["Tran, Tuesday", "Humidifier pad: “scaled up, should be replaced”"], ["Bouchard, Monday", "Thermostat: “screen hard to read, wants a new one”"]], waiting: "Decide what to quote" },
     kind: "AI reads and drafts",
   },
   {
@@ -41,6 +45,7 @@ export const workflows: Workflow[] = [
     question: "Do requests arrive as long emails that someone has to retype?",
     could: "The name, address, equipment and preferred times are picked out into a draft record. Anything missing becomes a question ready to send.",
     person: "The office checks the draft. Emergencies and safety concerns always go straight to a person.",
+    sheet: { title: "Draft job", rows: [["Customer", "Priya"], ["Job", "Heat pump, yearly maintenance"], ["When", "Weekdays after 3 p.m."], ["Address", "Email says 18 Alder Street, your list says 81"]], waiting: "Which address?" },
     kind: "AI reads and drafts",
   },
   {
@@ -49,6 +54,7 @@ export const workflows: Workflow[] = [
     question: "Does anyone compare a supplier's bill with what you ordered?",
     could: "The total on the bill is compared with the total on the order. A bill that's higher goes on a list with both numbers side by side. It doesn't check each line, and tax or freight can explain a difference.",
     person: "Someone who knows the job accepts it or asks the supplier. The system never pays anything.",
+    sheet: { title: "Bill 4471, order PO-208", rows: [["Order total", "348.04"], ["Bill total", "390.98"], ["Difference", "42.94"]], waiting: "Accept it or ask the supplier" },
     kind: "Mostly fixed rules",
   },
   {
@@ -57,6 +63,7 @@ export const workflows: Workflow[] = [
     question: "Could you say today which installations still need a warranty registration?",
     could: "Installation dates and the manufacturer's deadline are turned into one list, with missing serial numbers marked. A list of replaced parts with no claim could be built the same way.",
     person: "Your team registers the equipment and files the claims. The list doesn't decide anything.",
+    sheet: { title: "To register", rows: [["Okafor, furnace", "By January 11"], ["Installed", "November 12"], ["Serial number", "Missing"]], waiting: "Find the serial number" },
     kind: "Fixed rules, no AI needed",
   },
   {
@@ -65,6 +72,7 @@ export const workflows: Workflow[] = [
     question: "Before the season starts, do you know which maintenance customers have no visit booked?",
     could: "Your maintenance list is compared with your calendar, and the customers without a visit are listed.",
     person: "You decide who to contact and when. Some contractor software already does this, so we check yours first.",
+    sheet: { title: "No visit booked", rows: [["Bouchard", "Furnace, last visit November 2025"], ["Singh", "Heat pump, last visit October 2025"], ["Marsh", "Furnace, last visit December 2025"]], waiting: "Choose who to call" },
     kind: "Fixed rules, no AI needed",
   },
 ];
@@ -101,7 +109,7 @@ export const journey: { title: string; text: string; you: string }[] = [
 
 /** How control and data are handled. Every line is something we do on each project, not a certification. */
 export const safeguards: { title: string; text: string }[] = [
-  { title: "A person approves what matters", text: "Anything that reaches a customer, costs money or can't be undone waits for someone you name, unless you've approved that exact message in advance." },
+  { title: "A person approves what matters", text: "Anything that reaches a customer, costs money or can't be undone waits for someone you name." },
   { title: "Only the information the job needs", text: "We agree what the system may read before we build it, and leave the rest out." },
   { title: "Your accounts, your records", text: "Systems are set up in accounts you own. If we stop working together, you keep them." },
   { title: "Rules before AI", text: "Totals, dates and prices are worked out by fixed rules. AI is used for language, not arithmetic." },
@@ -146,7 +154,7 @@ export const faq: { title: string; items: (QA & { id: string })[] }[] = [
     title: "Control and mistakes",
     items: [
       { id: "wrong", q: "What if it gets something wrong?", a: "It will sometimes. That's why doubtful results go to a person, sums are done by fixed rules, and we agree before launch how accurate it has to be." },
-      { id: "sends", q: "Will it send messages to customers by itself?", a: "Only if you decide it should, and only for exact messages you've approved in advance. We start with drafts that a person sends." },
+      { id: "sends", q: "Will it send messages to customers by itself?", a: "No. It prepares drafts, and a person in your office reads and sends them." },
       { id: "data", q: "Is our information used to train someone's AI?", a: "That depends on the AI service and the plan you choose. We explain the terms of the one we recommend, in writing, before you decide." },
       { id: "phone", q: "Can it answer our phone?", a: "We don't offer phone or voice systems. Ask the company behind your contractor software whether it does." },
       { id: "technical", q: "Will it make technical or safety decisions?", a: "No. Diagnosis, gas, refrigerant and electrical decisions stay with your licensed people. A system can prepare the paperwork around them." },

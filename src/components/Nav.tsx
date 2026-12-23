@@ -20,7 +20,7 @@ const more = [
   { href: "/services", label: "Website services" },
   { href: "/contact", label: "Contact" },
 ];
-const consult = { href: "/contact?service=custom-ai", label: "Request a free consultation", short: "Free call" };
+const consult = { href: "/contact?service=custom-ai", label: "Request a free consultation", short: "Free consult" };
 /** The longest match wins, so "How it works" doesn't also light up its parent. */
 function isActive(pathname: string, href: string) {
   const under = (h: string) => pathname === h || pathname.startsWith(`${h}/`);

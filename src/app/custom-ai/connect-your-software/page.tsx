@@ -1,4 +1,5 @@
 import { CONSULT, ConsultClosing, PageHero, Questions, Section } from "@/components/ai";
+import Sheet, { SheetRows } from "@/components/Sheet";
 import { ChevLink, Pill } from "@/components/ui";
 import { answers } from "@/data/custom-ai";
 import { contractorGuides, softwarePage } from "@/data/pages";
@@ -31,6 +32,14 @@ export default function SoftwarePage() {
         trail={[softwarePage]}
         title="Keep the software you have."
         lead="Changing programs is expensive and hard on an office. We'd rather find the one job your software leaves behind, and build only for that."
+        aside={
+          <figure>
+            <Sheet title="One customer, two programs" waiting="Which one is right?">
+              <SheetRows rows={[["Job software", "18 Alder Street"], ["Accounting", "81 Alder Street"]]} />
+            </Sheet>
+            <figcaption className="mt-4 text-[15px] leading-[1.45] text-ink-2">Made-up example of the gap we look for.</figcaption>
+          </figure>
+        }
       >
         <Pill href={CONSULT.href}>{CONSULT.label}</Pill>
         <ChevLink href={contractorGuides.software.path}>What contractor software already does</ChevLink>

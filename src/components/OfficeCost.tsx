@@ -27,7 +27,7 @@ export default function OfficeCost() {
       </div>
       <p role="status" className="mt-8 border-t border-line pt-6">
         <span className="block font-[family-name:var(--font-display)] text-[40px] md:text-[56px] font-bold leading-[1.05] tracking-[-0.03em] tabular" data-testid="office-cost">
-          {year === null ? "Enter two numbers" : year.toLocaleString("en-CA")}
+          {year === null ? "Check the numbers above" : year.toLocaleString("en-CA")}
         </span>
         {year !== null && <span className="mt-1 block text-[17px] font-medium">dollars a year, over {WEEKS} working weeks</span>}
       </p>

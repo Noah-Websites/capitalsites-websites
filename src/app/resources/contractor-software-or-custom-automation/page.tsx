@@ -39,7 +39,7 @@ const features: { name: string; rows: [string, ReactNode][] }[] = [
     name: "Answering calls and messages with AI",
     rows: [
       ["Jobber", <><Out href="https://help.getjobber.com/en/articles/receptionistpowered-by-jobber-ai/">Receptionist</Out>, included in its top plan or as an add-on. Canada is covered.</>],
-      ["Housecall Pro", <>Chat on all plans and <Out href="https://www.housecallpro.com/features/ai-team/">call answering for a fee</Out>. Its page doesn&apos;t say whether that covers Canada.</>],
+      ["Housecall Pro", <>AI team members on all plans, and <Out href="https://www.housecallpro.com/features/ai-team/">call answering for a fee</Out>. Its page doesn&apos;t say whether that covers Canada.</>],
       ["ServiceTitan", <><Out href="https://www.servicetitan.com/features/pro">AI virtual agents</Out>. We couldn&apos;t confirm that they&apos;re sold in Canada.</>],
     ],
   },

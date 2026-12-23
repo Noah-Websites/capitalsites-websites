@@ -74,6 +74,10 @@ for (const file of walk(join(root, "src")).filter((f) => /\.(tsx?|jsx?|mjs)$/.te
 
 console.log(`Allowed amounts (from offers.ts): ${[...allowed].join(", ")}`);
 console.log(`Built pages checked: ${pagesChecked}; dollar amounts found: ${amountsSeen}`);
+if (!pagesChecked) {
+  console.error("FAIL: no built pages to check. Run the build first.");
+  process.exit(1);
+}
 if (problems.length) {
   console.error(`FAIL: ${problems.length} price(s) not from offers.ts`);
   for (const p of problems) console.error(`  ${p}`);

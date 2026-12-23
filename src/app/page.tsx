@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Arrow, CONSULT, ConsultClosing, GoRows, Journey, Safeguards, Section, Stage } from "@/components/ai";
+import { Arrow, CONSULT, ConsultClosing, GoRows, Section, Stage } from "@/components/ai";
 import OfficeCost from "@/components/OfficeCost";
 import JobSheets from "@/components/JobSheets";
+import { ScopeSheet } from "@/components/Sheet";
 import { ChevLink, Pill } from "@/components/ui";
 import { workflows } from "@/data/custom-ai";
 import { calculatorPages, contractorGuides, customAiHub, howWeWork, hvacPage, softwarePage } from "@/data/pages";
@@ -92,16 +93,21 @@ export default function Home() {
         </div>
       </section>
 
-      <Section id="journey" title="From a free call to daily use." lead="You see the scope, the price and the test results before anything goes live.">
-        <Journey />
-        <p className="mt-12">
-          <ChevLink href={howWeWork.path}>How a project works</ChevLink>
-        </p>
-      </Section>
-
-      <Section id="control" tone="black" title="Your team keeps the last word." lead="AI makes mistakes. We design for that on every project.">
-        <Safeguards short />
-      </Section>
+      <section className="bg-white" aria-labelledby="scope">
+        <div className="wrap pt-20 md:pt-28 grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div>
+            <h2 id="scope" className="h-sec">Read the rules before you agree to anything.</h2>
+            <p className="lead mt-4 max-w-[520px]">
+              AI makes mistakes, so the limits come first. If the free call shows a fit, you get a page like this one and a quote. Nothing
+              gets built until you say yes, and nothing goes live until you&apos;ve tested it.
+            </p>
+            <p className="mt-6">
+              <ChevLink href={howWeWork.path}>How a project works</ChevLink>
+            </p>
+          </div>
+          <ScopeSheet />
+        </div>
+      </section>
 
       <section className="bg-white" aria-labelledby="start">
         <div className="wrap py-20 md:py-28 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.1fr]">

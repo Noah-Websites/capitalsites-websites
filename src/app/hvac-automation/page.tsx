@@ -77,7 +77,8 @@ export default function HvacPage() {
         <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2 text-[19px] leading-[1.55]">
           <p>
             Reminders, follow-ups, maintenance plans and even answering calls are now part of the bigger contractor programs,
-            sometimes on a higher plan, according to their own pages on December 23, 2026. If yours covers the job, switching it on will usually beat a custom build.
+            sometimes on a higher plan, according to{" "}
+            <a href={contractorGuides.software.path} className="underline underline-offset-3 hover:text-red">their own pages on December 23, 2026</a>. If yours covers the job, switching it on will usually beat a custom build.
           </p>
           <p className="text-ink-2">
             What&apos;s left is usually specific to you: a manufacturer&apos;s form, a supplier who bills in an odd way, a report nobody

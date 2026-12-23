@@ -12,7 +12,7 @@ const planN = planNumbers();
 const group = (id: "websites" | "operations" | "care") => groups.find((g) => g.id === id)!;
 
 export const metadata = pageMeta({
-  title: "Website Services in Ottawa & London, ON | CapitalSites",
+  title: "Website Services for Ottawa & London Businesses",
   description: `Website Fix (${priceFigure(fix)}, pay after it works) and Website Plan (${planN.upfront} upfront, ${planN.monthly}/mo, ${planN.months}-month term) for contractors and small businesses in Ottawa and London.`,
   path: "/services",
 });

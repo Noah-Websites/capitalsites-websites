@@ -1,5 +1,6 @@
 import { CONSULT, ConsultClosing, PageHero, Questions, Section, Stage, StaysWithPeople } from "@/components/ai";
 import { ServiceSchema } from "@/components/marketing";
+import Sheet, { SheetRows } from "@/components/Sheet";
 import { ChevLink, Pill } from "@/components/ui";
 import { answers, workflows } from "@/data/custom-ai";
 import { calculatorPages, contractorGuides, customAiHub, howWeWork, hvacPage } from "@/data/pages";
@@ -22,21 +23,19 @@ export default function WhatWeAutomatePage() {
         <ChevLink href="#example">See an example</ChevLink>
       </PageHero>
 
-      <Section id="jobs" tone="snow" title="The jobs, and who decides.">
+      <Section id="jobs" tone="snow" title="The jobs, and what you'd get." lead="The sheets show made-up results. A red clip means a person still has to decide.">
         <ul className="border-b border-line">
           {workflows.map((w) => (
-            <li key={w.id} id={w.id} className="border-t border-line py-10 grid gap-x-12 gap-y-5 lg:grid-cols-[1fr_1.35fr]">
+            <li key={w.id} id={w.id} className="border-t border-line py-12 md:py-16 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_420px] lg:items-center">
               <div>
                 <h3 className="go-title">{w.name}</h3>
-                <p className="mt-3 text-[15px] font-semibold">{w.kind}</p>
+                <p className="mt-4 text-[19px] leading-[1.5]">{w.could}</p>
+                <p className="mt-3 text-[17px] leading-[1.5] text-ink-2">{w.person}</p>
+                <p className="mt-4 text-[15px] font-semibold">{w.kind}</p>
               </div>
-              <div>
-                <p className="text-[17px] leading-[1.5] text-ink-2">{w.question}</p>
-                <p className="mt-3 text-[19px] leading-[1.5]">{w.could}</p>
-                <p className="mt-3 text-[17px] leading-[1.5]">
-                  <strong className="font-semibold">A person decides:</strong> {w.person}
-                </p>
-              </div>
+              <Sheet title={w.sheet.title} waiting={w.sheet.waiting}>
+                {w.sheet.text ? <p>{w.sheet.text}</p> : <SheetRows rows={w.sheet.rows!} />}
+              </Sheet>
             </li>
           ))}
         </ul>

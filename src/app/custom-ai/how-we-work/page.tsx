@@ -1,5 +1,6 @@
 import { CONSULT, ConsultClosing, Journey, PageHero, Questions, Safeguards, Section } from "@/components/ai";
 import { CheckList } from "@/components/marketing";
+import { ScopeSheet } from "@/components/Sheet";
 import { ChevLink, Pill } from "@/components/ui";
 import { answers } from "@/data/custom-ai";
 import { calculatorPages, howWeWork, softwarePage } from "@/data/pages";
@@ -17,7 +18,8 @@ export default function HowWeWorkPage() {
     <>
       <PageHero
         trail={[howWeWork]}
-        title="Five steps, and you can stop after the first."
+        title="Five steps. Nothing gets built until you say yes."
+        aside={<ScopeSheet />}
         lead="You approve the scope before we build and the results before it goes live. The first call is free."
       >
         <Pill href={CONSULT.href}>{CONSULT.label}</Pill>

@@ -22,14 +22,19 @@ export function Arrow({ className = "go-icon" }: { className?: string }) {
 }
 
 /** Left-aligned page opening: trail, headline, lead and actions. */
-export function PageHero({ trail, title, lead, flush = false, children }: { trail?: { path: string; name: string }[]; title: string; lead: ReactNode; /** Less space below, when the next section is white too. */ flush?: boolean; children?: ReactNode }) {
+export function PageHero({ trail, title, lead, flush = false, aside, children }: { trail?: { path: string; name: string }[]; title: string; lead: ReactNode; /** Sits beside the headline on wide screens and below it on phones. */ aside?: ReactNode; /** Less space below, when the next section is white too. */ flush?: boolean; children?: ReactNode }) {
   return (
     <section className="bg-white">
       <div className={`wrap pt-8 md:pt-10 ${flush ? "pb-2 md:pb-4" : "pb-16 md:pb-24"}`}>
         {trail && <Breadcrumbs trail={trail} />}
-        <h1 className={`h-page max-w-[960px] ${trail ? "mt-10 md:mt-14" : "mt-8 md:mt-12"}`}>{title}</h1>
-        <p className="lead mt-6 max-w-[680px]">{lead}</p>
-        {children && <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">{children}</div>}
+        <div className={`${trail ? "mt-10 md:mt-14" : "mt-8 md:mt-12"} ${aside ? "grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_420px] lg:items-center" : ""}`}>
+          <div>
+            <h1 className="h-page max-w-[960px]">{title}</h1>
+            <p className="lead mt-6 max-w-[680px]">{lead}</p>
+            {children && <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">{children}</div>}
+          </div>
+          {aside}
+        </div>
       </div>
     </section>
   );
@@ -108,10 +113,10 @@ export function Journey({ detailed = false }: { detailed?: boolean }) {
   );
 }
 
-export function Safeguards({ short }: { short?: boolean }) {
+export function Safeguards() {
   return (
-    <ul className={`grid gap-x-12 ${short ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-      {safeguards.slice(0, short ? 3 : undefined).map((s) => (
+    <ul className="grid gap-x-12 md:grid-cols-2">
+      {safeguards.map((s) => (
         <li key={s.title} className="border-t border-white/25 py-6">
           <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{s.title}</h3>
           <p className="mt-2 text-[17px] leading-[1.5] text-night-muted">{s.text}</p>

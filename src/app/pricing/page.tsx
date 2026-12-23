@@ -30,7 +30,7 @@ const pilots = offersIn("operations").filter((o) => o.availability === "pilot");
 const badge = (a: Availability) => `"${availabilityInfo[a].badge}"`;
 
 export const metadata = pageMeta({
-  title: "Website Pricing: Ottawa & London, ON | CapitalSites",
+  title: "Website Pricing for Ottawa & London Businesses",
   description: `${fix.name}: ${priceFigure(fix)} CAD, paid after it works. ${plan.name}: ${priceLine(plan)}. ${premium.name}: ${priceLine(premium)}.`,
   path: "/pricing",
 });

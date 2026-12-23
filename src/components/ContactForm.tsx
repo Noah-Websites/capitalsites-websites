@@ -251,7 +251,7 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
             aria-describedby="message-help"
           />
           <p id="message-help" className="text-[13px] text-ink-2 mt-1.5 leading-[1.45]">
-            {picked?.slug === "custom-ai" && "Helpful to know: who does the job, how often, and what goes wrong. A few sentences is enough. "}
+            {picked?.slug === "custom-ai" && "Helpful to know: who does the job, how often, and which days suit you for a call. A few sentences is enough. "}
             Please leave out passwords, customer records and confidential documents.
           </p>
         </div>

@@ -122,7 +122,7 @@ const ok = (v, m) => {
   await check("old addresses still work", async () => {
     for (const [from, to] of [["/silentstack", "/services"], ["/silentstack/x", "/services"], ["/portfolio/ironhill", "/demos/ironhill/index.html"],
       ["/products", "/custom-ai"], ["/products/ai-lead-manager", "/custom-ai"], ["/products/ai-workforce", "/custom-ai"], ["/custom-ai/reduce-admin-work", "/custom-ai"], ["/custom-ai/industries/contractors", "/hvac-automation"],
-      ["/custom-ai/capture-every-enquiry", "/resources/stop-missing-customer-enquiries"], ["/solutions", "/services"], ["/solutions/contractors", "/services"], ["/solutions/automotive", "/services"]]) {
+      ["/custom-ai/capture-every-enquiry", "/resources/stop-missing-customer-enquiries"], ["/solutions", "/services"], ["/solutions/contractors", "/hvac-automation"], ["/solutions/automotive", "/services"]]) {
       const first = await page.request.get(`${BASE}${from}?utm_source=qa`, { maxRedirects: 0 });
       ok(first.status() === 308, `${from} answered ${first.status()}`);
       await page.goto(`${BASE}${from}?utm_source=qa`);
@@ -254,13 +254,13 @@ const ok = (v, m) => {
     await page.fill("#cost-rate", "40");
     ok((await cost.innerText()) === "4,800", await cost.innerText());
     await page.fill("#cost-hours", "lots");
-    ok((await cost.innerText()) === "Enter two numbers" && (await page.locator("#cost-hours-error").isVisible()), "a word was accepted");
+    ok((await cost.innerText()) === "Check the numbers above" && (await page.locator("#cost-hours-error").isVisible()), "a word was accepted");
   });
 
   await check("the form keeps typed text, refuses blanks and offers no booking beside a product", async () => {
     await page.goto(`${BASE}/contact?service=fix`);
     await page.fill("#message", "Keep me");
-    await page.getByRole("banner").getByRole("link", { name: /^(Request a free consultation|Free call)$/ }).first().click();
+    await page.getByRole("banner").getByRole("link", { name: /^(Request a free consultation|Free consult)$/ }).first().click();
     await page.waitForURL("**/contact?service=custom-ai");
     ok((await page.inputValue("#message")) === "Keep me", "typed text was lost");
     await page.fill("#name", "   ");

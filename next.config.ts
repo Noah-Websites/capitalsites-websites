@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
       { source: "/custom-ai/industries/contractors", destination: "/hvac-automation", permanent: true },
       { source: "/custom-ai/capture-every-enquiry", destination: "/resources/stop-missing-customer-enquiries", permanent: true },
       { source: "/solutions", destination: "/services", permanent: true },
+      { source: "/solutions/contractors", destination: "/hvac-automation", permanent: true },
       { source: "/solutions/:slug", destination: "/services", permanent: true },
       // Concept demos moved to static pages under /demos (Dec 2026 portfolio upgrade).
       ...["fade-and-co", "ember-kitchen", "maison-noir", "ironhill"].map((slug) => ({
