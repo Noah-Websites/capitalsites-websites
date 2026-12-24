@@ -1,5 +1,16 @@
 {
-  "photo": null,
-  "background": [],
-  "booking": null
+  "photo": {
+    "src": "/noah-potter.jpg",
+    "width": 660,
+    "height": 660,
+    "alt": "Noah Potter, who runs CapitalSites"
+  },
+  "background": [
+    "I'm Noah Potter, a mechanical engineering student at Western University. I run CapitalSites, a registered Ontario business. I build software with AI tools, and I want to understand the office work that slows contractors down, starting with HVAC service companies. I'm from Ottawa and study in London."
+  ],
+  "booking": {
+    "url": "https://calendly.com/capitalsitesottawa/free-contractor-consultation",
+    "label": "Book a free contractor consultation",
+    "note": "30 minutes, on Zoom."
+  }
 }

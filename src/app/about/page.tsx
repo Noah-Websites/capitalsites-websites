@@ -33,20 +33,17 @@ export default function AboutPage() {
         <ChevLink href={customAiHub.path}>What we can automate</ChevLink>
       </PageHero>
 
-      <Section id="noah" tone="snow" title="Hi, I'm Noah.">
+      <Section id="noah" tone="snow" title="Who you'll work with.">
         <div className={photo ? "grid gap-x-12 gap-y-8 md:grid-cols-[240px_1fr] md:items-start lg:gap-x-16 lg:grid-cols-[360px_1fr]" : undefined}>
           {photo && (
             <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 1023px) 240px, 360px" className="h-auto w-[240px] lg:w-[360px]" />
           )}
           <div>
             <div className={`grid gap-x-16 gap-y-6 text-[19px] leading-[1.55] ${photo || background.length ? "max-w-[680px]" : "lg:grid-cols-2"}`}>
-              <p>
-                I&apos;m a Canadian developer, and I founded CapitalSites. I plan and build every project myself, so you explain your
-                office once, to the person doing the work.
-              </p>
               {background.map((text) => (
                 <p key={text}>{text}</p>
               ))}
+              <p>I plan and build every project myself, so you explain your office once, to the person doing the work.</p>
               <p className="text-ink-2">
                 CapitalSites began with websites and now builds automation for contractors. The trade knowledge is yours, not mine. So
                 expect questions about how your office really works, and expect your own people to make every technical decision.
