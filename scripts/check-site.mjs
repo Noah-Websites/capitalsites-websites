@@ -43,6 +43,13 @@ const BANNED = [
 ];
 const NO_SCHEMA = /"(Offer|Product|FAQPage|AggregateRating|Review|PostalAddress|SearchAction|price|telephone|streetAddress|geo|sameAs)"/;
 
+// The founder's own details: real values or nothing, and only our own booking page.
+const founder = JSON.parse(readFileSync(join(root, "src/data/founder.json"), "utf8"));
+if (/\[|\]|TODO|TBD|lorem|placeholder|example\.(com|org)/i.test(Object.values(founder).flatMap((v) => (v ? Object.values(v) : [])).join("\n")))
+  bad("founder.json", "placeholder text");
+if (founder.photo && !existsSync(join(root, "public", founder.photo.src))) bad("founder.json", "the photo file is missing");
+if (founder.booking && !/^https:\/\/calendly\.com\/capitalsitesottawa\/[\w-]+$/.test(founder.booking.url)) bad("founder.json", "not our own booking page");
+
 const titles = new Map();
 const descriptions = new Map();
 const idsOf = new Map([...pages].map(([p, h]) => [p, new Set([...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));

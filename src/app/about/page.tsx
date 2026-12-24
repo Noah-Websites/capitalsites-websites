@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { CONSULT, ConsultClosing, PageHero, Section } from "@/components/ai";
 import { ChevLink, Pill } from "@/components/ui";
+import { founder } from "@/data/founder";
 import { aboutPage, customAiHub, howWeWork, hvacPage, webHub } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
@@ -17,6 +19,8 @@ const principles = [
   { title: "No handoffs", text: "The person you speak to is the person who builds it." },
 ];
 
+const { photo, background, booking } = founder;
+
 export default function AboutPage() {
   return (
     <>
@@ -30,15 +34,31 @@ export default function AboutPage() {
       </PageHero>
 
       <Section id="noah" tone="snow" title="Hi, I'm Noah.">
-        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2 text-[19px] leading-[1.55]">
-          <p>
-            I&apos;m a Canadian developer, and I founded CapitalSites. I plan and build every project myself, so you explain your
-            office once, to the person doing the work.
-          </p>
-          <p className="text-ink-2">
-            CapitalSites began with websites and now builds automation for contractors. The trade knowledge is yours, not mine. So
-            expect questions about how your office really works, and expect your own people to make every technical decision.
-          </p>
+        <div className={photo ? "grid gap-x-16 gap-y-10 lg:grid-cols-[360px_1fr] lg:items-start" : undefined}>
+          {photo && (
+            <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 480px) 88vw, 360px" className="h-auto w-full max-w-[360px]" />
+          )}
+          <div>
+            <div className={`grid gap-x-16 gap-y-6 text-[19px] leading-[1.55] ${photo ? "max-w-[680px]" : "lg:grid-cols-2"}`}>
+              <p>
+                I&apos;m a Canadian developer, and I founded CapitalSites. I plan and build every project myself, so you explain your
+                office once, to the person doing the work.
+              </p>
+              {background.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+              <p className="text-ink-2">
+                CapitalSites began with websites and now builds automation for contractors. The trade knowledge is yours, not mine. So
+                expect questions about how your office really works, and expect your own people to make every technical decision.
+              </p>
+            </div>
+            {booking && (
+              <div className="mt-10">
+                <Pill href={booking.url}>{booking.label}</Pill>
+                <p className="mt-4 max-w-[560px] text-[17px] leading-[1.5] text-ink-2">{booking.note} Booking opens Calendly in a new tab.</p>
+              </div>
+            )}
+          </div>
         </div>
       </Section>
 

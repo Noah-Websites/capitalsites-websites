@@ -5,6 +5,7 @@
  */
 const playwright = require("playwright");
 const fs = require("fs");
+const founder = require("../../src/data/founder.json");
 const BASE = process.argv[2] || "http://localhost:3100";
 const SHOTS = process.argv[3] || "reports/shots";
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
@@ -509,13 +510,34 @@ const ok = (v, m) => {
     await page.context().close();
   });
 
-  await check("no contractor page offers a price, booking or payment", async () => {
+  await check("the About page shows exactly the photo, background and booking link that founder.json holds", async () => {
+    await page.goto(`${BASE}/about`);
+    const main = page.locator("main");
+    const text = await main.innerText();
+    for (const b of founder.background) ok(text.includes(b), "a background paragraph is missing");
+    ok((await main.locator("img").count()) === (founder.photo ? 1 : 0), "wrong number of pictures");
+    if (founder.photo) {
+      const img = main.locator("img");
+      await img.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector("main img").naturalWidth > 0);
+      ok((await img.getAttribute("alt")) === founder.photo.alt, "wrong photo description");
+    }
+    const booking = main.locator('a[href*="calendly"]');
+    ok((await booking.count()) === (founder.booking ? 1 : 0), "wrong number of booking links");
+    if (founder.booking) {
+      ok((await booking.getAttribute("href")) === founder.booking.url && (await booking.innerText()) === founder.booking.label, "wrong booking link");
+      ok((await booking.getAttribute("rel")).includes("noopener"), "booking link opens unsafely");
+    }
+  });
+
+  await check("no contractor page offers a price or payment, or booking except the one on About", async () => {
     for (const r of ["/", ...routes.filter((x) => /^\/(custom-ai|hvac-automation|faq|about)/.test(x))]) {
       await page.goto(BASE + r);
       const main = page.locator("main");
       ok(!/\$\d/.test(await main.innerText()), `${r} shows a price`);
       const links = await main.locator("a").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
-      ok(!links.some((h) => /calendly|stripe|paypal/.test(h)), `${r} links to booking or payment`);
+      const allowed = r === "/about" ? founder.booking?.url : undefined;
+      ok(!links.some((h) => /calendly|stripe|paypal/.test(h) && h !== allowed), `${r} links to booking or payment`);
     }
   });
 
