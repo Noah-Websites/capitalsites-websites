@@ -39,7 +39,7 @@ export default function AboutPage() {
             <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 1023px) 240px, 360px" className="h-auto w-[240px] lg:w-[360px]" />
           )}
           <div>
-            <div className={`grid gap-x-16 gap-y-6 text-[19px] leading-[1.55] ${photo ? "max-w-[680px]" : "lg:grid-cols-2"}`}>
+            <div className={`grid gap-x-16 gap-y-6 text-[19px] leading-[1.55] ${photo || background.length ? "max-w-[680px]" : "lg:grid-cols-2"}`}>
               <p>
                 I&apos;m a Canadian developer, and I founded CapitalSites. I plan and build every project myself, so you explain your
                 office once, to the person doing the work.

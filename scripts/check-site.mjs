@@ -43,12 +43,25 @@ const BANNED = [
 ];
 const NO_SCHEMA = /"(Offer|Product|FAQPage|AggregateRating|Review|PostalAddress|SearchAction|price|telephone|streetAddress|geo|sameAs)"/;
 
-// The founder's own details: real values or nothing, and only our own booking page.
+// The founder's own details: real values or nothing, a photo without hidden data, and only our own booking page.
 const founder = JSON.parse(readFileSync(join(root, "src/data/founder.json"), "utf8"));
-if (/\[|\]|TODO|TBD|lorem|placeholder|example\.(com|org)/i.test(Object.values(founder).flatMap((v) => (v ? Object.values(v) : [])).join("\n")))
+const given = Object.values(founder).flatMap((v) => (v ? Object.values(v) : []));
+if (given.some((v) => (typeof v === "string" ? !v.trim() : !(v > 0)))) bad("founder.json", "an empty value");
+if (/\[|\]|\bSAMPLE\b|TODO|TBD|XXX|lorem|placeholder|coming soon|goes here|example\.(com|org)/.test(given.join("\n")) || /lorem|placeholder|coming soon|goes here/i.test(given.join("\n")))
   bad("founder.json", "placeholder text");
-if (founder.photo && !existsSync(join(root, "public", founder.photo.src))) bad("founder.json", "the photo file is missing");
-if (founder.booking && !/^https:\/\/calendly\.com\/capitalsitesottawa\/[\w-]+$/.test(founder.booking.url)) bad("founder.json", "not our own booking page");
+if (founder.photo) {
+  // Compared with the folder's own list, because a Mac ignores upper and lower case and the live server doesn't.
+  const name = founder.photo.src.replace(/^\//, "");
+  if (!/^\/[\w-]+\.(jpg|png|webp)$/.test(founder.photo.src) || !readdirSync(join(root, "public")).includes(name)) bad("founder.json", "the photo is not a file in public/");
+  else {
+    const bytes = readFileSync(join(root, "public", name));
+    if (["Exif\0\0", "eXIf", "EXIF", "ns.adobe.com/xap", "XML:com.adobe.xmp", "Photoshop 3.0"].some((m) => bytes.includes(m, 0, "latin1"))) bad(name, "hidden photo data, which can include a location");
+  }
+}
+if (founder.booking) {
+  if (!/^https:\/\/calendly\.com\/capitalsitesottawa\/[\w-]+$/.test(founder.booking.url)) bad("founder.json", "not our own booking page");
+  if (/\/website-consult$/.test(founder.booking.url)) bad("founder.json", "that is the 15-minute website call, not a contractor call");
+}
 
 const titles = new Map();
 const descriptions = new Map();
