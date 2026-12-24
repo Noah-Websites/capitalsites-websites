@@ -328,20 +328,23 @@ const ok = (v, m) => {
       });
     }
 
-    await check(`${name}: rapid presses put one request on the network`, async () => {
-      const p = await open(375);
-      await p.goto(BASE + f.path);
-      await p.waitForTimeout(300);
-      await fillForm(p, f);
-      sendMode = "slow-thanks";
-      posts.length = 0;
-      await p.evaluate(() => {
-        const b = document.querySelector("form[data-lead-form] button[type=submit]");
-        for (const ms of [0, 0, 100, 400, 900]) setTimeout(() => b.click(), ms);
-      });
-      await p.waitForURL("**/thanks");
-      ok(posts.length === 1, `${posts.length} requests`);
-      await p.context().close();
+    await check(`${name}: rapid presses put one request on the network, five times over`, async () => {
+      for (let round = 1; round <= 5; round++) {
+        const p = await open(375);
+        await p.goto(BASE + f.path);
+        await p.waitForTimeout(300);
+        await fillForm(p, f);
+        sendMode = "slow-thanks";
+        posts.length = 0;
+        await p.evaluate(() => {
+          const b = document.querySelector("form[data-lead-form] button[type=submit]");
+          for (const ms of [0, 0, 100, 400, 900]) setTimeout(() => b.click(), ms);
+        });
+        const arrived = await p.waitForURL("**/thanks").then(() => true, () => false);
+        ok(arrived, `round ${round}: no thank-you page after ${posts.length} requests, at ${p.url()}`);
+        ok(posts.length === 1, `round ${round}: ${posts.length} requests`);
+        await p.context().close();
+      }
     });
 
     await check(`${name}: a failed send can be repeated, and coming back after a real one says so`, async () => {

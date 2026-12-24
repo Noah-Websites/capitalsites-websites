@@ -34,9 +34,9 @@ export default function AboutPage() {
       </PageHero>
 
       <Section id="noah" tone="snow" title="Hi, I'm Noah.">
-        <div className={photo ? "grid gap-x-16 gap-y-10 lg:grid-cols-[360px_1fr] lg:items-start" : undefined}>
+        <div className={photo ? "grid gap-x-12 gap-y-8 md:grid-cols-[240px_1fr] md:items-start lg:gap-x-16 lg:grid-cols-[360px_1fr]" : undefined}>
           {photo && (
-            <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 480px) 88vw, 360px" className="h-auto w-full max-w-[360px]" />
+            <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 1023px) 240px, 360px" className="h-auto w-[240px] lg:w-[360px]" />
           )}
           <div>
             <div className={`grid gap-x-16 gap-y-6 text-[19px] leading-[1.55] ${photo ? "max-w-[680px]" : "lg:grid-cols-2"}`}>
