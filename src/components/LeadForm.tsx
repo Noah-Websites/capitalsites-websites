@@ -1,19 +1,43 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { noteSending, readSent, type Draft } from "@/lib/form-sent";
+import { noteConfirmed, noteSending, readSent, type Draft } from "@/lib/form-sent";
 
 /** When the form service is slow, say so; after a minute, let the visitor try again. */
 export const SLOW_MS = 15_000;
 export const UNLOCK_MS = 60_000;
 
-type Status = "idle" | "sending" | "slow" | "timeout" | "offline" | "returned" | "confirmed";
-const StatusContext = createContext<Status>("idle");
+type Status = "idle" | "sending" | "slow" | "timeout" | "failed" | "offline" | "returned" | "confirmed";
+const StatusContext = createContext<{ status: Status; mailHref: string }>({ status: "idle", mailHref: "" });
+
+const EMAIL = "capitalsitesottawa@gmail.com";
+/** The form service's address for sending without leaving the page: same fields, same email to us. */
+const backgroundAddress = (action: string) => action.replace("formsubmit.co/", "formsubmit.co/ajax/");
 
 type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 /** What the visitor filled in. Not the hidden fields, and not the spam trap. */
 const typedFields = (form: HTMLFormElement) =>
   [...form.elements].filter((e): e is Field => e.matches('input:not([type="hidden"]), textarea, select') && !!(e as Field).name && !(e as Field).name.startsWith("_"));
+
+/** An email to us with everything typed already in it, for when the form service fails. */
+function mailWith(form: HTMLFormElement) {
+  const lines = typedFields(form)
+    .filter((f) => f.value.trim())
+    .map((f) => `${f.labels?.[0]?.textContent?.replace("(optional)", "").trim() || f.name}: ${f.value.trim()}`);
+  return `mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry from the website")}&body=${encodeURIComponent(lines.join("\n\n"))}`;
+}
+
+/** True only when the form service says it took the message. Its own errors arrive as other pages, or not at all. */
+async function send(action: string, form: HTMLFormElement) {
+  const fields = new URLSearchParams([...new FormData(form)].map(([k, v]) => [k, String(v)]));
+  try {
+    // keepalive: the send carries on if the visitor moves to another page.
+    const r = await fetch(backgroundAddress(action), { method: "POST", headers: { Accept: "application/json" }, body: fields, keepalive: true });
+    return r.ok && String(((await r.json()) as { success?: unknown }).success) === "true";
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Puts back what was typed, only where the browser hasn't. A choice from a list comes back only on the same address: a
@@ -31,13 +55,15 @@ function restore(form: HTMLFormElement, draft: Draft, samePage: boolean) {
 }
 
 /**
- * The form around the enquiry. It's still a plain HTML form that posts straight to the
- * form service, so it works without JavaScript and sends exactly the same fields. This adds only what happens around
- * the send: a second click is ignored while the first is on its way, the visitor is told what's happening, and the
- * button always comes back, whether the service is slow, the connection fails or they return with Back.
+ * The form around the enquiry. It's still a plain HTML form that posts straight to the form service, so it works
+ * without JavaScript. With JavaScript the same fields go in the background and the visitor stays here until the service
+ * confirms, because its failures are bare error pages ("Host Error"). A second click is ignored while the first is on
+ * its way, the visitor is told what's happening, and the button always comes back.
  */
 export default function LeadForm({ lead, action, className, onDraft, children }: { lead: string; action: string; className: string; onDraft?: (draft: Draft) => void; children: ReactNode }) {
   const [status, setStatus] = useState<Status>("idle");
+  const [mailHref, setMailHref] = useState("");
+  const attempt = useRef(0);
   const busy = useRef(false);
   const form = useRef<HTMLFormElement>(null);
   const timers = useRef<number[]>([]);
@@ -49,6 +75,7 @@ export default function LeadForm({ lead, action, className, onDraft, children }:
   });
 
   useEffect(() => {
+    const attempts = attempt;
     const release = () => {
       timers.current.forEach(clearTimeout);
       timers.current = [];
@@ -78,31 +105,32 @@ export default function LeadForm({ lead, action, className, onDraft, children }:
     window.addEventListener("pageshow", onShow);
     return () => {
       release();
+      attempts.current++; // a send that finishes later must not move a visitor who has gone elsewhere
       window.removeEventListener("pageshow", onShow);
     };
   }, [lead]);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    if (busy.current) {
-      e.preventDefault();
-      return;
-    }
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (busy.current) return;
+    const sent = e.currentTarget;
     // Browsers can be wrong about this, so a second press goes through.
     if (navigator.onLine === false && !offlineOnce.current) {
-      e.preventDefault();
       offlineOnce.current = true;
       setStatus("offline");
       return;
     }
     // "yourbusiness.ca" is a fine answer. Send it as a full address, as the form always has.
-    e.currentTarget.querySelectorAll<HTMLInputElement>("input[data-web-address]").forEach((i) => {
+    sent.querySelectorAll<HTMLInputElement>("input[data-web-address]").forEach((i) => {
       const v = i.value.trim();
       if (v) i.value = /^https?:\/\//i.test(v) ? v : `https://${v}`;
     });
     busy.current = true;
     offlineOnce.current = false;
-    noteSending(lead, Object.fromEntries(typedFields(e.currentTarget).map((f) => [f.name, f.value])));
+    noteSending(lead, Object.fromEntries(typedFields(sent).map((f) => [f.name, f.value])));
+    setMailHref(mailWith(sent));
     setStatus("sending");
+    const mine = ++attempt.current;
     timers.current = [
       window.setTimeout(() => setStatus("slow"), SLOW_MS),
       window.setTimeout(() => {
@@ -110,16 +138,23 @@ export default function LeadForm({ lead, action, className, onDraft, children }:
         setStatus("timeout");
       }, UNLOCK_MS),
     ];
+    // Still listening after a minute: the service has confirmed as late as 86 seconds.
+    const accepted = await send(action, sent);
+    if (accepted) noteConfirmed();
+    if (mine !== attempt.current) return;
+    if (accepted) return window.location.assign("/thanks");
+    timers.current.forEach(clearTimeout);
+    busy.current = false;
+    setStatus("failed");
   };
 
   return (
     <form ref={form} action={action} method="POST" data-lead-form={lead} className={className} onSubmit={onSubmit}>
-      <StatusContext.Provider value={status}>{children}</StatusContext.Provider>
+      <StatusContext.Provider value={{ status, mailHref }}>{children}</StatusContext.Provider>
     </form>
   );
 }
 
-const EMAIL = "capitalsitesottawa@gmail.com";
 const mail = (
   <a href={`mailto:${EMAIL}`} className="text-ink underline underline-offset-3 hover:text-red break-words">
     {EMAIL}
@@ -127,14 +162,15 @@ const mail = (
 );
 
 const MESSAGES: Record<Exclude<Status, "idle">, ReactNode> = {
-  sending: "Sending. This can take up to 30 seconds, so please keep this page open.",
+  sending: "Sending. This can take a minute, so please keep this page open.",
   slow: "Still sending. The form service is slow right now. You don't need to press the button again.",
   timeout: (
     <>
-      We couldn&apos;t confirm that it was sent. It may still have reached us. Everything you typed is still here: you can
-      send it again, or write to {mail}.
+      This is taking too long. It may still go through, and this page will tell you if it does. To be sure, email it to us
+      instead, or send it again.
     </>
   ),
+  failed: <>We couldn&apos;t confirm that it was sent: the form service didn&apos;t answer properly. Everything you typed is still here. Email it to us instead, or send it again.</>,
   offline: <>You seem to be offline, so nothing was sent. Everything you typed is still here. Send it once you&apos;re connected, or write to {mail}.</>,
   returned: <>You pressed send earlier, but we couldn&apos;t confirm it. It may still have reached us. If you didn&apos;t see a thank-you page, check the form and send it again, or write to {mail}.</>,
   confirmed: "Your last message was sent. You only need to send another if you have something to add.",
@@ -142,7 +178,7 @@ const MESSAGES: Record<Exclude<Status, "idle">, ReactNode> = {
 
 /** The send button and what's happening, announced to screen readers. The button is never truly disabled, so it keeps focus. */
 export function SendButton({ children }: { children: ReactNode }) {
-  const status = useContext(StatusContext);
+  const { status, mailHref } = useContext(StatusContext);
   const sending = status === "sending" || status === "slow";
   return (
     <div>
@@ -152,6 +188,14 @@ export function SendButton({ children }: { children: ReactNode }) {
       <p role="status" data-testid="send-status" className={`text-[15px] leading-[1.5] text-ink ${status === "idle" ? "" : "mt-3 rounded-xl bg-snow px-4 py-3"}`}>
         {status === "idle" ? "" : MESSAGES[status]}
       </p>
+      {(status === "timeout" || status === "failed") && (
+        <p className="mt-3">
+          <a href={mailHref} className="pill pill-ghost w-full" data-testid="email-instead">
+            Email it instead
+          </a>
+          <span className="mt-2 block text-center text-[13px] leading-[1.5] text-ink-2">Opens your email app with your message filled in. Or write to {mail}.</span>
+        </p>
+      )}
     </div>
   );
 }

@@ -82,6 +82,8 @@ test("the form never asks for sensitive data", () => {
 test("every enquiry form uses the shared form, which adds no field of its own", () => {
   const shared = readFileSync("src/components/LeadForm.tsx", "utf8");
   assert.doesNotMatch(shared, /<input|<textarea|<select|createElement/);
+  // Background sending goes to the same service and inbox, with every field of the form.
+  assert.ok(shared.includes('action.replace("formsubmit.co/", "formsubmit.co/ajax/")') && shared.includes("new FormData(form)"));
   for (const f of ["src/components/ContactForm.tsx"]) {
     const s = readFileSync(f, "utf8");
     assert.match(s, /<LeadForm\b/, f);

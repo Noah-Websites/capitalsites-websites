@@ -46,6 +46,7 @@ const ok = (v, m) => {
   // Second lock in Chrome: anything that got past the blocking below would hit a dead proxy (localhost skips it).
   const outside = [];
   const posts = [];
+  const paths = [];
   let sendMode = "held";
   let lastKeys = [];
   const open = async (width, height = 900, extra = {}) => {
@@ -56,6 +57,7 @@ const ok = (v, m) => {
       if (new URL(url).hostname === "formsubmit.co") {
         const sent = new URLSearchParams(route.request().postData() || "");
         posts.push(Object.fromEntries(sent));
+        paths.push(new URL(url).pathname);
         lastKeys = [...sent.keys()]; // in order, repeats included
         if (sendMode === "slow-thanks") await new Promise((r) => setTimeout(r, 1500));
         if (sendMode === "slow-fail") {
@@ -63,8 +65,12 @@ const ok = (v, m) => {
           return route.abort("connectionreset").catch(() => {}); // the visitor may have left already
         }
         if (sendMode === "fail") return route.abort("connectionreset");
-        if (sendMode.endsWith("thanks")) return route.fulfill({ status: 200, contentType: "text/html", body: `<title>sent</title><meta http-equiv="refresh" content="0;url=${BASE}/thanks">` });
-        return route.fulfill({ status: 200, contentType: "text/html", body: "<title>held</title>held" });
+        if (sendMode === "hang") return; // never answers
+        // What a visitor met on December 28, 2026: Cloudflare's own error page instead of the form service.
+        if (sendMode === "host-error") return route.fulfill({ status: 522, contentType: "text/html", body: "<title>Host Error</title>" });
+        // The answers seen from the real service that day. "held" is a refusal, so the visitor stays on the form.
+        const success = String(sendMode.endsWith("thanks"));
+        return route.fulfill({ status: 200, headers: { "content-type": "text/html; charset=UTF-8", "access-control-allow-origin": "*" }, body: JSON.stringify({ success, message: "" }) });
       }
       outside.push(url);
       return route.abort();
@@ -93,7 +99,7 @@ const ok = (v, m) => {
     await press();
     await failed;
     ok(posts.length === 1, `${posts.length} sends before the failure`);
-    await p.waitForTimeout(800); // the browser's own error page
+    await p.getByTestId("email-instead").waitFor();
   };
 
   const page = await open(1440);
@@ -177,8 +183,10 @@ const ok = (v, m) => {
   const person = { "#name": "TEST - QA", "#business": "Test business", "#email": "test@example.com", "#message": "Held locally" };
   const sendHeld = async (p) => {
     sendMode = "held";
+    const before = posts.length;
     await p.locator("form[data-lead-form] button[type=submit]").click();
-    await p.waitForFunction(() => document.title === "held");
+    await p.getByTestId("email-instead").waitFor();
+    ok(posts.length === before + 1 && paths.at(-1) === "/ajax/capitalsitesottawa@gmail.com", `sent ${posts.length - before} times, to ${paths.at(-1)}`);
     return posts.at(-1);
   };
 
@@ -306,17 +314,6 @@ const ok = (v, m) => {
     // Arrives for one service and picks another: the choice must survive a failed send.
     { path: "/contact?service=fix", pick: "Custom AI consultation", button: "Request my free call", fill: { "#name": "TEST - QA", "#business": "Test business", "#email": "test@example.com", "#message": "Held locally" } },
   ];
-  // A service that never answers. Chrome can't be read while a page is waiting to leave, so the page holds and counts
-  // the sends itself, after the form has decided. The real request is counted in the rapid-press check below.
-  const holdSends = (p) => p.evaluate(() => {
-    window.__sent = 0;
-    document.addEventListener("submit", (e) => {
-      if (e.defaultPrevented) return;
-      e.preventDefault();
-      window.__sent++;
-    });
-  });
-  const held = (p) => p.evaluate(() => window.__sent);
   const fillForm = async (p, f) => {
     if (f.pick) await p.selectOption("#package", f.pick);
     for (const [k, v] of Object.entries(f.fill)) await p.fill(k, v);
@@ -331,7 +328,8 @@ const ok = (v, m) => {
         await p.clock.install();
         await p.goto(BASE + f.path);
         await fillForm(p, f);
-        await holdSends(p);
+        sendMode = "hang";
+        posts.length = 0;
         const button = p.locator("form[data-lead-form] button[type=submit]");
         ok((await button.textContent()) === f.button, "unexpected button text");
         await button.focus();
@@ -345,14 +343,15 @@ const ok = (v, m) => {
         ok(!v.length, `accessibility while sending: ${v}`);
         await p.clock.fastForward(16000);
         ok((await sendState(p)).status.startsWith("Still sending"), "no slow notice");
-        ok((await held(p)) === 1, `${await held(p)} messages sent`);
+        ok(posts.length === 1, `${posts.length} messages sent`);
         await p.clock.fastForward(46000);
         const after = await sendState(p);
         ok(after.busy === null && after.button === f.button && after.status.includes("send it again"), `after a minute: ${JSON.stringify(after)}`);
         for (const [k, val] of Object.entries(f.fill)) ok((await p.inputValue(k)).endsWith(val), `${k} was lost`);
         ok(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "overflow");
         await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
-        ok((await held(p)) === 2, "couldn't send again after the wait");
+        for (let i = 0; i < 50 && posts.length < 2; i++) await new Promise((done) => setTimeout(done, 100));
+        ok(posts.length === 2, "couldn't send again after the wait");
         await p.context().close();
       });
     }
@@ -382,9 +381,6 @@ const ok = (v, m) => {
       await p.waitForTimeout(300);
       await fillForm(p, f);
       await failSend(p, () => p.locator("form[data-lead-form] button[type=submit]").click({ noWaitAfter: true }));
-      if (!p.url().startsWith(BASE)) await p.goBack();
-      // The browser may still show the form (the send never left the page), or its own error page.
-      if (!(await p.locator("form[data-lead-form]").count())) await p.goto(BASE + f.path);
       await p.reload();
       await p.waitForFunction(() => /couldn.t confirm/.test(document.querySelector("[data-testid=send-status]").textContent));
       ok((await sendState(p)).busy === null, "the button stayed locked");
@@ -456,7 +452,7 @@ const ok = (v, m) => {
     await p.goto(`${BASE}${FORMS[0].path}`);
     await p.waitForTimeout(300);
     await fillForm(p, FORMS[0]);
-    await holdSends(p);
+    sendMode = "hang";
     await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
     await p.waitForFunction(() => document.querySelector("[data-testid=send-status]").textContent.startsWith("Sending"));
     // Playwright turns off the browser's own back/forward cache, so this is the event that cache fires.
@@ -478,6 +474,67 @@ const ok = (v, m) => {
     await p.context().close();
   });
 
+  await check("the form service shows a Host Error: the visitor stays here, keeps the text, and can email it instead", async () => {
+    for (const width of [320, 1440]) {
+      const p = await open(width);
+      await p.goto(`${BASE}/contact?service=custom-ai`);
+      for (const [k, v] of Object.entries({ ...person, "#message": "Notes & quotes, 50% done?" })) await p.fill(k, v);
+      await p.selectOption("#trade", "HVAC");
+      sendMode = "host-error";
+      await p.locator("form[data-lead-form] button[type=submit]").click();
+      const mail = p.getByTestId("email-instead");
+      await mail.waitFor();
+      const now = await sendState(p);
+      ok(p.url() === `${BASE}/contact?service=custom-ai` && now.busy === null && /couldn.t confirm/.test(now.status), JSON.stringify(now));
+      ok((await p.inputValue("#message")) === "Notes & quotes, 50% done?" && (await p.inputValue("#trade")) === "HVAC", "typed text was lost");
+      const to = new URL(await mail.getAttribute("href"));
+      const body = to.searchParams.get("body");
+      ok(to.pathname === "capitalsitesottawa@gmail.com" && ["TEST - QA", "Test business", "test@example.com", "Notes & quotes, 50% done?", "HVAC"].every((x) => body.includes(x)), body);
+      await p.evaluate(AXE);
+      const v = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.map((x) => x.id));
+      ok(!v.length && (await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)), `accessibility or overflow: ${v}`);
+      await p.screenshot({ path: `${SHOTS}/form-failed-${width}.png` });
+      sendMode = "thanks";
+      posts.length = 0;
+      await p.locator("form[data-lead-form] button[type=submit]").click();
+      await p.waitForURL("**/thanks");
+      ok(posts.length === 1, `${posts.length} sends on the second try`);
+      await p.context().close();
+    }
+  });
+
+  await check("a confirmation that comes after a minute still reaches the thank-you page", async () => {
+    const p = await open(375);
+    await p.clock.install();
+    await p.goto(`${BASE}/contact?service=fix`);
+    await fillForm(p, { fill: FORMS[0].fill });
+    let answer;
+    await p.route("https://formsubmit.co/**", async (route) => {
+      await new Promise((done) => (answer = done));
+      await route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, body: '{"success":"true"}' });
+    });
+    await p.locator("form[data-lead-form] button[type=submit]").click();
+    await p.waitForFunction(() => document.querySelector("[data-testid=send-status]").textContent.startsWith("Sending"));
+    await p.clock.fastForward(70000);
+    await p.getByTestId("email-instead").waitFor();
+    answer();
+    await p.waitForURL("**/thanks");
+    await p.context().close();
+  });
+
+  await check("without JavaScript the form still posts straight to the form service", async () => {
+    const p = await open(375, 900, { javaScriptEnabled: false });
+    await p.gotoEarly(`${BASE}/contact`);
+    for (const [k, v] of Object.entries(person)) await p.locator(k).fill(v);
+    await p.locator("#package").selectOption("Website Fix");
+    sendMode = "thanks";
+    posts.length = 0;
+    await p.locator("form[data-lead-form] button[type=submit]").click();
+    for (let i = 0; i < 50 && !posts.length; i++) await new Promise((done) => setTimeout(done, 100));
+    ok(posts.length === 1 && paths.at(-1) === "/capitalsitesottawa@gmail.com" && posts[0].message === "Held locally" && posts[0]._next === "https://www.capitalsites.ca/thanks", `${paths.at(-1)} ${JSON.stringify(posts)}`);
+    await p.context().close();
+  });
+
   await check("offline: nothing is sent, the text stays, and it sends once the connection is back", async () => {
     const p = await open(375);
     await p.goto(`${BASE}/contact?service=fix`);
@@ -491,7 +548,7 @@ const ok = (v, m) => {
     ok((await p.inputValue("#message")) === "Held locally", "typed text was lost");
     await p.evaluate(() => Object.defineProperty(navigator, "onLine", { value: true, configurable: true }));
     await p.getByRole("button", { name: "Send message" }).click();
-    await p.waitForFunction(() => document.title === "held");
+    await p.getByTestId("email-instead").waitFor();
     ok(posts.length === 1, "didn't send afterwards");
     await p.context().close();
   });
@@ -564,6 +621,13 @@ const ok = (v, m) => {
     ok(!(await box.count()), "the box covers the first screen");
     await p.evaluate(() => window.scrollTo(0, 400));
     await box.waitFor({ timeout: 5000 });
+    // On a phone: a slim bar, and both answers the same size and big enough to tap.
+    for (const width of [320, 390]) {
+      await p.setViewportSize({ width, height: 664 });
+      const [bar, yes, no] = await Promise.all([box, box.getByRole("button", { name: "Allow", exact: true }), box.getByRole("button", { name: "Don't allow" })].map((x) => x.boundingBox()));
+      ok(bar.height <= 76 && yes.height >= 44 && yes.width === no.width && yes.height === no.height && yes.y === no.y && bar.x >= 0 && bar.x + bar.width <= width, JSON.stringify({ width, bar, yes, no }));
+      await p.screenshot({ path: `${SHOTS}/cookie-bar-${width}.png` });
+    }
     ok(!(await p.locator('script[src*="googletagmanager"]').count()), "Google was loaded before a yes");
     await box.getByRole("button", { name: "Don't allow" }).click();
     ok(!(await box.count()), "the box stayed after a no");
