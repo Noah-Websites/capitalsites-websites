@@ -54,7 +54,6 @@ export default function Analytics() {
     setActive(true);
     const saved = readConsent();
     setConsent(saved);
-    setOpen(saved === null);
     if (saved === "granted") startAnalytics();
 
     const onSubmit = (e: Event) => {
@@ -95,6 +94,15 @@ export default function Analytics() {
       window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
     };
   }, []);
+
+  // Ask on arrival, except on Home: there the box would cover the technician's note on a phone, so it waits for a scroll.
+  useEffect(() => {
+    if (!active || readConsent() !== null) return;
+    if (pathname !== "/" || window.scrollY > 0) return setOpen(true);
+    const ask = () => setOpen(true);
+    window.addEventListener("scroll", ask, { once: true, passive: true });
+    return () => window.removeEventListener("scroll", ask);
+  }, [active, pathname]);
 
   // A form was sent and FormSubmit brought the visitor here: count it once, or drop it if analytics is declined.
   useEffect(() => {

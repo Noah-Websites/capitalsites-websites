@@ -148,7 +148,7 @@ const ok = (v, m) => {
     ok((await page.evaluate(() => document.activeElement.textContent.trim())) === "Start again", "focus was lost");
     await page.keyboard.press("Enter");
     await page.getByRole("button", { name: "Not now" }).click();
-    ok((await page.getByTestId("decision").innerText()).startsWith("Left off"), "the second choice did nothing");
+    ok((await page.getByTestId("decision").innerText()).startsWith("Not quoted"), "the second choice did nothing");
   });
 
   await check("the home page says what we build, the example is labelled, and the price is the approved sentence", async () => {
@@ -266,6 +266,8 @@ const ok = (v, m) => {
     ok(!(await listed()).some((x) => /AI (Lead|Receptionist|Admin|Document|Sales|Business|Customer|Workforce)/.test(x)), (await listed()).join());
     await p.goto(`${BASE}/contact?service=ai-lead-manager`);
     await p.waitForFunction(() => document.querySelector("#package").value === "AI Lead Manager");
+    const info = await p.locator("#service-info").innerText();
+    ok(/ready-made product/.test(info) && !/building|in development|for sale/i.test(info), info);
     for (const [k, v] of Object.entries(person)) await p.fill(k, v);
     const sent = await sendHeld(p);
     ok(sent.service === "ai-lead-manager" && sent.package === "AI Lead Manager", JSON.stringify(sent));
@@ -541,6 +543,36 @@ const ok = (v, m) => {
     }
   });
 
+  await check("the Website Plan states its commitment, cancelling and ownership terms", async () => {
+    await page.goto(`${BASE}/websites`);
+    const text = (await page.locator("#website-plan").innerText()).replace(/\s+/g, " ");
+    for (const t of ["12 months.", "$1,188", "with 30 days notice, and we'll help you move your site wherever you want", "Cancelling during the first 12 months: terms confirmed", "yours once your first 12 months are paid"]) ok(text.includes(t), `missing: ${t}`);
+  });
+
+  await check("on a first visit the analytics box waits for a scroll on Home, and loads nothing before a yes", async () => {
+    // The box shows only on the live address, so that address is served from this build here. Nothing goes out.
+    const p = await open(390, 664);
+    const live = "https://www.capitalsites.ca";
+    await p.context().route(`${live}/**`, async (route) => {
+      const u = new URL(route.request().url());
+      const r = await page.request.get(BASE + u.pathname + u.search);
+      await route.fulfill({ status: r.status(), headers: { "content-type": r.headers()["content-type"] || "text/plain" }, body: await r.body() });
+    });
+    const box = p.getByRole("region", { name: "Analytics choice" });
+    await p.goto(live);
+    await p.waitForTimeout(1200);
+    ok(!(await box.count()), "the box covers the first screen");
+    await p.evaluate(() => window.scrollTo(0, 400));
+    await box.waitFor({ timeout: 5000 });
+    ok(!(await p.locator('script[src*="googletagmanager"]').count()), "Google was loaded before a yes");
+    await box.getByRole("button", { name: "Don't allow" }).click();
+    ok(!(await box.count()), "the box stayed after a no");
+    await p.goto(`${live}/about`);
+    await p.waitForTimeout(600);
+    ok(!(await box.count()), "the no was forgotten");
+    await p.context().close();
+  });
+
   await check("the phone menu opens, closes with Escape and returns focus", async () => {
     const p = await open(375, 667);
     await p.goto(BASE);
@@ -556,7 +588,7 @@ const ok = (v, m) => {
     const p = await open(w, h, { reducedMotion: "reduce" });
     for (const r of [...routes, "/contact?service=custom-ai", "/thanks"]) {
       await p.goto(BASE + r);
-      await p.waitForFunction(() => [...document.images].every((i) => i.loading === "lazy" || i.naturalWidth > 0));
+      await p.waitForFunction(() => [...document.images].every((i) => i.naturalWidth > 0));
       await p.screenshot({ path: `${SHOTS}/${name}-${r.replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "") || "home"}.png`, fullPage: true });
     }
     await p.context().close();

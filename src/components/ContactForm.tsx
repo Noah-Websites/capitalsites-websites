@@ -181,7 +181,7 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
             {product && (
               <>
                 <p className="text-[15px] font-semibold text-ink" data-testid="service-price">
-                  {picked.label}: {product.label.toLowerCase()}
+                  {picked.label}
                 </p>
                 <p className="text-[14px] text-ink-2 mt-1 leading-[1.45]" data-testid="service-description">
                   {product.statement}

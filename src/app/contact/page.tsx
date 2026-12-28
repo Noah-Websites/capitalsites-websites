@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 });
 
 /** For old links that name an AI product: its status, worked out on the server from the registry. */
-const status: ProductStatus = Object.fromEntries(resolveAll(registry).map((p) => [p.id, { label: p.policy.label, statement: p.policy.statement }]));
+const status: ProductStatus = Object.fromEntries(resolveAll(registry).map((p) => [p.id, { label: p.policy.label, statement: p.state === "commercially-released" ? p.policy.statement : "We don't sell this as a ready-made product. Tell us about the job, and we'll suggest where to start." }]));
 
 export default function ContactPage() {
   return (

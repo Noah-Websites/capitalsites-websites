@@ -389,7 +389,7 @@ export function firstYearNote(): string {
   return `${planNumbers().firstYear} in the first year`;
 }
 
-/** Payment structure for each offer (Pricing page). */
+/** Payment structure for each offer. */
 export function paymentOf(o: Offer): string {
   if (o.slug === "plan") {
     const n = planNumbers();
@@ -402,7 +402,7 @@ export function paymentOf(o: Offer): string {
   return o.payment;
 }
 
-/** Payment structure rules shown on Pricing (no legal terms beyond these). */
+/** Payment structure published with the earlier setups. No longer on the site; kept because earlier quotes still stand. */
 export const PAYMENT_RULES = {
   oneTimeSetups:
     "50% after the written scope is signed, 50% on successful completion. These services take no payment until they're available.",
@@ -423,75 +423,6 @@ export function allPriceAmounts(): string[] {
     if (o.addOn) out.add(cad(o.addOn.amount));
   }
   return [...out];
-}
-
-/* ---------- availability ---------- */
-
-export const availabilityInfo: Record<Availability, { badge: string; status: string; note: string }> = {
-  available: {
-    badge: "Available",
-    status: "Available",
-    note: "",
-  },
-  pilot: {
-    badge: "Pilot applications open",
-    status: "Founding pilot: applications open",
-    note: "We're accepting applications for up to three founding pilot customers. Installation starts only after the system passes our own testing. No payment is taken before then, and no date is promised.",
-  },
-  reservations: {
-    badge: "Reservations open",
-    status: "Reservations open, subject to successful testing",
-    note: "Reserve a setup now. We confirm and schedule it only after our booking setup passes its testing. No payment is taken before then, and no date is promised.",
-  },
-  validation: {
-    badge: "In validation",
-    status: "In validation: enquiries open",
-    note: "We're validating this service before taking paying customers. Enquiries are open; no payment is taken until it's validated, and no date is promised.",
-  },
-  discovery: {
-    badge: "Quoted per project",
-    status: "Quoted after a free first call",
-    note: "Tell us which tools you use. We check what's possible before we quote.",
-  },
-  "coming-soon": {
-    badge: "Coming soon",
-    status: "Coming soon: join the waitlist",
-    note: "No payment is taken and no date is promised.",
-  },
-};
-
-/* ---------- groups ---------- */
-
-export const groups: { id: GroupId; name: string; title: string; intro: string }[] = [
-  {
-    id: "websites",
-    name: "Websites",
-    title: "Websites.",
-    intro: "A website that works on a phone and sends enquiries to your inbox.",
-  },
-  {
-    id: "operations",
-    name: "Digital Operations",
-    title: "Digital Operations.",
-    intro:
-      "Get enquiries, estimates, bookings and the tools in between working together, in accounts you own. Online Booking is open for enquiries, and we confirm each setup date in writing. Estimate Request Setup and Quote Follow-up are open for founding pilot applications; neither takes payment before it has passed our testing, and no date is promised.",
-  },
-  {
-    id: "care",
-    name: "Digital Care",
-    title: "Digital Care.",
-    intro: "Ongoing care for the operations systems we set up, within limits agreed in writing. Coming soon: join the waitlist.",
-  },
-];
-
-/** The products in a group (the eight products only). */
-export function offersIn(group: GroupId): Offer[] {
-  return offers.filter((o) => o.group === group && !o.unlisted);
-}
-
-/** The products in a group, each followed by the services shown as part of it (price tables, service cards). */
-export function rowsIn(group: GroupId): Offer[] {
-  return serviceList.filter((o) => o.group === group && !o.unlisted);
 }
 
 export function getOffer(slug: OfferSlug): Offer {

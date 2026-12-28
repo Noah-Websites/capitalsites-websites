@@ -2,13 +2,21 @@ import type { ReactNode } from "react";
 import FixTerms from "@/components/FixTerms";
 import { ServiceSchema } from "@/components/marketing";
 import { Check, PageTop, Pill } from "@/components/ui";
-import { contactHref, firstYearNote, getOffer, paymentOf, planNumbers, priceFigure, priceNote, TERMS_NOTE } from "@/data/offers";
+import { contactHref, firstYearNote, getOffer, paymentOf, planNumbers, priceFigure, priceNote, TERMS_NOTE, UNSETTLED_TERMS } from "@/data/offers";
 import { websitesPage } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
 const fix = getOffer("fix");
 const plan = getOffer("plan");
 const n = planNumbers();
+const unsettled = UNSETTLED_TERMS.replace(/^T/, "t");
+/** The Website Plan's terms, as published before the redesign. */
+const planTerms = [
+  { term: "Commitment", text: `${n.months} months.` },
+  { term: "Payment", text: `${paymentOf(plan)} ${TERMS_NOTE}` },
+  { term: "Cancelling", text: `After your first ${n.months} months, yes, with 30 days notice, and we'll help you move your site wherever you want. Cancelling during the first ${n.months} months: ${unsettled}` },
+  { term: "Ownership", text: `The website is yours once your first ${n.months} months are paid. What that covers, such as the design, content, code and domain: ${unsettled}` },
+];
 const description = `Website Fix: one problem fixed for ${priceFigure(fix)}, paid after it works. Website Plan: ${n.upfront} upfront, ${n.monthly}/month. Ottawa, London and across Canada.`;
 export const metadata = pageMeta({ title: "Website Repair and Website Plan, Ontario | CapitalSites", description, path: websitesPage.path });
 
@@ -62,9 +70,14 @@ export default function WebsitesPage() {
             <List title="The build" items={plan.includes} />
             <List title="Every month" items={plan.monthlyIncludes!} />
           </div>
-          <p className="mt-10 text-[17px] leading-[1.5] text-ink-2">
-            {paymentOf(plan)} Your agreement says when the site becomes yours. {TERMS_NOTE}
-          </p>
+          <dl className="mt-12 grid gap-x-14 gap-y-7 md:grid-cols-2">
+            {planTerms.map((t) => (
+              <div key={t.term}>
+                <dt className="text-[17px] font-semibold">{t.term}</dt>
+                <dd className="mt-1 text-[17px] leading-[1.5] text-ink-2">{t.text}</dd>
+              </div>
+            ))}
+          </dl>
         </Offer>
       </div>
       <p className="mx-auto max-w-[620px] px-6 py-20 text-center text-[19px] leading-[1.5] md:py-28">Already have a quote or an agreement with us, for these or anything else? It still stands.</p>

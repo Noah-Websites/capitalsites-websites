@@ -29,7 +29,7 @@ Name the job the owner wants gone, show what could be prepared, and name the per
 - Lead flow: the contact form with `?service=<slug>` preselects (FormSubmit → capitalsitesottawa@gmail.com, with a hidden `service` slug for counting enquiries per product), or the free contractor call on Calendly (`booking` in `src/data/founder.json`), which every main button opens. `/contact?service=fix` is used in live outreach emails and the Instagram bio link and must keep working.
 - Delivery: Noah designs, builds, and launches in 7 days (rebuild), 10–14 days (new site). All work solo; no subcontractors.
 - Stack delivered to clients is typically Next.js / static or a comparable modern framework hosted on Vercel; this is implementation, not product-facing.
-- No payment processing on the marketing site itself. All sales motion is: audit or consult → human conversation → agreement signed off-site.
+- No payment processing on the marketing site itself. All sales motion is: free call → human conversation → agreement signed off-site.
 
 ## Capabilities and Constraints
 

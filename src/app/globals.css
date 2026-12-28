@@ -61,6 +61,7 @@ main { overflow-wrap: break-word; }
 .h-tile { letter-spacing: -0.03em; line-height: 1.08; font-size: clamp(1.875rem, 3.4vw, 2.75rem); }
 .headline { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
 .lead { font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.4; letter-spacing: -0.015em; color: var(--color-ink-2); text-wrap: balance; }
+main p { text-wrap: pretty; }
 .on-dark .lead { color: var(--color-night-muted); }
 .subhead { font-weight: 500; letter-spacing: -0.012em; line-height: 1.3; }
 .tabular { font-variant-numeric: tabular-nums; }

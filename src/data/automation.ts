@@ -28,8 +28,8 @@ export const steps = [
 ];
 
 export const faq: { id: string; q: string; a: string }[] = [
-  { id: "experience", q: "Have you done this before, and will it connect to my software?", a: "CapitalSites is a new company, so there's no contractor project to show you yet. We also haven't connected to Jobber, Housecall Pro, ServiceTitan or QuickBooks, and we aren't a partner of any of them. We check what your program allows before we quote. If it can't connect, an exported file is sometimes enough." },
-  { id: "wrong", q: "What if it gets something wrong?", a: "It sometimes will. That's why a person approves the result, and why the list shows the original words from the note beside each item." },
+  { id: "experience", q: "Have you done this before, and will it connect to my software?", a: "CapitalSites is a new company, so there's no contractor project to show you yet. We also haven't tested a connection to any contractor or accounting software yet, including Jobber, Housecall Pro, ServiceTitan and QuickBooks, and we aren't a partner of any of them. We check what your program allows before we quote. If it can't connect, an exported file is sometimes enough." },
+  { id: "wrong", q: "What if it gets something wrong?", a: "It sometimes will. That's why a person approves the result, and why, in our quote example, the technician's own words sit beside each item." },
   { id: "sends", q: "Will it contact my customers?", a: "Not by itself. It prepares, and someone in your office reads and sends." },
   { id: "decides", q: "What will it never decide?", a: "Safety, diagnosis, final prices and payments. Those stay with you and your licensed people." },
   { id: "cost", q: "What does it cost?", a: "" }, // the approved sentence, from offers.ts

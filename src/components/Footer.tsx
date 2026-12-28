@@ -19,7 +19,7 @@ export default function Footer() {
       <div className="wrap pt-14 pb-28">
         <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-[auto_1fr_1.5fr_1fr] lg:gap-x-20">
           <Link href="/" className="inline-block justify-self-start" aria-label="CapitalSites home">
-            <Image src="/logo-full.png" alt="CapitalSites" width={424} height={411} className="h-24 w-auto" />
+            <Image src="/logo-full.png" alt="CapitalSites" width={424} height={411} className="h-24 w-auto" loading="eager" fetchPriority="low" />
           </Link>
           {cols.map((c) => (
             <div key={c.title}>

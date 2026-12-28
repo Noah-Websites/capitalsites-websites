@@ -31,7 +31,7 @@ function restore(form: HTMLFormElement, draft: Draft, samePage: boolean) {
 }
 
 /**
- * The form around every enquiry (contact, audit, assessment). It's still a plain HTML form that posts straight to the
+ * The form around the enquiry. It's still a plain HTML form that posts straight to the
  * form service, so it works without JavaScript and sends exactly the same fields. This adds only what happens around
  * the send: a second click is ignored while the first is on its way, the visitor is told what's happening, and the
  * button always comes back, whether the service is slow, the connection fails or they return with Back.
@@ -42,7 +42,7 @@ export default function LeadForm({ lead, action, className, onDraft, children }:
   const form = useRef<HTMLFormElement>(null);
   const timers = useRef<number[]>([]);
   const offlineOnce = useRef(false);
-  // For fields that aren't on the page until something is answered, such as the assessment's self-check.
+  // For fields that aren't on the page until something is answered, such as the contractor questions.
   const draftFound = useRef(onDraft);
   useEffect(() => {
     draftFound.current = onDraft;

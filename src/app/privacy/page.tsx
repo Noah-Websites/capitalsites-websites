@@ -36,7 +36,7 @@ export default function PrivacyPage() {
               only to answer your enquiry, your trade and the software you use. Please don&apos;t put passwords, customer
               records or confidential documents in the form.
             </p>
-            <p>You can pick any of these on the form. A link to a service we no longer list picks that service instead.</p>
+            <p>You can pick any of these on the form. A link to a service we no longer list usually picks that service instead.</p>
             <ul className="list-disc pl-6 space-y-1">
               {enquiryTypes.map((t) => (
                 <li key={t}>{t}</li>

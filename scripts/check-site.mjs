@@ -137,7 +137,9 @@ for (const [path, html] of pages) {
   }
 
   const text = decode(body.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ") + ` ${title} ${description}`;
-  for (const re of RETIRED) if (re.test(text)) bad(path, `retired wording: “${text.match(re)[0]}”`);
+  // The one answer about experience and connections may say it, once.
+  const rest = path === "/how-it-works" ? text.replace(/haven.t tested a connection/i, "") : text;
+  for (const re of RETIRED) if (re.test(rest)) bad(path, `retired wording: “${rest.match(re)[0]}”`);
   for (const [re, what] of BANNED) if (re.test(text)) bad(path, `wording: ${what}: “${text.slice(Math.max(0, text.search(re) - 40), text.search(re) + 50)}”`);
 }
 

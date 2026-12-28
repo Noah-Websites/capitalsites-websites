@@ -68,11 +68,12 @@ export function Approve() {
       <p className="mt-1 font-[family-name:var(--font-display)] text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-ink md:text-[42px]">{x.job}</p>
       <p className="mt-5 text-[19px] leading-[1.45] text-ink-2">“{x.quote}”</p>
       <div className="mt-8 min-h-[116px] sm:min-h-[60px]">
+        {/* Always on the page, so a screen reader hears it change. */}
+        <p role="status" data-testid="decision" className={done ? "mb-1 text-[21px] font-semibold tracking-[-0.015em] text-ink" : "sr-only"}>
+          {done === "yes" ? "Approved. You set the price." : done === "no" ? "Not quoted for now." : ""}
+        </p>
         {done ? (
-          <div className="flex min-h-[60px] flex-wrap items-center justify-between gap-x-5 gap-y-2">
-            <p role="status" data-testid="decision" className="text-[21px] font-semibold tracking-[-0.015em] text-ink">
-              {done === "yes" ? "Approved. You set the price." : "Left off the list."}
-            </p>
+          <div>
             <button ref={again} type="button" onClick={() => choose(null)} className="min-h-11 text-[17px] text-ink underline underline-offset-4">
               Start again
             </button>

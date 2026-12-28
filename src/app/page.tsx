@@ -44,7 +44,7 @@ export default function Home() {
         </figure>
       </Screen>
 
-      <Screen id="custom" title="That's one example. Yours is built for you." lead="It isn't a product off the shelf. We start with the office job that slows you down.">
+      <Screen id="custom" title={<><span className="block">That&apos;s one example.</span> <span className="block">Yours is built for you.</span></>} lead="It isn't a product off the shelf. We start with the office job that slows you down.">
         <p className="-mt-6 md:-mt-12">
           <ChevLink href={servicesPage.path}>See other jobs we can take on</ChevLink>
         </p>

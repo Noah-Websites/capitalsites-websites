@@ -9,7 +9,7 @@
  *   characters, and dropped entirely if they look like an email address.
  * - Kept in this browser tab's sessionStorage so they survive moving between pages: gone when the tab closes,
  *   and after 7 days at most. No cookie. A newer tagged link replaces older tags; untagged pages leave them.
- * - The contact, audit and assessment forms add them to the enquiry as hidden fields, only when there are some,
+ * - The contact form adds them to the enquiry as hidden fields, only when there are some,
  *   and only if the visitor sends the form.
  * - If the visitor opens our Calendly booking link, they're added to that link at the moment of the click.
  */

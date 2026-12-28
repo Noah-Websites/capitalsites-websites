@@ -74,7 +74,7 @@ export function PageTop({ title, lead, children }: { title: string; lead?: React
 }
 
 /** One idea, centred, with room around it. */
-export function Screen({ id, title, lead, tone = "white", children }: { id?: string; title: string; lead?: ReactNode; tone?: "white" | "snow" | "black"; children?: ReactNode }) {
+export function Screen({ id, title, lead, tone = "white", children }: { id?: string; title: ReactNode; lead?: ReactNode; tone?: "white" | "snow" | "black"; children?: ReactNode }) {
   const ground = { white: "bg-white", snow: "bg-snow", black: "bg-night text-night-text on-dark" }[tone];
   return (
     <section className={ground} id={id} aria-labelledby={id && `${id}-title`}>
@@ -97,7 +97,7 @@ export function CallScreen({ title = "Which job keeps slipping through?" }: { ti
         <h2 id="call-title" className="h-sec mx-auto max-w-[900px]">
           {title}
         </h2>
-        <p className="mx-auto mt-5 max-w-[560px] text-[19px] leading-[1.45] md:text-[21px]">Tell us on a free call. {CALL.note}</p>
+        <p className="mx-auto mt-5 max-w-[560px] text-balance text-[19px] leading-[1.45] md:text-[21px]">Book a free call. {CALL.note}</p>
         <div className="mt-9">
           <CallButtons center variant="white" />
         </div>
