@@ -5,10 +5,9 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-/* HVAC comes first because it's where the business starts. Website services sit in the smaller list and the footer.
+/* The site speaks to every trade, so no trade has a top link. HVAC and website services sit in the smaller list and the footer.
    The consultation button stays in reach at every width. */
 const links = [
-  { href: "/hvac-automation", label: "HVAC" },
   { href: "/custom-ai", label: "What we can automate" },
   { href: "/custom-ai/how-we-work", label: "How it works" },
   { href: "/resources", label: "Guides" },
@@ -16,6 +15,7 @@ const links = [
 ];
 const more = [
   { href: "/custom-ai/connect-your-software", label: "Your current software" },
+  { href: "/hvac-automation", label: "HVAC automation" },
   { href: "/faq", label: "Questions" },
   { href: "/services", label: "Website services" },
   { href: "/contact", label: "Contact" },

@@ -34,7 +34,7 @@ export const DEMO_LABEL: Record<Exclude<DemoKind, "none">, { name: string; note:
   },
 };
 
-/** Office work at a fictional heating and cooling company. Sums and dates are real arithmetic; people and firms are not. */
+/** Office work at fictional companies: heating (notes, warranty), plumbing (bill) and decks (request). Sums and dates are real arithmetic; people and firms are not. */
 export const scenarios = {
   "service-notes": {
     id: "service-notes",
@@ -76,8 +76,8 @@ export const scenarios = {
       when: "Received December 3",
       body: [
         ["Your order: ", { t: "PO-208", f: "order" }],
-        ["Condensate pump, 2 at 96.00: 192.00"],
-        ["Flexible duct, 4 at 38.50: 154.00"],
+        ["Shut-off valve kit, 2 at 96.00: 192.00"],
+        ["Copper pipe, 4 at 38.50: 154.00"],
         ["Subtotal 346.00, HST 44.98"],
         [{ t: "Total 390.98 CAD", f: "difference" }],
       ],
@@ -102,20 +102,20 @@ export const scenarios = {
       from: "Priya, homeowner",
       when: "Monday, 8:12 a.m.",
       body: [
-        ["Hi, could you do the ", { t: "yearly maintenance on our heat pump", f: "job" }, "?"],
+        ["Hi, could you quote us for ", { t: "new deck boards and a railing", f: "job" }, "?"],
         ["We're at ", { t: "18 Alder Street", f: "address" }, ". ", { t: "Any weekday after 3 works", f: "when" }, "."],
         ["Thanks, Priya"],
       ],
     },
     found: [
-      { f: "job", label: "Job", value: "Heat pump, yearly maintenance" },
+      { f: "job", label: "Job", value: "Quote for new deck boards and railing" },
       { f: "when", label: "Preferred time", value: "Weekdays after 3 p.m." },
       { f: "address", label: "Doesn't match", value: "Your customer list says 81 Alder Street" },
     ],
     unsure: "The two addresses differ. Someone needs to choose, so nothing has been created.",
     output: {
       title: "Draft job record",
-      lines: ["Priya, 18 Alder Street (from the email)", "Heat pump, yearly maintenance", "Weekdays after 3 p.m., no visit booked yet"],
+      lines: ["Priya, 18 Alder Street (from the email)", "Quote for new deck boards and railing", "Weekdays after 3 p.m., no visit booked yet"],
     },
     approve: { label: "Use 18 Alder Street", done: "Approved. In a real setup, the draft would now be ready for your office." },
     hold: { label: "Check with Priya", done: "Held. Nothing is created until the address is settled." },

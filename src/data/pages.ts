@@ -12,6 +12,9 @@ export const CONTENT_DATE = "2026-12-16";
 /** Date of the contractor release. Set it to the release date when the branch is deployed. */
 export const RELEASE_DATE = "2026-12-23";
 
+/** Pages reworded for contractors in every trade. Set it to the release date when the branch is deployed. */
+export const ALL_TRADES_DATE = "2026-12-28";
+
 export type PageEntry = {
   path: string;
   /** Short name for breadcrumbs, menus and cards. */
@@ -28,15 +31,15 @@ export const hvacPage: PageEntry = {
   path: "/hvac-automation",
   name: "HVAC automation",
   blurb: "Office work after a service call: notes, bills, warranty dates and maintenance lists.",
-  priority: 0.95,
+  priority: 0.85,
   updated: RELEASE_DATE,
 };
 export const customAiHub: PageEntry = {
   path: "/custom-ai",
   name: "What we can automate",
   blurb: "Six office jobs for contractors, and what a person still decides.",
-  priority: 0.9,
-  updated: RELEASE_DATE,
+  priority: 0.95,
+  updated: ALL_TRADES_DATE,
 };
 export const howWeWork: PageEntry = {
   path: "/custom-ai/how-we-work",
@@ -57,9 +60,9 @@ export const faqPage: PageEntry = {
   name: "Questions",
   blurb: "Cost, software, mistakes, and what we haven't done yet.",
   priority: 0.7,
-  updated: RELEASE_DATE,
+  updated: ALL_TRADES_DATE,
 };
-export const aboutPage: PageEntry = { path: "/about", name: "About", blurb: "Who we are and how we work.", priority: 0.7, updated: RELEASE_DATE };
+export const aboutPage: PageEntry = { path: "/about", name: "About", blurb: "Who we are and how we work.", priority: 0.7, updated: ALL_TRADES_DATE };
 
 /** The website division. Its address stays /services, so existing links and quotes keep working. */
 export const webHub: PageEntry = {
@@ -137,12 +140,13 @@ export const calculatorPages = {
 
 /** Guides written for contractors. */
 export const contractorGuides = {
-  hvac: {
+  // Written for every trade since December 28, 2026. The address stays, so existing links keep working.
+  choose: {
     path: "/resources/hvac-office-work-to-automate",
-    name: "Which HVAC office work is worth automating?",
+    name: "Which office work is worth automating?",
     blurb: "A way to choose one job, and a list of the ones to leave alone.",
     priority: 0.8,
-    updated: RELEASE_DATE,
+    updated: ALL_TRADES_DATE,
   },
   software: {
     path: "/resources/contractor-software-or-custom-automation",
@@ -193,8 +197,8 @@ export const guidePages = {
 
 /** Every public page above, for the sitemap. */
 export const organicPages: PageEntry[] = [
-  hvacPage,
   customAiHub,
+  hvacPage,
   howWeWork,
   softwarePage,
   faqPage,

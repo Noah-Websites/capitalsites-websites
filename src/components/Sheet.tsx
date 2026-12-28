@@ -30,14 +30,14 @@ export function SheetRows({ rows }: { rows: [string, string][] }) {
 export function ScopeSheet() {
   return (
     <figure>
-      <Sheet title="Scope: service notes into summaries">
+      <Sheet title="Scope: job notes into summaries">
         <SheetRows
           rows={[
-            ["It will", "Turn typed visit notes into a draft summary for the customer"],
+            ["It will", "Turn typed job notes into a draft summary for the customer"],
             ["It won't", "Add a diagnosis, a price or a safety statement, or send anything"],
-            ["It may read", "The visit notes and the customer's name"],
+            ["It may read", "The job notes and the customer's name"],
             ["Approved by", "Your office manager, one draft at a time"],
-            ["Tested on", "Visits you choose, including the awkward ones"],
+            ["Tested on", "Jobs you choose, including the awkward ones"],
             ["Switched off by", "You, at any time, with written steps"],
             ["Price", "Your quote and an estimate of running costs"],
           ]}

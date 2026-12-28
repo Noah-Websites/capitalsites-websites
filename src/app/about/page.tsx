@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "About CapitalSites | Automation for Contractors, Canada",
   description:
-    "CapitalSites is a new Canadian company founded by Noah. It builds custom automation for contractors, starting with HVAC service and maintenance.",
+    "CapitalSites is a new Canadian company founded by Noah. It builds custom automation for contractors in any trade, and looks after websites.",
   path: "/about",
 });
 
@@ -27,7 +27,7 @@ export default function AboutPage() {
       <PageHero
         trail={[aboutPage]}
         title="We build for the office behind the truck."
-        lead="CapitalSites is a new Canadian company that builds custom automation for contractors. HVAC service and maintenance companies are where we're starting."
+        lead="CapitalSites is a new Canadian company that builds custom automation for contractors, whatever the trade. We start with the office job that keeps coming back."
       >
         <Pill href={CONSULT.href}>{CONSULT.label}</Pill>
         <ChevLink href={customAiHub.path}>What we can automate</ChevLink>

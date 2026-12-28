@@ -9,9 +9,9 @@ import { pageMeta, SITE_URL } from "@/lib/seo";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-poppins" });
 
-const SITE_TITLE = "AI Automation for Contractors | CapitalSites";
+const SITE_TITLE = "AI Automation for Canadian Contractors | CapitalSites";
 const SITE_DESCRIPTION =
-  "Custom automation for HVAC, plumbing and electrical companies: service notes, supplier bills and job details, with your team approving the result.";
+  "Custom automation for Canadian contractors: job notes, supplier bills and customer requests prepared for you, with your team approving the result.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,9 +30,9 @@ const ORG_SCHEMA = {
       logo: `${SITE_URL}/logo-full.png`,
       email: "capitalsitesottawa@gmail.com",
       description:
-        "Canadian company that builds custom AI automation for contractors, starting with HVAC service and maintenance companies. Works remotely with contractors in Ontario and across Canada.",
+        "Canadian company that builds custom AI automation for contractors in any trade. Works remotely with contractors in Ontario and across Canada.",
       slogan: "Better systems. Better business.",
-      knowsAbout: ["HVAC office automation", "Contractor workflow automation", "Custom AI solutions", "Software integration", "Website development"],
+      knowsAbout: ["Contractor workflow automation", "Office automation for contractors", "Custom AI solutions", "Software integration", "Website development"],
       areaServed: [
         { "@type": "AdministrativeArea", name: "Ontario" },
         { "@type": "Country", name: "Canada" },

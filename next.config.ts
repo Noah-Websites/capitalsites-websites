@@ -16,10 +16,10 @@ const nextConfig: NextConfig = {
       { source: "/products", destination: "/custom-ai", permanent: true },
       { source: "/products/:slug", destination: "/custom-ai", permanent: true },
       { source: "/custom-ai/reduce-admin-work", destination: "/custom-ai", permanent: true },
-      { source: "/custom-ai/industries/contractors", destination: "/hvac-automation", permanent: true },
+      { source: "/custom-ai/industries/contractors", destination: "/custom-ai", permanent: true },
       { source: "/custom-ai/capture-every-enquiry", destination: "/resources/stop-missing-customer-enquiries", permanent: true },
       { source: "/solutions", destination: "/services", permanent: true },
-      { source: "/solutions/contractors", destination: "/hvac-automation", permanent: true },
+      { source: "/solutions/contractors", destination: "/custom-ai", permanent: true },
       { source: "/solutions/:slug", destination: "/services", permanent: true },
       // Concept demos moved to static pages under /demos (Dec 2026 portfolio upgrade).
       ...["fade-and-co", "ember-kitchen", "maison-noir", "ironhill"].map((slug) => ({

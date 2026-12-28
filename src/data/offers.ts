@@ -527,7 +527,7 @@ export const aiEnquiries: ContactOption[] = [
     label: "Custom AI consultation",
     display: "Free automation consultation",
     group: "Automation for contractors",
-    placeholder: "For example: every evening I rewrite the technicians' notes so we can send them to customers. It's about ten visits a day.",
+    placeholder: "For example: every evening I rewrite the crew's notes so we can send them to customers. It's about ten jobs a day.",
   },
   ...(
     [

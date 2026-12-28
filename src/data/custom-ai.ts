@@ -23,9 +23,9 @@ export type Workflow = {
 export const workflows: Workflow[] = [
   {
     id: "service-notes",
-    name: "Service notes into customer summaries",
-    question: "Does someone rewrite the technician's notes before the customer sees them?",
-    could: "The typed notes become a draft summary in plain language. It uses only what the technician wrote, so it adds no diagnosis, price or safety statement.",
+    name: "Job notes into customer summaries",
+    question: "Does someone rewrite the crew's notes before the customer sees them?",
+    could: "The typed notes become a draft summary in plain language. It uses only what the notes say, so it adds no diagnosis, price or safety statement.",
     person: "Someone in your office reads it, edits it and sends it.",
     sheet: { title: "Draft summary", text: "Today we cleaned the burners and changed your filter. We recommend replacing the humidifier pad, which has scale on it. The blower was louder than last year, and we'd like to check it again in spring.", waiting: "Read it before it goes out" },
     kind: "AI reads and drafts",
@@ -33,19 +33,19 @@ export const workflows: Workflow[] = [
   {
     id: "recommended-work",
     name: "Recommended work into a quote list",
-    question: "When a technician notes that a part should be replaced, who makes sure it gets quoted?",
-    could: "Recommended work found in typed notes goes on one list, with the technician's own words beside each item.",
+    question: "When someone on site notes extra work a customer needs, who makes sure it gets quoted?",
+    could: "Recommended work found in typed notes goes on one list, with the original words from the notes beside each item.",
     person: "You check the list against the notes and decide what to quote.",
-    sheet: { title: "To quote", rows: [["Tran, Tuesday", "Humidifier pad: “scaled up, should be replaced”"], ["Bouchard, Monday", "Thermostat: “screen hard to read, wants a new one”"]], waiting: "Decide what to quote" },
+    sheet: { title: "To quote", rows: [["Tran, Tuesday", "Humidifier pad: “scaled up, should be replaced”"], ["Bouchard, Monday", "Gutter: “pulling away at the back corner, needs new brackets”"]], waiting: "Decide what to quote" },
     kind: "AI reads and drafts",
   },
   {
     id: "service-requests",
     name: "Emailed requests into draft job records",
     question: "Do requests arrive as long emails that someone has to retype?",
-    could: "The name, address, equipment and preferred times are picked out into a draft record. Anything missing becomes a question ready to send.",
+    could: "The name, address, job details and preferred times are picked out into a draft record. Anything missing becomes a question ready to send.",
     person: "The office checks the draft. Emergencies and safety concerns always go straight to a person.",
-    sheet: { title: "Draft job", rows: [["Customer", "Priya"], ["Job", "Heat pump, yearly maintenance"], ["When", "Weekdays after 3 p.m."], ["Address", "Email says 18 Alder Street, your list says 81"]], waiting: "Which address?" },
+    sheet: { title: "Draft job", rows: [["Customer", "Priya"], ["Job", "Quote for new deck boards and railing"], ["When", "Weekdays after 3 p.m."], ["Address", "Email says 18 Alder Street, your list says 81"]], waiting: "Which address?" },
     kind: "AI reads and drafts",
   },
   {
@@ -72,7 +72,7 @@ export const workflows: Workflow[] = [
     question: "Before the season starts, do you know which maintenance customers have no visit booked?",
     could: "Your maintenance list is compared with your calendar, and the customers without a visit are listed.",
     person: "You decide who to contact and when. Some contractor software already does this, so we check yours first.",
-    sheet: { title: "No visit booked", rows: [["Bouchard", "Furnace, last visit November 2025"], ["Singh", "Heat pump, last visit October 2025"], ["Marsh", "Furnace, last visit December 2025"]], waiting: "Choose who to call" },
+    sheet: { title: "No visit booked", rows: [["Bouchard", "Furnace, last visit November 2025"], ["Singh", "Backup generator, last visit October 2025"], ["Marsh", "Roof inspection, last visit December 2025"]], waiting: "Choose who to call" },
     kind: "Fixed rules, no AI needed",
   },
 ];
@@ -122,7 +122,7 @@ export const safeguards: { title: string; text: string }[] = [
  * never a promise: each case is checked for its data and its risks first.
  */
 export const staysWithPeople: { never: string; maybe: string }[] = [
-  { never: "Deciding whether equipment or a home is safe", maybe: "Listing which inspections and certificates are due, from dates you enter" },
+  { never: "Deciding whether a site, a home or equipment is safe", maybe: "Listing which inspections and certificates are due, from dates you enter" },
   { never: "Final prices and promises to customers", maybe: "Gathering the job details someone needs before they price it" },
   { never: "Moving money or running payroll", maybe: "Gathering bills or timesheets for the person who handles payment" },
   { never: "Decisions about hiring, credit or a person's job", maybe: "Putting applications in one place, unranked, for a person to read" },
@@ -157,7 +157,7 @@ export const faq: { title: string; items: (QA & { id: string })[] }[] = [
       { id: "sends", q: "Will it send messages to customers by itself?", a: "No. It prepares drafts, and a person in your office reads and sends them." },
       { id: "data", q: "Is our information used to train someone's AI?", a: "That depends on the AI service and the plan you choose. We explain the terms of the one we recommend, in writing, before you decide." },
       { id: "phone", q: "Can it answer our phone?", a: "We don't offer phone or voice systems. Ask the company behind your contractor software whether it does." },
-      { id: "technical", q: "Will it make technical or safety decisions?", a: "No. Diagnosis, gas, refrigerant and electrical decisions stay with your licensed people. A system can prepare the paperwork around them." },
+      { id: "technical", q: "Will it make technical or safety decisions?", a: "No. Diagnosis, structural, gas, refrigerant and electrical decisions stay with your qualified and licensed people. A system can prepare the paperwork around them." },
     ],
   },
   {
@@ -166,7 +166,7 @@ export const faq: { title: string; items: (QA & { id: string })[] }[] = [
       { id: "customers", q: "Which contractors have you worked with?", a: "None yet. We're a new company and have no customer stories to show. The examples on this site are made up and labelled that way. You'd see your own system working on test examples before it touches real work." },
       { id: "product", q: "Do you sell a ready-made AI product?", a: "No. We have prototypes that we use to learn, but nothing you can buy off the shelf. What we offer is work built around one job in your company." },
       { id: "who", q: "Who would we work with?", a: "Noah, who founded CapitalSites, plans and builds each project and stays your contact throughout." },
-      { id: "trades", q: "Do you only work with HVAC companies?", a: "HVAC service and maintenance is where we're starting. Plumbing and electrical companies often have similar office work, so please ask." },
+      { id: "trades", q: "Which trades do you work with?", a: "Any trade can ask: renovation, roofing, electrical, plumbing, HVAC, landscaping or another. We don't have a contractor customer in any of them yet. What matters most is whether the office job repeats, so that's where the first call starts." },
       { id: "area", q: "Where do you work?", a: "Remotely, with contractors in Ontario and the rest of Canada." },
     ],
   },

@@ -111,7 +111,7 @@ export default function HvacPage() {
           rarely the most impressive one. Our guide walks you through the choice, and you can do it without us.
         </p>
         <p className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-          <ChevLink href={contractorGuides.hvac.path}>How to choose the first job</ChevLink>
+          <ChevLink href={contractorGuides.choose.path}>How to choose the first job</ChevLink>
           <ChevLink href={customAiHub.path}>All six jobs we could take on</ChevLink>
         </p>
       </Section>

@@ -8,7 +8,7 @@ import CookieSettingsButton from "@/components/CookieSettingsButton";
 const toLink = (p: { path: string; name: string }) => ({ href: p.path, label: p.name });
 
 const cols = [
-  { title: "For contractors", links: [hvacPage, customAiHub, howWeWork, softwarePage, faqPage].map(toLink) },
+  { title: "For contractors", links: [customAiHub, howWeWork, softwarePage, hvacPage, faqPage].map(toLink) },
   {
     title: "Guides",
     links: [

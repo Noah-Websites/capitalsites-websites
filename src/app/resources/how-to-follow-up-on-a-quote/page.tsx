@@ -14,10 +14,10 @@ export default function QuotesGuide() {
       page={page}
       description={description}
       lead="Silence usually means busy, not no. Three short messages are enough to find out, and none of them has to feel pushy."
-      related={[guidePages.enquiries, contractorGuides.hvac, calculatorPages.missed, calculatorPages.admin]}
+      related={[guidePages.enquiries, contractorGuides.choose, calculatorPages.missed, calculatorPages.admin]}
       closing={{
         title: "Who remembers what to quote?",
-        text: "If recommended work gets lost in technicians' notes, tell us how you track it today. The first call is free.",
+        text: "If recommended work gets lost in job notes, tell us how you track it today. The first call is free.",
         primary: CONSULT,
       }}
     >

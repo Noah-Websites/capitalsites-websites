@@ -59,7 +59,7 @@ export default function SoftwareGuide() {
       page={page}
       description={description}
       lead="If your software already does it, use that. We build custom automation, and we'd still give you the same advice. Here's how to tell the two apart."
-      related={[contractorGuides.hvac, softwarePage, calculatorPages.admin, hvacPage]}
+      related={[contractorGuides.choose, softwarePage, calculatorPages.admin, hvacPage]}
       closing={{
         title: "Not sure which one you need?",
         text: "Tell us the job and the software you use. The first call is free, and “use the setting you already have” is a possible answer.",

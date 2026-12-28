@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GoRows, PageHero } from "@/components/ai";
-import { customAiHub, hvacPage, webHub } from "@/data/pages";
+import { customAiHub, webHub } from "@/data/pages";
 
 export const metadata: Metadata = {
   title: "Page not found | CapitalSites",
@@ -17,7 +17,6 @@ export default function NotFound() {
         <GoRows
           headingLevel={2}
           items={[
-            { title: "HVAC automation", text: hvacPage.blurb, href: hvacPage.path },
             { title: "What we can automate", text: customAiHub.blurb, href: customAiHub.path },
             { title: "Website services", text: "Website repair, new websites and booking.", href: webHub.path },
             { title: "Contact", text: "Tell us what you were looking for.", href: "/contact" },

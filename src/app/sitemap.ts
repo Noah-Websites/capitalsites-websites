@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { RELEASE_DATE, organicPages } from "@/data/pages";
+import { ALL_TRADES_DATE, RELEASE_DATE, organicPages } from "@/data/pages";
 
 const BASE = "https://www.capitalsites.ca";
 
 /** lastmod is set only on pages whose content materially changed, on the date it changed. */
 const pages: { path: string; priority: number; lastModified?: string }[] = [
-  { path: "", priority: 1, lastModified: RELEASE_DATE },
+  { path: "", priority: 1, lastModified: ALL_TRADES_DATE },
   { path: "/pricing", priority: 0.6 },
   { path: "/services", priority: 0.6, lastModified: RELEASE_DATE },
   // Contractor, service, assessment and resource pages, from src/data/pages.ts.
@@ -15,7 +15,7 @@ const pages: { path: string; priority: number; lastModified?: string }[] = [
     lastModified: p.updated,
   })),
   { path: "/demo", priority: 0.4 },
-  { path: "/about", priority: 0.7, lastModified: RELEASE_DATE },
+  { path: "/about", priority: 0.7, lastModified: ALL_TRADES_DATE },
   { path: "/contact", priority: 0.8, lastModified: RELEASE_DATE },
   { path: "/audit", priority: 0.5 },
   { path: "/portfolio", priority: 0.4, lastModified: "2026-12-14" },

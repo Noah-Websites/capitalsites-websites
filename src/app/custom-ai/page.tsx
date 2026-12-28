@@ -7,7 +7,7 @@ import { calculatorPages, contractorGuides, customAiHub, howWeWork, hvacPage } f
 import { pageMeta } from "@/lib/seo";
 
 const description =
-  "Contractor workflow automation for six office jobs: service notes, quote lists, requests, supplier bills, warranty dates and maintenance visits.";
+  "Contractor workflow automation for six office jobs: job notes, quote lists, requests, supplier bills, warranty dates and maintenance visits.";
 export const metadata = pageMeta({ title: "Contractor Workflow Automation: Six Jobs | CapitalSites", description, path: customAiHub.path });
 
 export default function WhatWeAutomatePage() {
@@ -67,21 +67,21 @@ export default function WhatWeAutomatePage() {
           </div>
         </div>
         <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-          <ChevLink href={contractorGuides.hvac.path}>How to choose the first job</ChevLink>
+          <ChevLink href={contractorGuides.choose.path}>How to choose the first job</ChevLink>
           <ChevLink href={calculatorPages.admin.path}>Work out what it costs you now</ChevLink>
         </p>
       </Section>
 
-      <Section id="trades" tone="snow" title="HVAC first. Plumbing and electrical welcome.">
+      <Section id="trades" tone="snow" title="Whatever your trade.">
         <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2 text-[19px] leading-[1.55]">
           <p>
-            We&apos;re starting with HVAC service and maintenance companies, because one visit there leads to so much paperwork:
-            notes, recommended parts, warranty dates and next season&apos;s maintenance.{" "}
-            <ChevLink href={hvacPage.path}>HVAC automation</ChevLink>
+            Renovation, roofing, electrical, plumbing, HVAC, landscaping: the work on site is different, but the office may still
+            be rewriting notes, checking supplier bills and retyping requests. We start with that job, not with the trade.
           </p>
           <p className="text-ink-2">
-            Plumbing and electrical service companies often have the same kinds of office work: technicians&apos; notes, supplier
-            bills and emailed requests. We haven&apos;t specialized in those trades, so we&apos;d ask more questions on the first call.
+            We&apos;re new and don&apos;t have a contractor customer in any trade yet, so expect questions about how yours works. To
+            see one trade followed from start to finish, read the HVAC page.{" "}
+            <ChevLink href={hvacPage.path}>HVAC automation</ChevLink>
           </p>
         </div>
       </Section>

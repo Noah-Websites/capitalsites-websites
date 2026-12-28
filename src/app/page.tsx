@@ -9,9 +9,9 @@ import { calculatorPages, contractorGuides, customAiHub, howWeWork, hvacPage, so
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "AI Automation for Contractors | CapitalSites",
+  title: "AI Automation for Canadian Contractors | CapitalSites",
   description:
-    "Custom automation for HVAC, plumbing and electrical companies: service notes, supplier bills and job details, with your team approving the result.",
+    "Custom automation for Canadian contractors: job notes, supplier bills and customer requests prepared for you, with your team approving the result.",
   path: "/",
 });
 
@@ -30,13 +30,13 @@ export default function Home() {
           <h1 className="h-hero max-w-[1080px] text-[clamp(2.5rem,6vw,4.75rem)]!">AI automation for contractors, one office job at a time.</h1>
           <div className="mt-7 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <p className="lead max-w-[640px]">
-              Rewriting service notes. Comparing supplier bills with orders. Typing the same address twice. CapitalSites builds custom
-              automation for HVAC, plumbing and electrical companies that does the repetitive part and leaves the decision to you.
+              Rewriting job notes. Comparing supplier bills with orders. Typing the same address twice. CapitalSites builds custom
+              automation for Canadian contractors, whatever your trade. It does the repetitive part and leaves the decision to you.
             </p>
             <div className="flex flex-wrap gap-3">
               <Pill href={CONSULT.href}>{CONSULT.label}</Pill>
-              <Pill href={hvacPage.path} variant="ghost">
-                See it for HVAC
+              <Pill href={customAiHub.path} variant="ghost">
+                What we can automate
               </Pill>
             </div>
           </div>
@@ -60,7 +60,7 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Stage title="See one job go through." lead="Made-up examples from a heating and cooling company. You make the last decision." show={["service-notes", "supplier-bill", "service-request"]} />
+      <Stage title="See one job go through." lead="Made-up examples from a heating company, a plumber and a deck builder. You make the last decision." show={["service-notes", "supplier-bill", "service-request"]} />
 
       <Section id="different" title="We check your software before we build anything." lead="Generic AI tools come ready-made, and your office has to fit around them. We start with how your office works now.">
         <ol className="grid gap-x-10 gap-y-10 md:grid-cols-3">
@@ -123,9 +123,9 @@ export default function Home() {
           </div>
           <GoRows
             items={[
-              { title: "HVAC service and maintenance", text: "Where we're starting, from the first request to the warranty date.", href: hvacPage.path },
-              { title: "Plumbing and electrical", text: "Similar office work, with the same rules about who decides.", href: `${customAiHub.path}#trades` },
-              { title: "Not sure what to automate?", text: contractorGuides.hvac.blurb, href: contractorGuides.hvac.path },
+              { title: "Any trade", text: "Renovation, roofing, electrical, plumbing, landscaping: start with the office job, not the trade.", href: `${customAiHub.path}#trades` },
+              { title: "HVAC service and maintenance", text: "One job followed through the office, from the first request to the warranty date.", href: hvacPage.path },
+              { title: "Not sure what to automate?", text: contractorGuides.choose.blurb, href: contractorGuides.choose.path },
             ]}
           />
         </div>

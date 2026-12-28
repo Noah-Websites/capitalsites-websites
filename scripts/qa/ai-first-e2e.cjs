@@ -122,8 +122,8 @@ const ok = (v, m) => {
 
   await check("old addresses still work", async () => {
     for (const [from, to] of [["/silentstack", "/services"], ["/silentstack/x", "/services"], ["/portfolio/ironhill", "/demos/ironhill/index.html"],
-      ["/products", "/custom-ai"], ["/products/ai-lead-manager", "/custom-ai"], ["/products/ai-workforce", "/custom-ai"], ["/custom-ai/reduce-admin-work", "/custom-ai"], ["/custom-ai/industries/contractors", "/hvac-automation"],
-      ["/custom-ai/capture-every-enquiry", "/resources/stop-missing-customer-enquiries"], ["/solutions", "/services"], ["/solutions/contractors", "/hvac-automation"], ["/solutions/automotive", "/services"]]) {
+      ["/products", "/custom-ai"], ["/products/ai-lead-manager", "/custom-ai"], ["/products/ai-workforce", "/custom-ai"], ["/custom-ai/reduce-admin-work", "/custom-ai"], ["/custom-ai/industries/contractors", "/custom-ai"],
+      ["/custom-ai/capture-every-enquiry", "/resources/stop-missing-customer-enquiries"], ["/solutions", "/services"], ["/solutions/contractors", "/custom-ai"], ["/solutions/automotive", "/services"]]) {
       const first = await page.request.get(`${BASE}${from}?utm_source=qa`, { maxRedirects: 0 });
       ok(first.status() === 308, `${from} answered ${first.status()}`);
       await page.goto(`${BASE}${from}?utm_source=qa`);
