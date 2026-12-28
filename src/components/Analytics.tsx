@@ -40,9 +40,6 @@ function destination(href: string) {
   return href.split("#")[0] || "/";
 }
 
-/** The same for both answers, so neither is easier to pick. */
-const CHOICE = "pill pill-sm pill-ghost min-h-11 max-sm:px-3! max-sm:text-[13px]! whitespace-nowrap";
-
 export default function Analytics() {
   const pathname = usePathname();
   const [active, setActive] = useState(false);
@@ -136,30 +133,26 @@ export default function Analytics() {
     <div
       role="region"
       aria-label="Analytics choice"
-      // Kept clear of the "Powered by Netlify" badge that Netlify injects at the bottom right (64 px tall, always on
-      // top). On phones a slim bar; from sm up a small card.
-      className="fixed z-[70] inset-x-3 bottom-[72px] sm:inset-x-auto sm:right-6 sm:bottom-20 sm:w-[400px]"
+      // bottom-20 keeps both buttons clear of the "Powered by Netlify" badge that Netlify injects at the bottom
+      // right (64 px tall, always on top); at bottom-4/bottom-6 it covered the lower half of "Don't allow".
+      className="fixed z-[70] inset-x-4 bottom-20 sm:inset-x-auto sm:right-6 sm:bottom-20 sm:w-[400px]"
     >
-      <div className="flex items-center gap-x-3 gap-y-2 rounded-[20px] max-[359px]:flex-wrap bg-white py-2 pl-4 pr-2 ring-1 ring-line shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)] sm:block sm:rounded-[28px] sm:p-6">
-        <p className="min-w-0 flex-1 max-[359px]:basis-full text-[13px] leading-[1.35] text-ink-2 sm:text-[14px] sm:leading-[1.5]">
-          <strong className="font-semibold text-ink">
-            <span className="sm:hidden">Count visits with Google Analytics?</span>
-            <span className="max-sm:hidden">Can we use Google Analytics?</span>
-          </strong>{" "}
-          <span className="max-sm:hidden">
-            It shows us which pages and buttons get used. It never gets your name, email or anything you type, and it stays
-            off unless you allow it.{" "}
-          </span>
-          {consent && <span>It&apos;s {consent === "granted" ? "on" : "off"} now. </span>}
+      <div className="bg-white ring-1 ring-line rounded-[28px] p-5 sm:p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)]">
+        <p className="text-[14px] leading-[1.5] text-ink-2">
+          <strong className="font-semibold text-ink">Can we use Google Analytics?</strong> It shows us which pages and
+          buttons get used. It never gets your name, email or anything you type, and it stays off unless you allow it.{" "}
           <Link href="/privacy" className="text-ink underline underline-offset-3 hover:text-red">
             Privacy
           </Link>
         </p>
-        <div className="grid shrink-0 grid-cols-2 gap-2 max-[359px]:w-full sm:mt-4 sm:gap-3">
-          <button ref={firstButton} type="button" className={CHOICE} onClick={() => choose("granted")}>
+        {consent && (
+          <p className="mt-2 text-[14px] text-ink-2">Right now it&apos;s {consent === "granted" ? "on" : "off"}.</p>
+        )}
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <button ref={firstButton} type="button" className="pill pill-sm pill-ghost" onClick={() => choose("granted")}>
             Allow
           </button>
-          <button type="button" className={CHOICE} onClick={() => choose("denied")}>
+          <button type="button" className="pill pill-sm pill-ghost" onClick={() => choose("denied")}>
             Don&apos;t allow
           </button>
         </div>

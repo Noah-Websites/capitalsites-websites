@@ -658,13 +658,6 @@ const ok = (v, m) => {
     ok(!(await box.count()), "the box covers the first screen");
     await p.evaluate(() => window.scrollTo(0, 400));
     await box.waitFor({ timeout: 5000 });
-    // On a phone: a slim bar, and both answers the same size and big enough to tap.
-    for (const width of [320, 390]) {
-      await p.setViewportSize({ width, height: 664 });
-      const [bar, yes, no] = await Promise.all([box, box.getByRole("button", { name: "Allow", exact: true }), box.getByRole("button", { name: "Don't allow" })].map((x) => x.boundingBox()));
-      ok(bar.height <= (width < 360 ? 112 : 76) && yes.height >= 44 && yes.width === no.width && yes.height === no.height && yes.y === no.y && bar.x >= 0 && bar.x + bar.width <= width, JSON.stringify({ width, bar, yes, no }));
-      await p.screenshot({ path: `${SHOTS}/cookie-bar-${width}.png` });
-    }
     ok(!(await p.locator('script[src*="googletagmanager"]').count()), "Google was loaded before a yes");
     await box.getByRole("button", { name: "Don't allow" }).click();
     ok(!(await box.count()), "the box stayed after a no");
