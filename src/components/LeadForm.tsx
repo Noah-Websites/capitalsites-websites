@@ -3,9 +3,11 @@
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { noteConfirmed, noteSending, readSent, type Draft } from "@/lib/form-sent";
 
-/** When the form service is slow, say so; after a minute, let the visitor try again. */
+/** When the form service is slow, say so. Its confirmations have taken 86 seconds, so wait longer than that before letting the visitor try again. */
 export const SLOW_MS = 15_000;
-export const UNLOCK_MS = 60_000;
+export const UNLOCK_MS = 100_000;
+/** Told to a form the visitor came back to, when an earlier send is confirmed after all. */
+const CONFIRMED_EVENT = "cs-form-confirmed";
 
 type Status = "idle" | "sending" | "slow" | "timeout" | "failed" | "offline" | "returned" | "confirmed";
 const StatusContext = createContext<{ status: Status; mailHref: string }>({ status: "idle", mailHref: "" });
@@ -31,8 +33,8 @@ function mailWith(form: HTMLFormElement) {
 async function send(action: string, form: HTMLFormElement) {
   const fields = new URLSearchParams([...new FormData(form)].map(([k, v]) => [k, String(v)]));
   try {
-    // keepalive: the send carries on if the visitor moves to another page.
-    const r = await fetch(backgroundAddress(action), { method: "POST", headers: { Accept: "application/json" }, body: fields, keepalive: true });
+    // keepalive: the send carries on if the visitor leaves. Browsers refuse it above 64 KB.
+    const r = await fetch(backgroundAddress(action), { method: "POST", headers: { Accept: "application/json" }, body: fields, keepalive: String(fields).length < 60_000 });
     return r.ok && String(((await r.json()) as { success?: unknown }).success) === "true";
   } catch {
     return false;
@@ -64,6 +66,7 @@ export default function LeadForm({ lead, action, className, onDraft, children }:
   const [status, setStatus] = useState<Status>("idle");
   const [mailHref, setMailHref] = useState("");
   const attempt = useRef(0);
+  const here = useRef(true);
   const busy = useRef(false);
   const form = useRef<HTMLFormElement>(null);
   const timers = useRef<number[]>([]);
@@ -75,7 +78,7 @@ export default function LeadForm({ lead, action, className, onDraft, children }:
   });
 
   useEffect(() => {
-    const attempts = attempt;
+    here.current = true;
     const release = () => {
       timers.current.forEach(clearTimeout);
       timers.current = [];
@@ -101,11 +104,16 @@ export default function LeadForm({ lead, action, className, onDraft, children }:
     const onShow = (e: PageTransitionEvent) => {
       if (e.persisted) cameBack();
     };
+    const onConfirmed = () => {
+      if (!busy.current) setStatus("confirmed");
+    };
     cameBack();
     window.addEventListener("pageshow", onShow);
+    window.addEventListener(CONFIRMED_EVENT, onConfirmed);
     return () => {
       release();
-      attempts.current++; // a send that finishes later must not move a visitor who has gone elsewhere
+      here.current = false; // a send that finishes later must not move a visitor who has gone elsewhere
+      window.removeEventListener(CONFIRMED_EVENT, onConfirmed);
       window.removeEventListener("pageshow", onShow);
     };
   }, [lead]);
@@ -138,18 +146,22 @@ export default function LeadForm({ lead, action, className, onDraft, children }:
         setStatus("timeout");
       }, UNLOCK_MS),
     ];
-    // Still listening after a minute: the service has confirmed as late as 86 seconds.
     const accepted = await send(action, sent);
-    if (accepted) noteConfirmed();
-    if (mine !== attempt.current) return;
-    if (accepted) return window.location.assign("/thanks");
+    if (accepted) {
+      // Whichever send it was, even one the visitor has already repeated: the message is with us.
+      noteConfirmed();
+      if (here.current) window.location.assign("/thanks");
+      else window.dispatchEvent(new Event(CONFIRMED_EVENT));
+      return;
+    }
+    if (!here.current || mine !== attempt.current) return;
     timers.current.forEach(clearTimeout);
     busy.current = false;
     setStatus("failed");
   };
 
   return (
-    <form ref={form} action={action} method="POST" data-lead-form={lead} className={className} onSubmit={onSubmit}>
+    <form ref={form} action={action} method="POST" data-lead-form={lead} className={className} onSubmit={onSubmit} onInput={(e) => mailHref && setMailHref(mailWith(e.currentTarget))}>
       <StatusContext.Provider value={{ status, mailHref }}>{children}</StatusContext.Provider>
     </form>
   );

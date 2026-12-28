@@ -323,7 +323,7 @@ const ok = (v, m) => {
   for (const f of FORMS) {
     const name = f.path.split("?")[0];
     for (const width of [375, 1440]) {
-      await check(`${name} at ${width}: repeat clicks send once, and the button comes back after a minute`, async () => {
+      await check(`${name} at ${width}: repeat clicks send once, and the button comes back when the wait is over`, async () => {
         const p = await open(width);
         await p.clock.install();
         await p.goto(BASE + f.path);
@@ -344,9 +344,9 @@ const ok = (v, m) => {
         await p.clock.fastForward(16000);
         ok((await sendState(p)).status.startsWith("Still sending"), "no slow notice");
         ok(posts.length === 1, `${posts.length} messages sent`);
-        await p.clock.fastForward(46000);
+        await p.clock.fastForward(86000);
         const after = await sendState(p);
-        ok(after.busy === null && after.button === f.button && after.status.includes("send it again"), `after a minute: ${JSON.stringify(after)}`);
+        ok(after.busy === null && after.button === f.button && after.status.includes("send it again"), `after the wait: ${JSON.stringify(after)}`);
         for (const [k, val] of Object.entries(f.fill)) ok((await p.inputValue(k)).endsWith(val), `${k} was lost`);
         ok(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "overflow");
         await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
@@ -503,22 +503,59 @@ const ok = (v, m) => {
     }
   });
 
-  await check("a confirmation that comes after a minute still reaches the thank-you page", async () => {
-    const p = await open(375);
-    await p.clock.install();
+  // Holds every answer until the test gives it.
+  const heldAnswers = async (p) => {
+    const answers = [];
+    await p.route("https://formsubmit.co/**", async (route) => {
+      const success = await new Promise((done) => answers.push(done));
+      await route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ success: String(success) }) }).catch(() => {});
+    });
+    return async (n) => {
+      for (let i = 0; i < 50 && answers.length <= n; i++) await new Promise((done) => setTimeout(done, 100));
+      ok(answers.length === n + 1, `${answers.length} sends, not ${n + 1}`);
+      return answers[n];
+    };
+  };
+
+  await check("a very late confirmation still reaches the thank-you page, even after the visitor sent it again", async () => {
+    for (const again of [false, true]) {
+      const p = await open(375);
+      await p.clock.install();
+      await p.goto(`${BASE}/contact?service=fix`);
+      await fillForm(p, { fill: FORMS[0].fill });
+      const answer = await heldAnswers(p);
+      const button = p.locator("form[data-lead-form] button[type=submit]");
+      await button.click();
+      const first = await answer(0);
+      await p.clock.fastForward(101000);
+      await p.getByTestId("email-instead").waitFor();
+      await p.fill("#message", "Edited afterwards");
+      await p.waitForFunction(() => decodeURIComponent(document.querySelector("[data-testid=email-instead]").href).includes("Edited afterwards"));
+      if (again) {
+        await button.click();
+        await answer(1);
+      }
+      first(true);
+      await p.waitForURL("**/thanks");
+      await p.context().close();
+    }
+  });
+
+  await check("a send that finishes after the visitor moved on doesn't move them, and the form knows it was sent", async () => {
+    const p = await open(1280);
     await p.goto(`${BASE}/contact?service=fix`);
     await fillForm(p, { fill: FORMS[0].fill });
-    let answer;
-    await p.route("https://formsubmit.co/**", async (route) => {
-      await new Promise((done) => (answer = done));
-      await route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, body: '{"success":"true"}' });
-    });
+    const answer = await heldAnswers(p);
     await p.locator("form[data-lead-form] button[type=submit]").click();
-    await p.waitForFunction(() => document.querySelector("[data-testid=send-status]").textContent.startsWith("Sending"));
-    await p.clock.fastForward(70000);
-    await p.getByTestId("email-instead").waitFor();
-    answer();
-    await p.waitForURL("**/thanks");
+    const first = await answer(0);
+    await p.evaluate(() => window.next.router.push("/about"));
+    await p.waitForURL("**/about");
+    await p.evaluate(() => window.next.router.push("/contact?service=fix"));
+    await p.waitForURL("**/contact?service=fix");
+    await p.waitForFunction(() => /couldn.t confirm/.test(document.querySelector("[data-testid=send-status]")?.textContent));
+    first(true);
+    await p.waitForFunction(() => document.querySelector("[data-testid=send-status]").textContent.startsWith("Your last message was sent"));
+    ok(p.url().endsWith("/contact?service=fix"), "the visitor was moved");
     await p.context().close();
   });
 
@@ -625,7 +662,7 @@ const ok = (v, m) => {
     for (const width of [320, 390]) {
       await p.setViewportSize({ width, height: 664 });
       const [bar, yes, no] = await Promise.all([box, box.getByRole("button", { name: "Allow", exact: true }), box.getByRole("button", { name: "Don't allow" })].map((x) => x.boundingBox()));
-      ok(bar.height <= 76 && yes.height >= 44 && yes.width === no.width && yes.height === no.height && yes.y === no.y && bar.x >= 0 && bar.x + bar.width <= width, JSON.stringify({ width, bar, yes, no }));
+      ok(bar.height <= (width < 360 ? 112 : 76) && yes.height >= 44 && yes.width === no.width && yes.height === no.height && yes.y === no.y && bar.x >= 0 && bar.x + bar.width <= width, JSON.stringify({ width, bar, yes, no }));
       await p.screenshot({ path: `${SHOTS}/cookie-bar-${width}.png` });
     }
     ok(!(await p.locator('script[src*="googletagmanager"]').count()), "Google was loaded before a yes");

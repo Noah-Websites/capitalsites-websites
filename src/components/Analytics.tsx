@@ -140,10 +140,10 @@ export default function Analytics() {
       // top). On phones a slim bar; from sm up a small card.
       className="fixed z-[70] inset-x-3 bottom-[72px] sm:inset-x-auto sm:right-6 sm:bottom-20 sm:w-[400px]"
     >
-      <div className="flex items-center gap-3 rounded-[20px] bg-white py-2 pl-4 pr-2 ring-1 ring-line shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)] sm:block sm:rounded-[28px] sm:p-6">
-        <p className="min-w-0 flex-1 text-[13px] leading-[1.35] text-ink-2 sm:text-[14px] sm:leading-[1.5]">
+      <div className="flex items-center gap-x-3 gap-y-2 rounded-[20px] max-[359px]:flex-wrap bg-white py-2 pl-4 pr-2 ring-1 ring-line shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)] sm:block sm:rounded-[28px] sm:p-6">
+        <p className="min-w-0 flex-1 max-[359px]:basis-full text-[13px] leading-[1.35] text-ink-2 sm:text-[14px] sm:leading-[1.5]">
           <strong className="font-semibold text-ink">
-            <span className="sm:hidden">Google Analytics?</span>
+            <span className="sm:hidden">Count visits with Google Analytics?</span>
             <span className="max-sm:hidden">Can we use Google Analytics?</span>
           </strong>{" "}
           <span className="max-sm:hidden">
@@ -155,7 +155,7 @@ export default function Analytics() {
             Privacy
           </Link>
         </p>
-        <div className="grid shrink-0 grid-cols-2 gap-2 sm:mt-4 sm:gap-3">
+        <div className="grid shrink-0 grid-cols-2 gap-2 max-[359px]:w-full sm:mt-4 sm:gap-3">
           <button ref={firstButton} type="button" className={CHOICE} onClick={() => choose("granted")}>
             Allow
           </button>
