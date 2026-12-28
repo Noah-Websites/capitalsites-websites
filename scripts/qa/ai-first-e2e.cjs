@@ -258,7 +258,7 @@ const ok = (v, m) => {
     ok((await cost.innerText()) === "Check the numbers above" && (await page.locator("#cost-hours-error").isVisible()), "a word was accepted");
   });
 
-  await check("the form keeps typed text, refuses blanks and offers no booking beside a product", async () => {
+  await check("the form keeps typed text, refuses blanks and links to no booking page", async () => {
     await page.goto(`${BASE}/contact?service=fix`);
     await page.fill("#message", "Keep me");
     await page.getByRole("banner").getByRole("link", { name: /^(Request a free consultation|Free consult)$/ }).first().click();
@@ -268,6 +268,12 @@ const ok = (v, m) => {
     ok(await page.$eval("#name", (e) => !e.checkValidity()), "a blank name was accepted");
     await page.goto(`${BASE}/contact?service=ai-receptionist`);
     ok(!(await page.locator('main a[href*="calendly"]').count()), "booking link beside a product");
+    // The 15-minute website call is no longer offered, whichever service is picked.
+    for (const q of ["", "?service=fix", "?service=plan", "?service=not-sure"]) {
+      await page.goto(`${BASE}/contact${q}`);
+      await page.waitForLoadState("networkidle");
+      ok(!(await page.locator('main a[href*="calendly"]').count()), `booking link at /contact${q}`);
+    }
   });
 
   // The three enquiry forms: one send per message, clear feedback, and a button that always comes back.

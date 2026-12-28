@@ -120,6 +120,7 @@ for (const [path, html] of pages) {
   for (const m of body.matchAll(/<a\s[^>]*>/g)) {
     const href = attr(m[0], "href");
     if (!href) bad(path, "link without an address");
+    if (/calendly\.com\/.*website-consult/.test(href)) bad(path, "links to the website call, which is no longer offered");
     if (/^https?:/.test(href) && /target="_blank"/.test(m[0]) && !/noopener/.test(m[0])) bad(path, `new-tab link without noopener: ${href}`);
     if (!/^[/#]/.test(href)) continue;
     const [rest, hash] = href.split("#");

@@ -4,7 +4,6 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import LeadForm, { SendButton } from "@/components/LeadForm";
-import { ChevLink } from "@/components/ui";
 import { AvailabilityBadge } from "@/components/offers";
 import { ATTRIBUTION_KEYS, captureAttribution, hasAttribution, type Attribution } from "@/lib/attribution";
 import {
@@ -330,12 +329,6 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
               <li>If automation could help, we arrange a free call of 20 to 30 minutes.</li>
               <li>You get a plain recommendation. If it&apos;s a fit, a written scope and quote follow, and nothing starts until you agree.</li>
             </ol>
-          </div>
-        )}
-        {/* A 15-minute website call. Not beside an AI product (an enquiry, never a booking) or custom AI (a longer first call). */}
-        {!product && picked?.slug !== "custom-ai" && (
-          <div>
-            <ChevLink href="https://calendly.com/capitalsitesottawa/website-consult">Book a 15-minute website call</ChevLink>
           </div>
         )}
         <p className="text-[17px] text-ink-2">
