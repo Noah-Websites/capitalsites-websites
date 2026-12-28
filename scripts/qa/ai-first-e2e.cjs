@@ -100,7 +100,7 @@ const ok = (v, m) => {
   const xml = await (await page.request.get(`${BASE}/sitemap.xml`)).text();
   const routes = [...xml.matchAll(/<loc>([^<]+)/g)].map((m) => new URL(m[1]).pathname).filter((p) => !p.startsWith("/demos/"));
 
-  if (routes.length < 28) throw new Error(`only ${routes.length} pages in the sitemap`);
+  if (routes.length < 13) throw new Error(`only ${routes.length} pages in the sitemap`);
 
   await check(`${routes.length} pages load without script errors, overflow or accessibility violations at 320, 375, 768 and 1440`, async () => {
     const bad = [];
@@ -121,9 +121,17 @@ const ok = (v, m) => {
   });
 
   await check("old addresses still work", async () => {
-    for (const [from, to] of [["/silentstack", "/services"], ["/silentstack/x", "/services"], ["/portfolio/ironhill", "/demos/ironhill/index.html"],
-      ["/products", "/custom-ai"], ["/products/ai-lead-manager", "/custom-ai"], ["/products/ai-workforce", "/custom-ai"], ["/custom-ai/reduce-admin-work", "/custom-ai"], ["/custom-ai/industries/contractors", "/custom-ai"],
-      ["/custom-ai/capture-every-enquiry", "/resources/stop-missing-customer-enquiries"], ["/solutions", "/services"], ["/solutions/contractors", "/custom-ai"], ["/solutions/automotive", "/services"]]) {
+    const moved = {
+      "/services": ["/custom-ai", "/hvac-automation", "/products", "/products/ai-lead-manager", "/solutions/contractors", "/custom-ai/reduce-admin-work", "/custom-ai/industries/contractors"],
+      "/how-it-works": ["/custom-ai/how-we-work", "/faq", "/custom-ai/connect-your-software"],
+      "/contact": ["/assessment"],
+      "/": ["/demo"],
+      "/resources/hvac-office-work-to-automate": ["/resources"],
+      "/resources/stop-missing-customer-enquiries": ["/custom-ai/capture-every-enquiry"],
+      "/websites": ["/services/website-repair", "/services/small-business-websites", "/services/online-booking", "/pricing", "/audit", "/portfolio", "/portfolio/ironhill", "/demos/ironhill/index.html", "/demos/maison-noir/index.html",
+        "/silentstack", "/silentstack/x", "/solutions", "/solutions/automotive", "/resources/contact-form-not-sending-email", "/resources/online-booking-with-google-calendar", "/resources/small-business-website-checklist"],
+    };
+    for (const [from, to] of Object.entries(moved).flatMap(([to, list]) => list.map((from) => [from, to]))) {
       const first = await page.request.get(`${BASE}${from}?utm_source=qa`, { maxRedirects: 0 });
       ok(first.status() === 308, `${from} answered ${first.status()}`);
       await page.goto(`${BASE}${from}?utm_source=qa`);
@@ -132,15 +140,33 @@ const ok = (v, m) => {
     }
   });
 
-  await check("the example works by keyboard and sends nothing", async () => {
+  await check("the example works by keyboard, keeps focus and can start again", async () => {
     await page.goto(BASE);
-    const approve = page.getByRole("button", { name: "Accept the bill" });
-    await approve.focus();
+    await page.getByRole("button", { name: "Approve for quoting" }).focus();
     await page.keyboard.press("Enter");
-    ok((await page.getByTestId("verdict").innerText()).startsWith("Accepted"), "no result shown");
-    ok(await page.evaluate(() => document.activeElement !== document.body), "focus was lost");
-    await page.getByRole("button", { name: "Job notes" }).click();
-    ok(await page.getByRole("button", { name: "Approve the draft" }).isVisible(), "example didn't switch");
+    ok((await page.getByTestId("decision").innerText()).startsWith("Approved"), "no result shown");
+    ok((await page.evaluate(() => document.activeElement.textContent.trim())) === "Start again", "focus was lost");
+    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: "Not now" }).click();
+    ok((await page.getByTestId("decision").innerText()).startsWith("Left off"), "the second choice did nothing");
+  });
+
+  await check("the home page says what we build, the example is labelled, and the price is the approved sentence", async () => {
+    await page.goto(BASE);
+    const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
+    ok(text.includes("We build custom AI and automation software for contractors, designed around how your office works."), "the offer line is missing");
+    ok(text.includes("One example of what we can build, with made-up details."), "the example isn't labelled");
+    ok(text.includes("From $750 CAD setup. Running costs and any ongoing support are quoted before you agree."), "the price wording changed");
+    ok((text.match(/\$/g) || []).length === 1, "another price is on the home page");
+  });
+
+  await check("the questions open by keyboard, and links to them land on them", async () => {
+    await page.goto(`${BASE}/faq`);
+    ok(page.url().endsWith("/how-it-works#questions"), page.url());
+    const first = page.locator("details").first();
+    await first.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    ok(await first.locator("p").isVisible(), "the answer didn't open");
   });
 
   const sendState = (p) => p.evaluate(() => {
@@ -156,10 +182,10 @@ const ok = (v, m) => {
     return posts.at(-1);
   };
 
-  await check("from the HVAC page to an enquiry: phone, trade, software and campaign tags arrive, in the agreed order", async () => {
+  await check("from Services to an enquiry: phone, trade, software and campaign tags arrive, in the agreed order", async () => {
     const p = await open(1280);
-    await p.goto(`${BASE}/hvac-automation?utm_source=meta&utm_medium=social&utm_campaign=qa`);
-    await p.locator("main").getByRole("link", { name: "Request a free consultation" }).first().click();
+    await p.goto(`${BASE}/services?utm_source=meta&utm_medium=social&utm_campaign=qa`);
+    await p.locator("main").getByRole("link", { name: "Send a message" }).first().click();
     await p.waitForURL("**/contact?service=custom-ai");
     for (const [k, v] of Object.entries(person)) await p.fill(k, v);
     await p.fill("#phone", "613-555-0142 | call");
@@ -207,13 +233,13 @@ const ok = (v, m) => {
 
   await check("Back and Forward: pages, the link's service and the kept text stay right", async () => {
     const p = await open(1280);
-    await p.goto(`${BASE}/hvac-automation`);
-    await p.locator("main").getByRole("link", { name: "Request a free consultation" }).first().click();
+    await p.goto(`${BASE}/services`);
+    await p.locator("main").getByRole("link", { name: "Send a message" }).first().click();
     await p.waitForURL("**/contact?service=custom-ai");
     await p.waitForFunction(() => document.querySelector("#package").value === "Custom AI consultation");
     await p.goBack();
-    await p.waitForURL("**/hvac-automation");
-    ok((await p.locator("h1").innerText()).includes("HVAC"), "Back showed another page");
+    await p.waitForURL("**/services");
+    ok((await p.locator("h1").innerText()).includes("Office work"), "Back showed another page");
     await p.goForward();
     await p.waitForURL("**/contact?service=custom-ai");
     await p.waitForFunction(() => document.querySelector("#package")?.value === "Custom AI consultation");
@@ -247,50 +273,36 @@ const ok = (v, m) => {
     await p.context().close();
   });
 
-  await check("the office cost sum follows the visitor's numbers and handles bad ones", async () => {
-    await page.goto(BASE);
-    const cost = page.getByTestId("office-cost");
-    ok((await cost.innerText()) === "7,200", await cost.innerText());
-    await page.fill("#cost-hours", "2.5");
-    await page.fill("#cost-rate", "40");
-    ok((await cost.innerText()) === "4,800", await cost.innerText());
-    await page.fill("#cost-hours", "lots");
-    ok((await cost.innerText()) === "Check the numbers above" && (await page.locator("#cost-hours-error").isVisible()), "a word was accepted");
-  });
-
-  await check("the form keeps typed text, refuses blanks and offers the contractor call only with a consultation", async () => {
+  await check("the form keeps typed text, refuses blanks and lists only what we offer; the free call stays beside it", async () => {
     await page.goto(`${BASE}/contact?service=fix`);
     await page.fill("#message", "Keep me");
-    await page.getByRole("banner").getByRole("link", { name: /^(Request a free consultation|Free consult)$/ }).first().click();
+    await page.evaluate(() => window.next.router.push("/contact?service=custom-ai")); // as a link inside the site does
     await page.waitForURL("**/contact?service=custom-ai");
+    await page.waitForFunction(() => document.querySelector("#package").value === "Custom AI consultation");
     ok((await page.inputValue("#message")) === "Keep me", "typed text was lost");
     await page.fill("#name", "   ");
     ok(await page.$eval("#name", (e) => !e.checkValidity()), "a blank name was accepted");
-    await page.goto(`${BASE}/contact?service=ai-receptionist`);
-    ok(!(await page.locator('main a[href*="calendly"]').count()), "booking link beside a product");
-    // The 15-minute website call is no longer offered, whichever service is picked.
-    for (const q of ["", "?service=fix", "?service=plan", "?service=not-sure"]) {
+    for (const q of ["", "?service=fix", "?service=custom-ai"]) {
       await page.goto(`${BASE}/contact${q}`);
-      await page.waitForLoadState("networkidle");
-      ok(!(await page.locator('main a[href*="calendly"]').count()), `booking link at /contact${q}`);
+      const values = await page.locator("#package option").evaluateAll((o) => o.map((x) => x.value).filter(Boolean));
+      ok(values.join() === "Custom AI consultation,Website Fix,Website Plan,Not sure yet", values.join());
+      const call = page.locator('main a[href*="calendly"]');
+      ok((await call.count()) === 1 && (await call.getAttribute("href")) === founder.booking.url, `wrong booking link at /contact${q}`);
     }
-    // The contractor call sits beside the consultation, and leaves when another service is picked.
-    await page.goto(`${BASE}/contact?service=custom-ai`);
-    const call = page.locator('main a[href*="calendly"]');
-    await call.waitFor();
-    ok((await call.count()) === 1, "wrong number of booking links beside the consultation");
-    ok((await call.getAttribute("href")) === founder.booking.url && (await call.innerText()).trim() === founder.booking.label, "wrong booking link beside the consultation");
-    ok((await call.getAttribute("rel")).includes("noopener"), "booking link opens unsafely");
-    await page.selectOption("#package", { label: "Website Fix" });
-    await call.waitFor({ state: "detached" });
   });
 
-  // The three enquiry forms: one send per message, clear feedback, and a button that always comes back.
+  await check("every button to book a call opens our contractor call, safely", async () => {
+    for (const r of routes) {
+      await page.goto(BASE + r);
+      const links = await page.locator('a[href*="calendly"]').evaluateAll((a) => a.map((x) => [x.href, x.rel, x.target]));
+      ok(links.length >= 1 && links.every(([h, rel, t]) => h.split("?")[0] === founder.booking.url && rel.includes("noopener") && t === "_blank"), `${r}: ${JSON.stringify(links)}`);
+    }
+  });
+
+  // The enquiry form: one send per message, clear feedback, and a button that always comes back.
   const FORMS = [
     // Arrives for one service and picks another: the choice must survive a failed send.
-    { path: "/contact?service=fix", pick: "Custom AI consultation", button: "Request my consultation", fill: { "#name": "TEST - QA", "#business": "Test business", "#email": "test@example.com", "#message": "Held locally" } },
-    { path: "/audit", button: "Request free audit", fill: { "#name": "TEST - QA", "#email": "test@example.com", "#website": "yourbusiness.ca" } },
-    { path: "/assessment", button: "Request my assessment", fill: { "#name": "TEST - QA", "#business": "Test business", "#email": "test@example.com", "#message": "Held locally" } },
+    { path: "/contact?service=fix", pick: "Custom AI consultation", button: "Request my free call", fill: { "#name": "TEST - QA", "#business": "Test business", "#email": "test@example.com", "#message": "Held locally" } },
   ];
   // A service that never answers. Chrome can't be read while a page is waiting to leave, so the page holds and counts
   // the sends itself, after the form has decided. The real request is counted in the rapid-press check below.
@@ -439,9 +451,9 @@ const ok = (v, m) => {
 
   await check("Back to a page kept exactly as it was mid-send: the button is unlocked and it says so", async () => {
     const p = await open(375);
-    await p.goto(`${BASE}/audit`);
+    await p.goto(`${BASE}${FORMS[0].path}`);
     await p.waitForTimeout(300);
-    await fillForm(p, FORMS[1]);
+    await fillForm(p, FORMS[0]);
     await holdSends(p);
     await p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit());
     await p.waitForFunction(() => document.querySelector("[data-testid=send-status]").textContent.startsWith("Sending"));
@@ -464,32 +476,6 @@ const ok = (v, m) => {
     await p.context().close();
   });
 
-  await check("assessment answers survive a failed send", async () => {
-    const p = await open(1280);
-    await p.goto(`${BASE}/assessment`);
-    await p.waitForTimeout(300);
-    await p.locator("#check input[type=radio]").first().check({ force: true });
-    await p.locator("#check button[type=submit]").click();
-    const answers = await p.inputValue("#self-check");
-    ok(answers.length > 10, "no answers in the box");
-    // The result's heading takes focus on the next frame. Typing within that frame, as only a test can, leaves a field empty.
-    await p.waitForFunction(() => document.activeElement?.closest("[data-testid=assessment-result]"));
-    await fillForm(p, FORMS[2]);
-    await failSend(p, () => p.evaluate(() => document.querySelector("form[data-lead-form]").requestSubmit()));
-    await p.goto(`${BASE}/assessment`);
-    await p.waitForFunction((a) => document.querySelector("#self-check")?.value === a, answers).catch(async () => {
-      const now = await p.evaluate(() => ({
-        url: location.href,
-        note: sessionStorage.getItem("cs-form-sent-v1"),
-        box: document.querySelector("#self-check")?.value,
-        message: document.querySelector("#message")?.value,
-        status: document.querySelector("[data-testid=send-status]")?.textContent,
-      }));
-      throw new Error(`the answers didn't come back: ${JSON.stringify(now)}`);
-    });
-    await p.context().close();
-  });
-
   await check("offline: nothing is sent, the text stays, and it sends once the connection is back", async () => {
     const p = await open(375);
     await p.goto(`${BASE}/contact?service=fix`);
@@ -506,26 +492,6 @@ const ok = (v, m) => {
     await p.waitForFunction(() => document.title === "held");
     ok(posts.length === 1, "didn't send afterwards");
     await p.context().close();
-  });
-
-  await check("the audit form takes a web address however people type it, and refuses anything else", async () => {
-    const page = await open(1280); // a new visitor, so no campaign tags are added
-    for (const [typed, sent] of [["yourbusiness.ca", "https://yourbusiness.ca"], ["www.shop.example.com/page?x=1", "https://www.shop.example.com/page?x=1"], ["HTTP://Old.example", "HTTP://Old.example"], [" https://a.ca ", "https://a.ca"]]) {
-      await page.goto(`${BASE}/audit`);
-      await fillForm(page, FORMS[1]);
-      await page.fill("#website", typed);
-      sendMode = "held";
-      await page.getByRole("button", { name: "Request free audit" }).click();
-      await page.waitForFunction(() => document.title === "held");
-      ok(posts.at(-1).website_url === sent, `${typed} was sent as ${posts.at(-1).website_url}`);
-      ok(lastKeys.join() === "_captcha,_subject,_template,_next,_honey,name,email,website_url", `fields: ${lastKeys}`);
-    }
-    await page.goto(`${BASE}/audit`);
-    for (const bad of ["none", "me@example.com", "two words.ca", "https:a.ca", "  "]) {
-      await page.fill("#website", bad);
-      ok(await page.$eval("#website", (e) => !e.checkValidity()), `"${bad}" was accepted`);
-    }
-    await page.context().close();
   });
 
   await check("the About page shows exactly the photo, background and booking link that founder.json holds", async () => {
@@ -548,14 +514,12 @@ const ok = (v, m) => {
     }
   });
 
-  await check("no contractor page offers a price or payment, or booking except the one on About", async () => {
-    for (const r of ["/", ...routes.filter((x) => /^\/(custom-ai|hvac-automation|faq|about)/.test(x))]) {
+  await check("prices appear only on Home, How it works, Contact and Websites, and no page takes a payment", async () => {
+    for (const r of routes) {
       await page.goto(BASE + r);
       const main = page.locator("main");
-      ok(!/\$\d/.test(await main.innerText()), `${r} shows a price`);
-      const links = await main.locator("a").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
-      const allowed = r === "/about" ? founder.booking?.url : undefined;
-      ok(!links.some((h) => /calendly|stripe|paypal/.test(h) && h !== allowed), `${r} links to booking or payment`);
+      if (/^\/(services|about|privacy)$/.test(r)) ok(!/\$\d/.test(await main.innerText()), `${r} shows a price`);
+      ok(!(await main.locator('a[href*="stripe"], a[href*="paypal"]').count()), `${r} links to a payment`);
     }
   });
 
@@ -568,9 +532,13 @@ const ok = (v, m) => {
     await preset("ai-assistant", "Not sure yet", "old AI Assistant Setup link");
     await preset("ai-workforce", "Custom AI consultation", "old AI Workforce link");
     await preset("integration", "Software Integration (discovery enquiry)", "old Software Integration link");
-    ok(!/\$\s?(149|799)/.test(await page.locator("main").innerText()), "the old integration price is visible");
     await preset("booking", "Online Booking (setups from December 23)", "booking value changed");
-    ok(!/December 23/.test(await page.locator("main").innerText()), "the old booking date is visible");
+    for (const [service, want] of [["premium", "Premium Website"], ["care", "Digital Care (waitlist)"], ["estimate-requests", "Estimate Request Setup (pilot application)"], ["quote-follow-up", "Quote Follow-up (pilot application)"], ["integration", "Software Integration (discovery enquiry)"], ["booking", "Online Booking (setups from December 23)"]]) {
+      await preset(service, want, `old ${service} link`);
+      const info = await page.locator("#service-info").innerText();
+      ok(/no longer offered to new customers/.test(info) && /quote still stands/.test(info) && !/\$/.test(info), `${service}: ${info}`);
+      ok(!/December 23/.test(await page.locator("main").innerText()), "the old booking date is visible");
+    }
   });
 
   await check("the phone menu opens, closes with Escape and returns focus", async () => {
@@ -586,8 +554,9 @@ const ok = (v, m) => {
 
   for (const [w, h, name] of [[1440, 900, "desktop"], [820, 1180, "tablet"], [390, 844, "mobile"]]) {
     const p = await open(w, h, { reducedMotion: "reduce" });
-    for (const r of ["/", "/hvac-automation", "/custom-ai", "/custom-ai/how-we-work", "/custom-ai/connect-your-software", "/faq", "/about", "/resources", "/resources/hvac-office-work-to-automate", "/resources/contractor-software-or-custom-automation", "/services", "/pricing", "/contact?service=custom-ai"]) {
+    for (const r of [...routes, "/contact?service=custom-ai", "/thanks"]) {
       await p.goto(BASE + r);
+      await p.waitForFunction(() => [...document.images].every((i) => i.loading === "lazy" || i.naturalWidth > 0));
       await p.screenshot({ path: `${SHOTS}/${name}-${r.replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "") || "home"}.png`, fullPage: true });
     }
     await p.context().close();

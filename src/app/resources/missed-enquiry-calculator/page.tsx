@@ -1,10 +1,9 @@
 import CalculatorPage from "@/components/calculators/CalculatorPage";
 import MissedEnquiriesCalculator from "@/components/calculators/MissedEnquiriesCalculator";
-import { CONSULT } from "@/components/ai";
-import { calculatorPages, guidePages, servicePages } from "@/data/pages";
+import { calculators, guides } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
-const page = calculatorPages.missed;
+const page = calculators.missed;
 const description =
   "Estimate what missed calls, unread messages and late replies cost your business each month, using your own numbers. Nothing you type is saved or sent.";
 export const metadata = pageMeta({ title: "Missed Enquiry Calculator | CapitalSites", description, path: page.path });
@@ -34,12 +33,8 @@ export default function MissedEnquiryPage() {
         { title: "Check your form today.", text: "If enquiries through your website have gone quiet, test the form before anything else." },
         { title: "Write one first reply.", text: "A two-line answer the same day costs nothing and covers most of the gap." },
       ]}
-      related={[guidePages.enquiries, guidePages.form, calculatorPages.admin, servicePages.repair]}
-      closing={{
-        title: "Where do they get lost?",
-        text: "Tell us how requests reach you and what happens next. The first call is free.",
-        primary: CONSULT,
-      }}
+      related={[guides.enquiries, calculators.admin]}
+      closing="Where do they get lost?"
     />
   );
 }

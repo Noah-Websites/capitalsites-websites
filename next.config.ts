@@ -8,25 +8,21 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: [{ key: "Strict-Transport-Security", value: "max-age=63072000" }, { key: "X-Frame-Options", value: "SAMEORIGIN" }, { key: "X-Content-Type-Options", value: "nosniff" }] }];
   },
   async redirects() {
+    // Every address the site has had, each sent straight to the page that answers the same need today. Campaign tags are kept.
+    const to = (destination: string, sources: string[]) => sources.map((source) => ({ source, destination, permanent: true }));
     return [
-      // Retired page from an earlier campaign.
-      { source: "/silentstack", destination: "/services", permanent: true },
-      { source: "/silentstack/:path*", destination: "/services", permanent: true },
-      // December 2026: the site now serves contractors. Retired pages go to the closest page that answers the same need.
-      { source: "/products", destination: "/custom-ai", permanent: true },
-      { source: "/products/:slug", destination: "/custom-ai", permanent: true },
-      { source: "/custom-ai/reduce-admin-work", destination: "/custom-ai", permanent: true },
-      { source: "/custom-ai/industries/contractors", destination: "/custom-ai", permanent: true },
-      { source: "/custom-ai/capture-every-enquiry", destination: "/resources/stop-missing-customer-enquiries", permanent: true },
-      { source: "/solutions", destination: "/services", permanent: true },
-      { source: "/solutions/contractors", destination: "/custom-ai", permanent: true },
-      { source: "/solutions/:slug", destination: "/services", permanent: true },
-      // Concept demos moved to static pages under /demos (Dec 2026 portfolio upgrade).
-      ...["fade-and-co", "ember-kitchen", "maison-noir", "ironhill"].map((slug) => ({
-        source: `/portfolio/${slug}`,
-        destination: `/demos/${slug}/index.html`,
-        permanent: true,
-      })),
+      ...to("/services", ["/custom-ai", "/hvac-automation", "/products", "/products/:slug", "/solutions/contractors", "/custom-ai/reduce-admin-work", "/custom-ai/industries/contractors"]),
+      ...to("/how-it-works", ["/custom-ai/how-we-work"]),
+      ...to("/how-it-works#questions", ["/faq", "/custom-ai/connect-your-software"]),
+      ...to("/contact", ["/assessment"]),
+      ...to("/", ["/demo"]),
+      ...to("/resources/hvac-office-work-to-automate", ["/resources"]),
+      ...to("/resources/stop-missing-customer-enquiries", ["/custom-ai/capture-every-enquiry"]),
+      ...to("/websites", [
+        "/services/website-repair", "/services/small-business-websites", "/services/online-booking", "/pricing", "/audit",
+        "/portfolio", "/portfolio/:slug", "/demos/:path*", "/silentstack", "/silentstack/:path*", "/solutions", "/solutions/:slug",
+        "/resources/contact-form-not-sending-email", "/resources/online-booking-with-google-calendar", "/resources/small-business-website-checklist",
+      ]),
     ];
   },
 };

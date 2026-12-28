@@ -41,6 +41,8 @@ const BANNED = [
   [/\b(trusted by|award-winning|#1|industry[- ]leading|world-class)\b/i, "an unsupported claim"],
   [/\b\d+(\.\d+)?% of (customers|businesses|people|contractors|leads|calls)/i, "an unsourced statistic"],
 ];
+// The founder's cleanup of December 28, 2026: said once, on How it works, and nowhere else.
+const RETIRED = [/where we are today/i, /\bcertif(ied|ication)/i, /no (contractor )?customers? yet/i, /haven.t tested/i, /prototype/i, /Premium Website|Digital Care|Quote Follow-up|Estimate Request Setup|\bpilot\b/i];
 const NO_SCHEMA = /"(Offer|Product|FAQPage|AggregateRating|Review|PostalAddress|SearchAction|price|telephone|streetAddress|geo|sameAs)"/;
 
 // The founder's own details: real values or nothing, a photo without hidden data, and only our own booking page.
@@ -135,6 +137,7 @@ for (const [path, html] of pages) {
   }
 
   const text = decode(body.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ") + ` ${title} ${description}`;
+  for (const re of RETIRED) if (re.test(text)) bad(path, `retired wording: “${text.match(re)[0]}”`);
   for (const [re, what] of BANNED) if (re.test(text)) bad(path, `wording: ${what}: “${text.slice(Math.max(0, text.search(re) - 40), text.search(re) + 50)}”`);
 }
 

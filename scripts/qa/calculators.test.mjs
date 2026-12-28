@@ -1,8 +1,7 @@
-/** Unit tests for the calculators' maths and the self-check. Run: node --test scripts/qa/calculators.test.mjs (Node 22.18+) */
+/** Unit tests for the calculators' maths. Run: node --test scripts/qa/calculators.test.mjs (Node 22.18+) */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { adminCost, amount, dollars, missedEnquiries, parseNumber, paybackText, payoff } from "../../src/lib/calculators.ts";
-import { QUESTIONS, findings, summaryText } from "../../src/lib/self-check.ts";
 
 test("parseNumber accepts the ways people type numbers", () => {
   for (const [raw, v] of [["1,200", 1200], ["$45", 45], ["30 %", 30], [" 2.5 ", 2.5], [".5", 0.5], ["0", 0], ["7,5", 7.5], ["$32,50", 32.5], ["1,234,567.5", 1234567.5], ["1 200", 1200]])
@@ -64,21 +63,4 @@ test("display", () => {
   assert.equal(dollars(-0.2), "$0");
   assert.equal(amount(2.34), "2.3");
   assert.equal(amount(23.4), "23");
-});
-
-test("self-check: all yes finds nothing", () => {
-  const a = Object.fromEntries(QUESTIONS.map((q) => [q.id, "yes"]));
-  assert.deepEqual(findings(a), []);
-});
-test("self-check: at most three, 'no' ahead of 'not sure', in question order", () => {
-  const all = (v) => Object.fromEntries(QUESTIONS.map((q) => [q.id, v]));
-  assert.deepEqual(findings(all("no")).map((q) => q.id), QUESTIONS.slice(0, 3).map((q) => q.id));
-  const last = QUESTIONS.at(-1).id;
-  assert.equal(findings({ ...all("unsure"), [last]: "no" })[0].id, last);
-  assert.deepEqual(findings({}), []);
-});
-test("self-check summary lists only answered questions", () => {
-  const t = summaryText({ [QUESTIONS[0].id]: "no" });
-  assert.ok(t.includes(QUESTIONS[0].question) && t.includes("No"));
-  assert.equal(t.split("\n").length, 1);
 });

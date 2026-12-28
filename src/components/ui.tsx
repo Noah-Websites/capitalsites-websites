@@ -1,6 +1,14 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { ReactNode } from "react";
+import { founder } from "@/data/founder";
+import { contactHref } from "@/data/offers";
+
+/** Building blocks for every page. Visual rules: DESIGN.md. */
+
+const booking = founder.booking;
+/** The one main action on the site. Falls back to the form if there is ever no booking page. */
+export const CALL = { href: booking?.url ?? contactHref("custom-ai"), label: booking?.label ?? "Request a free call", note: booking?.note ?? "" };
+export const MESSAGE = { href: contactHref("custom-ai"), label: "Send a message" };
 
 export function Chevron() {
   return (
@@ -12,14 +20,6 @@ export function Chevron() {
 
 export function ChevLink({ href, children }: { href: string; children: ReactNode }) {
   const external = href.startsWith("http");
-  // The concept sites are static files, not routes, so they need a full page load.
-  if (href.startsWith("/demos/"))
-    return (
-      <a href={href} className="chev">
-        {children}
-        <Chevron />
-      </a>
-    );
   return external ? (
     <a href={href} className="chev" target="_blank" rel="noopener noreferrer">
       {children}
@@ -33,17 +33,9 @@ export function ChevLink({ href, children }: { href: string; children: ReactNode
   );
 }
 
-export function Pill({
-  href,
-  children,
-  variant = "red",
-}: {
-  href: string;
-  children: ReactNode;
-  variant?: "red" | "ghost" | "white";
-}) {
+export function Pill({ href, children, variant = "red" }: { href: string; children: ReactNode; variant?: "red" | "ghost" | "white" }) {
   const cls = `pill pill-${variant}`;
-  // Red and white pills are the primary calls to action; analytics counts their clicks (cta_click).
+  // Red and white pills are the main actions; analytics counts their clicks (cta_click).
   const cta = variant === "ghost" ? undefined : "primary";
   return href.startsWith("http") ? (
     <a href={href} className={cls} target="_blank" rel="noopener noreferrer" data-cta={cta}>
@@ -56,27 +48,61 @@ export function Pill({
   );
 }
 
-export function MacBook({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
+/** Book a call, or write instead. */
+export function CallButtons({ center = false, variant = "red" }: { center?: boolean; variant?: "red" | "white" }) {
   return (
-    <div className="macbook">
-      <div className="macbook-lid">
-        <div className="macbook-screen">
-          <Image src={src} alt={alt} fill priority={priority} sizes="(max-width: 1024px) 92vw, 960px" className="object-cover object-top" />
-        </div>
-      </div>
-      <div className="macbook-base" aria-hidden />
+    <div className={`flex flex-wrap items-center gap-x-7 gap-y-3 ${center ? "justify-center" : ""}`}>
+      <Pill href={CALL.href} variant={variant}>
+        {CALL.label}
+      </Pill>
+      <ChevLink href={MESSAGE.href}>{MESSAGE.label}</ChevLink>
     </div>
   );
 }
 
-export function IPhone({ src, alt }: { src: string; alt: string }) {
+/** Page opening: one short headline and at most one sentence. */
+export function PageTop({ title, lead, children }: { title: string; lead?: ReactNode; children?: ReactNode }) {
   return (
-    <div className="iphone">
-      <div className="iphone-screen">
-        <span className="iphone-island" aria-hidden />
-        <Image src={src} alt={alt} fill sizes="(max-width: 768px) 70vw, 300px" className="object-cover object-top" />
+    <section className="bg-white">
+      <div className="wrap pt-20 pb-16 text-center md:pt-32 md:pb-24">
+        <h1 className="h-hero mx-auto max-w-[1000px]">{title}</h1>
+        {lead && <p className="lead mx-auto mt-6 max-w-[620px]">{lead}</p>}
+        {children && <div className="mt-9">{children}</div>}
       </div>
-    </div>
+    </section>
+  );
+}
+
+/** One idea, centred, with room around it. */
+export function Screen({ id, title, lead, tone = "white", children }: { id?: string; title: string; lead?: ReactNode; tone?: "white" | "snow" | "black"; children?: ReactNode }) {
+  const ground = { white: "bg-white", snow: "bg-snow", black: "bg-night text-night-text on-dark" }[tone];
+  return (
+    <section className={ground} id={id} aria-labelledby={id && `${id}-title`}>
+      <div className="wrap py-24 text-center md:py-36">
+        <h2 id={id && `${id}-title`} className="h-sec mx-auto max-w-[900px]">
+          {title}
+        </h2>
+        {lead && <p className="lead mx-auto mt-5 max-w-[600px]">{lead}</p>}
+        {children && <div className="mt-14 md:mt-20">{children}</div>}
+      </div>
+    </section>
+  );
+}
+
+/** The last screen of a page. The only red ground on it. */
+export function CallScreen({ title = "Which job keeps slipping through?" }: { title?: string }) {
+  return (
+    <section className="bg-red text-white on-dark" aria-labelledby="call-title">
+      <div className="wrap py-24 text-center md:py-36">
+        <h2 id="call-title" className="h-sec mx-auto max-w-[900px]">
+          {title}
+        </h2>
+        <p className="mx-auto mt-5 max-w-[560px] text-[19px] leading-[1.45] md:text-[21px]">Tell us on a free call. {CALL.note}</p>
+        <div className="mt-9">
+          <CallButtons center variant="white" />
+        </div>
+      </div>
+    </section>
   );
 }
 

@@ -1,9 +1,8 @@
 import { Guide, H, H3, Message, P, Ul } from "@/components/Guide";
-import { CONSULT } from "@/components/ai";
-import { calculatorPages, guidePages, contractorGuides } from "@/data/pages";
+import { calculators, guides } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
-const page = guidePages.quotes;
+const page = guides.quotes;
 const description =
   "When to check in on a quote, what to write and when to stop. Three short messages to copy, for contractors and other small service businesses.";
 export const metadata = pageMeta({ title: "How to Follow Up on a Quote: 3 Messages | CapitalSites", description, path: page.path });
@@ -14,12 +13,8 @@ export default function QuotesGuide() {
       page={page}
       description={description}
       lead="Silence usually means busy, not no. Three short messages are enough to find out, and none of them has to feel pushy."
-      related={[guidePages.enquiries, contractorGuides.choose, calculatorPages.missed, calculatorPages.admin]}
-      closing={{
-        title: "Who remembers what to quote?",
-        text: "If recommended work gets lost in job notes, tell us how you track it today. The first call is free.",
-        primary: CONSULT,
-      }}
+      related={[guides.enquiries, guides.choose, calculators.missed, calculators.admin]}
+      closing="Who remembers what to quote?"
     >
       <H>Make the quote easy to answer</H>
       <P>Half of following up happens before you send it. Every quote should have:</P>

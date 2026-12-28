@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { listedOptions } from "@/data/offers";
 import { pageMeta } from "@/lib/seo";
+import { PageTop } from "@/components/ui";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
 
 export const metadata = pageMeta({
-  title: "Privacy — CapitalSites",
+  title: "Privacy | CapitalSites",
   description:
-    "What happens to the information you send through the CapitalSites website: what the forms collect, where it goes and what we use it for.",
+    "What happens to the information you send through the CapitalSites website: what the form collects, where it goes and what we use it for.",
   path: "/privacy",
 });
 
@@ -25,48 +25,26 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 export default function PrivacyPage() {
   return (
     <>
-      <section className="tile tile-white px-6 pt-20 md:pt-28 pb-6">
-        <div className="max-w-[720px] mx-auto">
-          <h1 className="h-page">Privacy.</h1>
-          <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 leading-[1.45]">
-            What happens to the information you send through this website. It describes how the site works today.
-          </p>
-          <p className="text-[14px] text-ink-2 mt-4">Last updated 23 December 2026.</p>
-        </div>
-      </section>
+      <PageTop title="Privacy." lead="What happens to the information you send through this website." />
       <section className="bg-white px-6 pb-24 md:pb-32">
         <div className="max-w-[720px] mx-auto border-t border-line">
-          <Block title="What the forms collect">
+          <p className="pt-6 text-[15px] text-ink-2">Last updated 28 December 2026.</p>
+          <Block title="What the form collects">
             <p>
-              What you type in. The contact form asks for your name, business name, email, current website (optional), a
-              message and the service you&apos;re asking about. For a custom AI consultation it also asks, if you want to say, for
-              your phone number, which we use only to answer your enquiry, your trade and the software you use. Please don&apos;t put passwords, customer records or confidential
-              documents in any of our forms. The audit form asks for your name, email and website
-              address. The{" "}
-              <Link href="/assessment" className="text-ink underline underline-offset-3 hover:text-red">
-                assessment
-              </Link>{" "}
-              request form asks for your name, business name, email and biggest problem. It also asks, if you want to say, for
-              your phone number, website, kind of business, location, how customers reach you, the software you use and what
-              takes too much of your time.
+              What you type in. It asks for your name, business name, email, current website (optional), a message and what
+              you need. If you ask about automation, it also asks, if you want to say, for your phone number, which we use
+              only to answer your enquiry, your trade and the software you use. Please don&apos;t put passwords, customer
+              records or confidential documents in the form.
             </p>
-            <p>
-              The nine assessment questions are worked out in your browser. Your answers are sent only if you send the
-              request form, where you can read, edit or clear them first. The{" "}
-              <Link href="/resources" className="text-ink underline underline-offset-3 hover:text-red">
-                calculators
-              </Link>{" "}
-              also run in your browser: what you type in them is never sent or saved.
-            </p>
-            <p>The service you pick on the contact form can be any of these:</p>
+            <p>You can pick any of these on the form. A link to a service we no longer list picks that service instead.</p>
             <ul className="list-disc pl-6 space-y-1">
               {enquiryTypes.map((t) => (
                 <li key={t}>{t}</li>
               ))}
             </ul>
             <p id="campaign-tags">
-              If you came to the site through a link with campaign tags, such as one of our ads, our three forms
-              collect those tags and include them in the enquiry email we receive. They&apos;re short labels in the link that say
+              If you came to the site through a link with campaign tags, such as one of our ads, the form
+              collects those tags and includes them in the enquiry email we receive. They&apos;re short labels in the link that say
               which ad or link it was (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>,{" "}
               <code>utm_content</code> and <code>utm_term</code>), for example &ldquo;meta&rdquo; and the campaign&apos;s
               name. The form adds nothing else from the link: Meta&apos;s click ID (<code>fbclid</code>), for example, is
@@ -77,13 +55,13 @@ export default function PrivacyPage() {
           </Block>
           <Block title="Where it goes">
             <p>
-              All three forms are sent through FormSubmit (formsubmit.co), a third-party form service, to our email inbox, a
+              The form is sent through FormSubmit (formsubmit.co), a third-party form service, to our email inbox, a
               Gmail address. FormSubmit&apos;s own privacy policy covers its part.
             </p>
           </Block>
           <Block title="What we use it for">
             <p>
-              To reply to your enquiry, and to do the assessment or audit you asked for. If you registered interest in a service that isn&apos;t available yet, or asked
+              To reply to your enquiry. If you have registered interest in a service that isn&apos;t available yet, or asked
               us to tell you when one is ready, we use your email to contact you about that service. There is no mailing
               list on this site. Campaign tags sent with an enquiry tell us which of our ads and links bring enquiries.
             </p>
@@ -102,8 +80,8 @@ export default function PrivacyPage() {
               If you allow it, Google Analytics records the pages you view (with any campaign tags in their address), the
               site that sent you here, your browser, device, screen size and language, an approximate location (such as
               your city) that Google works out from your IP address, and events such as a main button, email link or booking
-              link being clicked, the demo being used or a form being sent. It never receives your name, email address, phone number or anything you type into the forms or
-              the demo.
+              link being clicked or the form being sent. It never receives your name, email address, phone number or anything you type into the form or
+              the calculators.
             </p>
             <p>
               It sets two cookies, <code>_ga</code> and <code>_ga_C5722KERH0</code>, which hold a random ID so repeat
@@ -120,25 +98,17 @@ export default function PrivacyPage() {
               short note in that browser tab saying which form was sent and when, so a sent form is counted once and the form can
               tell you if you come back to it. Until the thank-you page confirms that your message was sent, that tab also keeps
               what you typed, so a failed send doesn&apos;t lose it. It&apos;s used only to refill the form, never after 30 minutes, and it&apos;s
-              deleted when the message is confirmed or you close the tab. The campaign tags kept for those forms (see{" "}
+              deleted when the message is confirmed or you close the tab. The campaign tags kept for the form (see{" "}
               <a href="#campaign-tags" className="text-ink underline underline-offset-3 hover:text-red">
-                What the forms collect
+                What the form collects
               </a>
               ) don&apos;t depend on this choice: they&apos;re only sent with an enquiry you send, or to Calendly if you open our booking link.
             </p>
           </Block>
-          <Block title="The demo">
+          <Block title="Examples and calculators">
             <p>
-              The <Link href="/demo" className="text-ink underline underline-offset-3 hover:text-red">Maple Home Services demo</Link>{" "}
-              runs entirely in your browser. Nothing you type there is sent anywhere or saved. Reloading the page clears it.
-              If you&apos;ve allowed analytics, Google Analytics records only that the demo was started or finished.
-            </p>
-          </Block>
-          <Block title="The AI examples">
-            <p>
-              The examples on our contractor pages are fixed text about fictional businesses. They run in your
-              browser: no AI service is called, and nothing is sent or saved. The office cost sum on the home page works the
-              same way.
+              The examples on our pages are fixed text about made-up customers. The calculators work out their results in your
+              browser. No AI service is called, and nothing you press or type there is sent or saved.
             </p>
           </Block>
           <Block title="Booking a call">

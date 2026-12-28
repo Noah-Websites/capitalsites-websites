@@ -8,7 +8,7 @@
  */
 
 /**
- * available: buy now. pilot: founding pilot applications, subject to certification. reservations: reserve a
+ * available: buy now. pilot: founding pilot applications. reservations: reserve a
  * setup, subject to successful testing. discovery: discovery enquiries; paid work only for validated
  * connections. validation: enquiries open while the service is validated. coming-soon: waitlist.
  * Only "available" takes payment.
@@ -55,7 +55,7 @@ export type Offer = {
   /** Set on a service shown as part of a product rather than as a product of its own. */
   partOf?: OfferSlug;
   availability: Availability;
-  /** Kept for old links and existing quotes only: on no page and in no list, and shown without a price. */
+  /** No longer offered to new customers. Kept for old links and existing quotes: on no page, in no list, shown without a price. */
   unlisted?: true;
   /** Replaces the status badge's wording where "Available" alone would say too much, e.g. setups from a date. */
   badge?: string;
@@ -84,6 +84,11 @@ export type Offer = {
 
 /** "$2,500" style, CAD. */
 export const cad = (n: number) => `$${n.toLocaleString("en-CA")}`;
+
+/** Contractor automation. The founder's approved wording of December 28, 2026: show it whole, never the figure alone. */
+export const AUTOMATION_FROM = 750;
+export const AUTOMATION_PRICE = `From ${cad(AUTOMATION_FROM)} CAD setup.`;
+export const AUTOMATION_PRICE_NOTE = "Running costs and any ongoing support are quoted before you agree.";
 
 export const CURRENCY_NOTE = "All prices in CAD.";
 export const TERMS_NOTE = "Full terms are confirmed in your written scope before any work starts.";
@@ -148,6 +153,7 @@ export const offers: Offer[] = [
     name: "Premium Website",
     group: "websites",
     availability: "available",
+    unlisted: true,
     summary: "An online store or a larger site.",
     description:
       "Everything in the Website Plan, plus e-commerce or up to 15 pages. Premium builds take 14–21 days depending on the size of the catalogue.",
@@ -170,6 +176,7 @@ export const offers: Offer[] = [
     name: "Estimate Request Setup",
     group: "operations",
     availability: "pilot",
+    unlisted: true,
     summary: "Every estimate request in one organized list you own.",
     description:
       "A quote or estimate request form on your website that lands in one organized list you own (Google Sheets, or your job software if we've checked that it can receive them), an email alert to you for every new request, duplicate and spam filtering, and a reminder when a request hasn't been answered. Alerts aren't instant: new requests are checked about every 5 minutes, and email delivery times can vary. Works with tools you already have; no new subscription needed in most cases. We set it up, test it with you and hand it over.",
@@ -191,6 +198,7 @@ export const offers: Offer[] = [
     name: "Quote Follow-up",
     group: "operations",
     availability: "pilot",
+    unlisted: true,
     summary: "No quote goes quiet.",
     description:
       "A list of every quote you've sent and its status, with reminders to you on day 3 and day 7 so no quote goes quiet. Reminders go to you, not your customers.",
@@ -207,6 +215,7 @@ export const offers: Offer[] = [
     name: "Online Booking",
     group: "operations",
     availability: "available",
+    unlisted: true,
     badge: "Enquiries open",
     summary: "Customers book a visit in your own Google Calendar.",
     description:
@@ -242,6 +251,7 @@ export const offers: Offer[] = [
     name: "Digital Care",
     group: "care",
     availability: "coming-soon",
+    unlisted: true,
     summary: "Ongoing care for the operations systems we set up.",
     description:
       "Care for the operations systems we set up: forms, request lists, reminders and integrations. Health checks, fixing broken connections and small settings changes, within limits set out in your written scope. Not unlimited, and not 24/7. Website hosting, maintenance and up to 30 minutes of minor content changes a month are already part of the Website Plan, so Digital Care doesn't repeat them.",
@@ -356,7 +366,7 @@ export function priceNote(o: Offer): string {
 
 /** One-line price, e.g. for tables, the contact form and metadata. */
 export function priceLine(o: Offer): string {
-  if (o.unlisted) return "quoted per project";
+  if (o.unlisted) return "no longer offered to new customers";
   const p = o.price;
   switch (p.kind) {
     case "one-time":
@@ -401,7 +411,7 @@ export const PAYMENT_RULES = {
 
 /** Every dollar amount the site is allowed to show. Used by the price-consistency check. */
 export function allPriceAmounts(): string[] {
-  const out = new Set<string>();
+  const out = new Set<string>([cad(AUTOMATION_FROM)]);
   for (const o of serviceList) {
     if (o.unlisted) continue;
     const p = o.price;
@@ -425,7 +435,7 @@ export const availabilityInfo: Record<Availability, { badge: string; status: str
   },
   pilot: {
     badge: "Pilot applications open",
-    status: "Founding pilot: applications open, subject to certification",
+    status: "Founding pilot: applications open",
     note: "We're accepting applications for up to three founding pilot customers. Installation starts only after the system passes our own testing. No payment is taken before then, and no date is promised.",
   },
   reservations: {
@@ -441,7 +451,7 @@ export const availabilityInfo: Record<Availability, { badge: string; status: str
   discovery: {
     badge: "Quoted per project",
     status: "Quoted after a free first call",
-    note: "Tell us which tools you use. We haven't tested a connection to contractor software yet, so we check what's possible before we quote.",
+    note: "Tell us which tools you use. We check what's possible before we quote.",
   },
   "coming-soon": {
     badge: "Coming soon",
@@ -507,7 +517,7 @@ export type ContactOption = {
   display?: string;
   offer?: Offer;
   /** Heading the option sits under in the list. */
-  group: "Automation for contractors" | "Earlier enquiries" | "Website services and setups" | "Something else";
+  group: "Automation for contractors" | "Earlier enquiries" | "Websites" | "Something else";
   /** Not in the public list: nothing is for sale. An old link that names it still works and still submits its value. */
   hidden?: true;
   /** Message placeholder, for options without an offer. */
@@ -525,7 +535,7 @@ export const aiEnquiries: ContactOption[] = [
   {
     slug: "custom-ai",
     label: "Custom AI consultation",
-    display: "Free automation consultation",
+    display: "Automation for my contracting business",
     group: "Automation for contractors",
     placeholder: "For example: every evening I rewrite the crew's notes so we can send them to customers. It's about ten jobs a day.",
   },
@@ -551,7 +561,7 @@ export const aiEnquiries: ContactOption[] = [
 /** The contact form's "What do you need?" options, in this order. */
 export const contactOptions: ContactOption[] = [
   ...aiEnquiries,
-  ...serviceList.map((o) => ({ slug: o.slug, label: o.contactLabel, display: o.contactDisplay, offer: o, hidden: o.unlisted, group: "Website services and setups" as const })),
+  ...serviceList.map((o) => ({ slug: o.slug, label: o.contactLabel, display: o.contactDisplay, offer: o, hidden: o.unlisted, group: o.unlisted ? ("Earlier enquiries" as const) : ("Websites" as const) })),
   NOT_SURE,
 ];
 

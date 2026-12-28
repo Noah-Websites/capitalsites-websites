@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
-import { CONSULT } from "@/components/ai";
 import { Guide, H, Ol, Out, P, Ul } from "@/components/Guide";
-import { calculatorPages, contractorGuides, hvacPage, softwarePage } from "@/data/pages";
+import { calculators, guides } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
-const page = contractorGuides.software;
+const page = guides.software;
 const description =
   "What Jobber, Housecall Pro and ServiceTitan say they already automate, with links to their own pages, and when custom automation makes sense instead.";
 export const metadata = pageMeta({ title: "Contractor Software or Custom Automation? | CapitalSites", description, path: page.path });
@@ -59,12 +58,8 @@ export default function SoftwareGuide() {
       page={page}
       description={description}
       lead="If your software already does it, use that. We build custom automation, and we'd still give you the same advice. Here's how to tell the two apart."
-      related={[contractorGuides.choose, softwarePage, calculatorPages.admin, hvacPage]}
-      closing={{
-        title: "Not sure which one you need?",
-        text: "Tell us the job and the software you use. The first call is free, and “use the setting you already have” is a possible answer.",
-        primary: CONSULT,
-      }}
+      related={[guides.choose, calculators.admin]}
+      closing="Not sure which one you need?"
     >
       <H>The short answer</H>
       <Ul
@@ -77,8 +72,8 @@ export default function SoftwareGuide() {
 
       <H>What three large programs say they do</H>
       <P>
-        We read each company&apos;s own pages on December 23, 2026. We didn&apos;t test the features in an account, and we aren&apos;t a
-        partner of any of these companies. Plans and add-ons change, so follow the link and ask about your own plan.
+        This comes from each company&apos;s own pages, read on December 23, 2026, not from using an account. Plans and add-ons
+        change, so follow the link and ask about your own plan.
       </P>
       {features.map((f) => (
         <section key={f.name} className="mt-9">

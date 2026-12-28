@@ -13,8 +13,6 @@
   /* One accent: deep maple red. 5.88:1 with white either way. */
   --color-red: #C8102E;
   --color-red-deep: #A50D26;
-  /* legacy token still used by the concept demo banners */
-  --color-red-brand: #8B1A1A;
 
   --font-display: var(--font-poppins), "Poppins", var(--font-inter), sans-serif;
   --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
@@ -48,34 +46,29 @@ input, textarea, select, button { font: inherit; }
 
 }
 
+html { scroll-padding-top: 84px; }
+/* Long words and addresses wrap instead of pushing a narrow screen sideways. */
+main { overflow-wrap: break-word; }
+@media (max-width: 400px) { main { overflow-wrap: anywhere; } }
+
 @layer components {
-/* ---- Type ---- */
-.display {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  word-spacing: 0.06em;
-  line-height: 1.02;
-  text-wrap: balance;
-}
-.headline {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
-  text-wrap: balance;
-}
-.subhead {
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  line-height: 1.3;
-  text-wrap: balance;
-}
+/* ---- Layout and type. One idea per screen: a big short headline, a line of text, one large picture. ---- */
+.wrap { width: 100%; max-width: 1168px; margin-inline: auto; padding-inline: 24px; }
+.h-hero, .h-page, .h-sec, .h-tile { font-family: var(--font-display); font-weight: 700; text-wrap: balance; }
+.h-hero { letter-spacing: -0.045em; line-height: 1; font-size: clamp(2.75rem, 7.6vw, 6.25rem); }
+.h-page { letter-spacing: -0.035em; line-height: 1.04; font-size: clamp(2.5rem, 5.6vw, 4.5rem); }
+.h-sec { letter-spacing: -0.04em; line-height: 1.04; font-size: clamp(2.375rem, 6vw, 5rem); }
+.h-tile { letter-spacing: -0.03em; line-height: 1.08; font-size: clamp(1.875rem, 3.4vw, 2.75rem); }
+.headline { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
+.lead { font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.4; letter-spacing: -0.015em; color: var(--color-ink-2); text-wrap: balance; }
+.on-dark .lead { color: var(--color-night-muted); }
+.subhead { font-weight: 500; letter-spacing: -0.012em; line-height: 1.3; }
 .tabular { font-variant-numeric: tabular-nums; }
 
-.zero-fig {
-  color: var(--color-red);
-}
+.skip { position: absolute; left: 16px; top: -64px; z-index: 100; padding: 12px 20px; background: var(--color-ink); color: var(--color-white); border-radius: 8px; }
+.skip:focus { top: 12px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 4px; }
+.on-dark a:focus-visible, .on-dark button:focus-visible { outline-color: var(--color-white); }
 
 /* ---- Buttons ---- */
 .pill {
@@ -107,7 +100,6 @@ input, textarea, select, button { font: inherit; }
 .on-dark .pill-ghost:hover { background: var(--color-white); color: var(--color-ink); }
 .pill-white { background: var(--color-white); color: var(--color-ink); }
 .pill-white:hover { background: var(--color-snow); }
-.tile-hero .pill-white, .nav-red .pill-white { color: var(--color-red); }
 
 .chev {
   display: inline-flex;
@@ -126,111 +118,32 @@ input, textarea, select, button { font: inherit; }
 /* Red fails AA on black at body size (3.57:1), so links on dark grounds stay white. */
 .on-dark .chev, .on-dark .chev:hover { color: var(--color-white); }
 
-/* ---- Tiles ---- */
-.tile {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.tile-black { background: var(--color-night); color: var(--color-night-text); }
-.tile-snow { background: var(--color-snow); color: var(--color-ink); }
-.tile-white { background: var(--color-white); color: var(--color-ink); }
-.tile-ink { background: var(--color-ink); color: var(--color-white); }
-/* Hero: red deepening toward the edges; every stop is red or darker, so white text stays at 5.88:1 or better. */
-.tile-hero {
-  background:
-    radial-gradient(90% 70% at 50% 0%, var(--color-red) 0%, transparent 70%),
-    radial-gradient(120% 100% at 50% 100%, var(--color-red-deep) 0%, var(--color-red) 75%);
-  color: var(--color-white);
-}
-.tile-glow::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -30%;
-  width: 120%;
-  height: 80%;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-red) 40%, transparent), transparent);
-  filter: blur(40px);
-  z-index: -1;
-  pointer-events: none;
-}
+.pill:focus-visible { border-radius: 980px; }
+.pill-ink { background: var(--color-ink); color: var(--color-white); }
+.pill-ink:hover { background: #3A3A3C; }
+.pill-white { color: var(--color-red); }
+.pill-quiet { background: var(--color-snow); color: var(--color-ink); }
+.pill-quiet:hover { background: var(--color-line); }
+/* Inside a white picture on a dark screen, focus has to be dark again. */
+.on-dark .panel button:focus-visible { outline-color: var(--color-ink); }
+.pill-sm { min-height: 44px; padding: 8px 18px; font-size: 15px; }
 
-.card-tile { border-radius: 28px; }
+/* ---- Pictures ---- */
+.panel { border-radius: 28px; padding: 32px 24px; background: var(--color-white); color: var(--color-ink); box-shadow: 0 0 0 1px rgb(29 29 31 / 0.06), 0 50px 90px -50px rgb(29 29 31 / 0.4); }
+@media (min-width: 768px) { .panel { padding: 52px 56px; } }
+.phone { width: min(100%, 440px); margin-inline: auto; padding: 12px 12px 0; border-radius: 58px 58px 0 0; background: var(--color-ink); }
+.phone-screen { padding: 34px 28px 52px; border-radius: 46px 46px 0 0; background: var(--color-white); }
+/* Extra work, as the system would mark it. */
+.spot { background: var(--color-red); color: var(--color-white); padding: 0.08em 0.22em; border-radius: 0.22em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.spot-2 { background: none; color: inherit; padding: 0; border-radius: 0; text-decoration: underline; text-decoration-color: var(--color-red); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
-/* ---- Devices ---- */
-.macbook {
-  position: relative;
-  width: 100%;
-  max-width: 980px;
-  margin: 0 auto;
-}
-.macbook-lid {
-  position: relative;
-  border-radius: 18px 18px 0 0;
-  background: #0d0d0e;
-  padding: 2.2% 2.2% 3%;
-  box-shadow: inset 0 0 0 1.5px #3a3a3c, 0 30px 80px -20px rgba(0, 0, 0, 0.6);
-}
-.macbook-screen {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: 4px;
-  overflow: hidden;
-  background: #111;
-}
-.macbook-base {
-  position: relative;
-  height: 14px;
-  margin: 0 -6.5%;
-  border-radius: 0 0 22px 22px;
-  background: linear-gradient(to bottom, #d6d6d9 0%, #a9a9ad 45%, #6f6f73 100%);
-  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
-}
-.macbook-base::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 14%;
-  height: 6px;
-  border-radius: 0 0 8px 8px;
-  background: #8e8e93;
-  transform: translateX(-50%);
-}
-
-.iphone {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 390 / 844;
-  border-radius: 14% / 6.5%;
-  padding: 3.2%;
-  background: #1c1c1e;
-  box-shadow:
-    inset 0 0 0 1.5px #48484a,
-    inset 0 0 0 4px #0b0b0c,
-    0 30px 60px -20px rgba(0, 0, 0, 0.45);
-}
-.iphone-screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 11.5% / 5.3%;
-  overflow: hidden;
-  background: #111;
-}
-.iphone-island {
-  position: absolute;
-  top: 2.4%;
-  left: 50%;
-  width: 30%;
-  height: 3.6%;
-  border-radius: 999px;
-  background: #000;
-  transform: translateX(-50%);
-  z-index: 2;
-}
+/* ---- Questions ---- */
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; padding-block: 20px; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq h3 { font-size: clamp(1.1875rem, 2vw, 1.4375rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+.faq p { padding: 0 48px 28px 0; font-size: 19px; line-height: 1.5; color: var(--color-ink-2); }
+.faq-mark { flex: none; width: 20px; height: 20px; }
+.faq[open] .faq-bar { display: none; }
 
 /* ---- Forms ---- */
 .field {
@@ -268,42 +181,7 @@ input, textarea, select, button { font: inherit; }
   color: var(--color-ink);
   margin-bottom: 6px;
 }
-
-
 }
-
-/* Scroll reveal: CSS-only, so content is always visible where unsupported or reduced. */
-@keyframes rise-in {
-  from { transform: translateY(40px); }
-  to { transform: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .rise {
-      animation: rise-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-/* ---- Gallery scroller ---- */
-.snap-row {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(72vw, 300px);
-  gap: 24px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 24px;
-  padding: 8px 24px 32px;
-  scrollbar-width: none;
-}
-.snap-row::-webkit-scrollbar { display: none; }
-.snap-row > * { scroll-snap-align: start; }
 
 /* Keyboard focus on the transparent service select shows on the visible field beneath it. */
 .relative:has(> .service-select:focus-visible) > .field {
@@ -311,116 +189,10 @@ input, textarea, select, button { font: inherit; }
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-ink) 14%, transparent);
 }
 
-@layer components {
-/* ---- Compact controls (demo and dense UI) ---- */
-.pill-sm { min-height: 40px; padding: 8px 16px; font-size: 15px; }
-.field-sm { min-height: 44px; padding: 10px 14px; font-size: 16px; }
-.field-select.field-sm { padding-right: 40px; background-position: right 14px center; }
-.field-compact { min-height: 36px; padding-top: 6px; padding-bottom: 6px; font-size: 14px; }
-
-/* Neutral secondary button for low-stakes actions (reset, decline). */
-.demo-quiet { color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-line); }
-.demo-quiet:hover { box-shadow: inset 0 0 0 1.5px var(--color-ink); }
-
-/* Demo time slots: free times are white pills; taken ones are struck through but still focusable,
-   so trying one shows the conflict message. */
-.demo-slot { background: var(--color-white); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line); }
-.demo-slot:hover { box-shadow: inset 0 0 0 1.5px var(--color-ink); }
-.demo-slot-taken { color: var(--color-ink-2); text-decoration: line-through; box-shadow: inset 0 0 0 1px var(--color-line); cursor: not-allowed; }
-
-.demo-tab:focus-visible,
-.demo-sample:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
-
-/* Status colours: demo only (health, alerts, request status). Always paired with words.
-   Contrast on their own grounds: ok 4.7:1, warn 5.3:1, bad 5.6:1. Not brand accents. */
-.status-ok { background: #E6F4EA; color: #1E7B3C; }
-.status-warn { background: #FBF0DC; color: #8A5A00; }
-.status-bad { background: #FBE9E7; color: #B3261E; }
-.status-dot-green { background: #1E7B3C; }
-.status-dot-amber { background: #C27C0E; }
-.status-dot-red { background: #B3261E; }
-
-/* Browser surfaces in the palette. */
 input[type="checkbox"], input[type="radio"] { accent-color: var(--color-ink); }
 
-/* Keyboard focus on the red nav: white ring. */
-.nav-red a:focus-visible,
-.nav-red button:focus-visible { outline: 2px solid var(--color-white); outline-offset: 3px; border-radius: 4px; }
-.nav-red .nav-cta:focus-visible { outline-offset: 2px; border-radius: 980px; }
-
-/* Demo: clock buttons share one row on phones; tabs scroll sideways without a visible scrollbar. */
-@media (max-width: 639px) {
-  .demo-clock-btn { padding-left: 6px; padding-right: 6px; font-size: 14px; }
-}
-.demo-tabs { scrollbar-width: none; }
-.demo-tabs::-webkit-scrollbar { display: none; }
-}
-
-/* ==== AI-first system (Dec 2026) ==============================================================================
-   White pages, large left-aligned headlines and one red stage per page, where a piece of work gets handled and
-   waits for a person. On the stage, red text marks and the red button mean the same thing: a person decides here. */
-html { scroll-padding-top: 84px; }
-@layer components {
-.wrap { width: 100%; max-width: 1168px; margin-inline: auto; padding-inline: 24px; }
-.h-hero { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(2.625rem, 7.4vw, 5.75rem); text-wrap: balance; }
-.h-page { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(2.375rem, 5.6vw, 4.25rem); text-wrap: balance; }
-.h-sec { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; font-size: clamp(1.875rem, 3.9vw, 3rem); text-wrap: balance; }
-.lead { font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--color-ink-2); text-wrap: pretty; }
-.on-dark .lead { color: var(--color-night-muted); }
-
-.skip { position: absolute; left: 16px; top: -64px; z-index: 100; padding: 12px 20px; background: var(--color-ink); color: var(--color-white); border-radius: 8px; }
-.skip:focus { top: 12px; }
-
-/* Links and buttons without their own focus style. */
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 4px; }
-.on-dark a:focus-visible, .on-dark button:focus-visible, .stage-head a:focus-visible, .stage-head button:focus-visible { outline-color: var(--color-white); }
-.pill:focus-visible { border-radius: 980px; }
-
-/* ---- Large rows that lead somewhere ---- */
-.go { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: center; padding-block: 24px; border-top: 1px solid var(--color-line); }
-.go-title { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; font-size: clamp(1.375rem, 2.7vw, 2rem); transition: color 150ms; }
-.go-icon { width: 24px; height: 24px; transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1); }
-.go:hover .go-title, .go:hover .go-icon { color: var(--color-red); }
-.go:hover .go-icon { transform: translateX(4px); }
-
-/* ---- The stage ---- */
-.stage { background: var(--color-red); color: var(--color-white); }
-.stage-tab { min-height: 44px; padding: 10px 18px; border-radius: 980px; font-size: 15px; font-weight: 600; color: var(--color-white); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.75); cursor: pointer; transition: background-color 150ms, color 150ms; }
-.stage-tab:hover { background: var(--color-red-deep); }
-.stage-tab[aria-pressed="true"] { background: var(--color-white); color: var(--color-red); box-shadow: none; }
-.desk { background: var(--color-white); color: var(--color-ink); border-radius: 10px; display: grid; overflow: hidden; }
-.desk-col { padding: 28px 24px; display: flex; flex-direction: column; min-width: 0; }
-.desk-col + .desk-col { border-top: 1px solid var(--color-line); }
-@media (min-width: 960px) {
-  .desk { grid-template-columns: 1fr 1fr 1.1fr; }
-  .desk-col { padding: 32px 30px; }
-  .desk-col + .desk-col { border-top: 0; border-left: 1px solid var(--color-line); }
-}
-.src { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--color-red); text-decoration-thickness: 2px; text-underline-offset: 4px; transition: background-color 180ms, color 180ms; }
-.src[data-on="true"] { background: var(--color-red); color: var(--color-white); text-decoration-color: transparent; box-shadow: 0 0 0 2px var(--color-red); border-radius: 1px; }
-.pick { width: calc(100% + 24px); margin-inline: -12px; padding: 12px; border-radius: 6px; text-align: left; cursor: pointer; transition: background-color 180ms; }
-.pick:hover { background: var(--color-snow); }
-.pick[aria-pressed="true"] { background: var(--color-snow); box-shadow: inset 0 0 0 1.5px var(--color-ink); }
-.verdict { animation: verdict 420ms cubic-bezier(0.16, 1, 0.3, 1); }
-@keyframes verdict { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-
-/* ---- Clipped paper, as in the page pictures ---- */
-.sheet { position: relative; margin-top: 14px; padding: 34px 26px 26px; background: var(--color-white); color: var(--color-ink); box-shadow: 0 0 0 1px rgb(29 29 31 / 0.08), 0 18px 32px -20px rgb(29 29 31 / 0.45); }
-.sheet-clip { position: absolute; top: -12px; left: 50%; width: 48px; height: 24px; margin-left: -24px; background: var(--color-ink); clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
-.sheet[data-waiting="true"] .sheet-clip { background: var(--color-red); }
-
-/* ---- Status ---- */
-.status { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 12px; border-radius: 980px; font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: inset 0 0 0 1.5px currentColor; }
-.status-solid { background: var(--color-ink); color: var(--color-white); box-shadow: none; }
-.status-muted { color: var(--color-ink-2); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .verdict { animation: none; }
+  html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
-/* Windows high contrast keeps the source link visible without background colours. */
-@media (forced-colors: active) { .src[data-on="true"] { outline: 2px solid Highlight; } .pick[aria-pressed="true"] { outline: 2px solid Highlight; } }
-
-/* Long words and addresses wrap instead of pushing a narrow screen sideways. */
-main { overflow-wrap: break-word; }
-@media (max-width: 400px) { main { overflow-wrap: anywhere; } }
+@media (forced-colors: active) { .spot { outline: 2px solid Highlight; } .panel, .phone { border: 1px solid CanvasText; } }

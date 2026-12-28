@@ -5,8 +5,8 @@
  * production address (see src/lib/analytics.ts).
  *
  * Events: generate_lead (a form reached /thanks), click_calendly (our booking link was opened, once per page load;
- * not yet a booking), click_email, cta_click (primary buttons, marked
- * data-cta="primary"), and the demo's demo_start and demo_complete (sent from MapleDemo). Page views come from
+ * not yet a booking), click_email and cta_click (primary buttons, marked
+ * data-cta="primary"). Page views come from
  * gtag's own page_view and its history-change page views for in-app navigation.
  */
 import { useEffect, useRef, useState } from "react";

@@ -11,7 +11,7 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["600", "700", "800"], var
 
 const SITE_TITLE = "AI Automation for Canadian Contractors | CapitalSites";
 const SITE_DESCRIPTION =
-  "Custom automation for Canadian contractors: job notes, supplier bills and customer requests prepared for you, with your team approving the result.";
+  "Custom AI and automation software for Canadian contractors, designed around how your office works. One example: extra work spotted on site becomes a quote.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,9 +30,9 @@ const ORG_SCHEMA = {
       logo: `${SITE_URL}/logo-full.png`,
       email: "capitalsitesottawa@gmail.com",
       description:
-        "Canadian company that builds custom AI automation for contractors in any trade. Works remotely with contractors in Ontario and across Canada.",
+        "Canadian company that builds custom AI and automation software for contractors in any trade. Works remotely with contractors in Ontario and across Canada.",
       slogan: "Better systems. Better business.",
-      knowsAbout: ["Contractor workflow automation", "Office automation for contractors", "Custom AI solutions", "Software integration", "Website development"],
+      knowsAbout: ["Contractor workflow automation", "Office automation for contractors", "Custom AI solutions", "Website repair"],
       areaServed: [
         { "@type": "AdministrativeArea", name: "Ontario" },
         { "@type": "Country", name: "Canada" },

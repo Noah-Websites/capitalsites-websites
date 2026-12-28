@@ -26,8 +26,8 @@ test("no product is in the public list, but an old link still picks and submits 
     assert.ok(!listedOptions.some((o) => o.slug === id), id);
     if (id !== "ai-workforce") assert.equal(resolveContactSlug(id).slug, id);
   }
-  // Every AI product, and Software Integration.
-  assert.equal(listedOptions.length, contactOptions.length - (aiEnquiries.length - 1) - 1);
+  // What the founder kept on December 28, 2026. The rest work from old links only.
+  assert.deepEqual(listedOptions.map((o) => o.slug), ["custom-ai", "fix", "plan", "not-sure"]);
 });
 
 test("the contractor questions are sent only when answered, on one line, without the inbox's separator", () => {
@@ -82,16 +82,10 @@ test("the form never asks for sensitive data", () => {
 test("every enquiry form uses the shared form, which adds no field of its own", () => {
   const shared = readFileSync("src/components/LeadForm.tsx", "utf8");
   assert.doesNotMatch(shared, /<input|<textarea|<select|createElement/);
-  for (const f of ["src/components/ContactForm.tsx", "src/components/Assessment.tsx", "src/app/audit/page.tsx"]) {
+  for (const f of ["src/components/ContactForm.tsx"]) {
     const s = readFileSync(f, "utf8");
     assert.match(s, /<LeadForm\b/, f);
     assert.match(s, /<SendButton>/, f);
     assert.doesNotMatch(s, /<form[^>]*method="POST"/, f);
   }
-});
-
-test("audit and assessment fields and their order are unchanged", () => {
-  const names = (f) => [...readFileSync(f, "utf8").matchAll(/\bname="([a-z_]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(names("src/app/audit/page.tsx"), ["_captcha", "_subject", "_template", "_next", "_honey", "name", "email", "website_url"]);
-  assert.deepEqual(names("src/components/Assessment.tsx"), ["_captcha", "_subject", "_template", "_next", "_honey", "service", "message", "name", "business_name", "email", "phone", "current_website", "industry", "location", "self_check"]);
 });

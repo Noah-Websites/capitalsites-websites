@@ -104,7 +104,7 @@ export function Figure({ label, value, big = false }: { label: string; value: st
   return (
     <div className="border-t border-line pt-4">
       <dt className="text-[15px] text-ink-2">{label}</dt>
-      <dd className={`tabular mt-1 ${big ? "display text-[48px] sm:text-[60px] leading-none break-words" : "headline text-[32px]"}`}>{value}</dd>
+      <dd className={`tabular mt-1 ${big ? "h-hero text-[48px] sm:text-[60px] leading-none break-words" : "headline text-[32px]"}`}>{value}</dd>
     </div>
   );
 }
@@ -151,7 +151,7 @@ export function CalculatorShell({ fields, form, results }: { fields: Fields; for
     : `Still needed: ${fields.missing.map((f) => f.label.toLowerCase()).join("; ")}.`;
   return (
     <div className="max-w-[1120px] mx-auto grid lg:grid-cols-2 gap-3 items-start">
-      <form className="card-tile bg-white p-7 sm:p-10 min-w-0" onSubmit={(e) => e.preventDefault()} noValidate>
+      <form className="rounded-[28px] bg-white p-7 sm:p-10 min-w-0" onSubmit={(e) => e.preventDefault()} noValidate>
         {form}
         <div className="mt-8 flex flex-wrap gap-3">
           <button type="button" className="pill pill-ghost" onClick={fields.fillExample}>
@@ -166,7 +166,7 @@ export function CalculatorShell({ fields, form, results }: { fields: Fields; for
           sent.
         </p>
       </form>
-      <section aria-label="Results" aria-live="polite" className="card-tile bg-white p-7 sm:p-10 min-w-0 lg:sticky lg:top-20" data-testid="calc-results">
+      <section aria-label="Results" aria-live="polite" className="rounded-[28px] bg-white p-7 sm:p-10 min-w-0 lg:sticky lg:top-20" data-testid="calc-results">
         <h2 className="headline text-[32px] md:text-[36px]">Your estimate</h2>
         {results ?? <p className="text-[17px] text-ink-2 mt-4 leading-[1.5]">{waiting}</p>}
       </section>

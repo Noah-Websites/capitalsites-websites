@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { Breadcrumbs, Closing, JsonLd, Related } from "@/components/marketing";
-import { resourcesHub, type PageEntry } from "@/data/pages";
+import { JsonLd, Related } from "@/components/marketing";
+import { CallScreen } from "@/components/ui";
+import type { PageEntry } from "@/data/pages";
 import { SITE_URL } from "@/lib/seo";
 
 const longDate = (iso: string) =>
@@ -20,7 +21,8 @@ export function Guide({
   lead: string;
   children: ReactNode;
   related: PageEntry[];
-  closing: { title: string; text: string; primary: { href: string; label: string } };
+  /** The headline above the free call. */
+  closing: string;
 }) {
   return (
     <>
@@ -40,8 +42,7 @@ export function Guide({
       />
       <article className="bg-white px-6 pt-10 md:pt-14 pb-24 md:pb-32">
         <div className="max-w-[680px] mx-auto">
-          <Breadcrumbs trail={[resourcesHub, page]} />
-          <h1 className="display text-[40px] sm:text-[48px] md:text-[56px] mt-10">{page.name}</h1>
+          <h1 className="h-page mt-6">{page.name}</h1>
           <p className="subhead text-[19px] md:text-[24px] text-ink-2 mt-5">{lead}</p>
           <p className="text-[14px] text-ink-2 mt-5">
             By CapitalSites. Updated <time dateTime={page.updated}>{longDate(page.updated)}</time>
@@ -49,8 +50,8 @@ export function Guide({
           <div className="mt-10 border-t border-line pt-2">{children}</div>
         </div>
       </article>
-      <Related title="Read next." pages={related} />
-      <Closing {...closing} />
+      <Related pages={related} />
+      <CallScreen title={closing} />
     </>
   );
 }

@@ -1,10 +1,8 @@
 import { Guide, H, H3, Message, Ol, P, Ul } from "@/components/Guide";
-import { ChevLink } from "@/components/ui";
-import { CONSULT } from "@/components/ai";
-import { calculatorPages, guidePages, servicePages } from "@/data/pages";
+import { calculators, guides } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
-const page = guidePages.enquiries;
+const page = guides.enquiries;
 const description =
   "A simple routine for small service businesses: one list for every call, text, email and form, one first reply you can copy, and a five-minute daily check.";
 export const metadata = pageMeta({ title: "How to Stop Missing Customer Enquiries | CapitalSites", description, path: page.path });
@@ -15,12 +13,8 @@ export default function EnquiriesGuide() {
       page={page}
       description={description}
       lead="You don't need new software to stop losing requests. You need one list, one reply and one time of day to look."
-      related={[guidePages.quotes, guidePages.form, calculatorPages.missed, guidePages.booking]}
-      closing={{
-        title: "Still typing every request twice?",
-        text: "If requests arrive by email and somebody retypes them, tell us how. The first call is free, and the answer may be a setting you already have.",
-        primary: CONSULT,
-      }}
+      related={[guides.quotes, calculators.missed]}
+      closing="Still typing every request twice?"
     >
       <H>Write down every door</H>
       <P>List every way a customer can reach you. Most businesses have more than they think:</P>
@@ -81,9 +75,6 @@ export default function EnquiriesGuide() {
         to add requests or when you can&apos;t tell who replied. Then software is worth a look, and you&apos;ll know exactly
         what you need it to do.
       </P>
-      <p className="mt-6">
-        <ChevLink href={servicePages.booking.path}>If booking is the slow part, see online booking</ChevLink>
-      </p>
     </Guide>
   );
 }

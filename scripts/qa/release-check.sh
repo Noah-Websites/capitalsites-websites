@@ -96,8 +96,8 @@ echo; echo "--- Lighthouse: speed 95 or more, the rest 100"
 for form in mobile desktop; do
   preset=(); [ $form = desktop ] && preset=(--preset=desktop)
   echo "- $form"
-  for p in / /hvac-automation /custom-ai /custom-ai/how-we-work /custom-ai/connect-your-software /faq /about /contact /audit /assessment /resources /resources/hvac-office-work-to-automate /resources/contractor-software-or-custom-automation \
-           /resources/admin-cost-calculator /resources/missed-enquiry-calculator /resources/small-business-website-checklist /services /services/online-booking /pricing /portfolio /demo /privacy; do
+  for p in / /services /how-it-works /about /contact /websites /privacy /resources/hvac-office-work-to-automate /resources/contractor-software-or-custom-automation \
+           /resources/how-to-follow-up-on-a-quote /resources/stop-missing-customer-enquiries /resources/admin-cost-calculator /resources/missed-enquiry-calculator; do
     n=$(echo "${p#/}" | tr / _); n=${n:-home}-$form
     node "$LH" "$BASE$p" --quiet "${preset[@]}" --chrome-flags="--headless=new" --no-enable-error-reporting \
       --blocked-url-patterns="*formsubmit.co*" --blocked-url-patterns="*google-analytics.com*" --blocked-url-patterns="*googletagmanager.com*" --blocked-url-patterns="*calendly.com*" \

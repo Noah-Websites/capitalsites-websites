@@ -27,7 +27,7 @@ try {
   // no folder: as intended
 }
 const redirects = JSON.parse(readFileSync(".next/routes-manifest.json", "utf8")).redirects;
-for (const source of ["/products", "/products/:slug"]) if (!redirects.some((r) => r.source === source && r.destination === "/custom-ai")) say(`${source} doesn't redirect to /custom-ai`);
+for (const source of ["/products", "/products/:slug"]) if (!redirects.some((r) => r.source === source && r.destination === "/services")) say(`${source} doesn't redirect to /services`);
 
 // The enquiry form's public list names no product.
 const contact = readFileSync(".next/server/app/contact.html", "utf8");

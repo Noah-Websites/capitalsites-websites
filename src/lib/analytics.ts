@@ -7,8 +7,8 @@
  * - Nothing loads from Google until the visitor chooses Allow. "Don't allow" loads nothing and sets no cookies.
  * - Advertising features are off: no Google signals, no ad personalization, ad storage denied. Ad click IDs are
  *   removed from the page address before anything is sent.
- * - Events carry fixed labels only (form type, service slug, button text, demo name). Never names, email
- *   addresses, phone numbers or anything typed into a form or the demo.
+ * - Events carry fixed labels only (form type, service slug, button text). Never names, email
+ *   addresses, phone numbers or anything typed into a form.
  */
 export const GA_ID = "G-C5722KERH0";
 export const CONSENT_KEY = "cs-analytics-consent-v1";

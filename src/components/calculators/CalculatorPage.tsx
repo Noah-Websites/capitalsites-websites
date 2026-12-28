@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { Breadcrumbs, Closing, JsonLd, Related } from "@/components/marketing";
-import { resourcesHub, type PageEntry } from "@/data/pages";
+import { JsonLd, Related } from "@/components/marketing";
+import { CallScreen } from "@/components/ui";
+import type { PageEntry } from "@/data/pages";
 import { SITE_URL } from "@/lib/seo";
 
 /** Shared layout for the calculators: the tool first, then how it works and what to do with the result. */
@@ -25,7 +26,8 @@ export default function CalculatorPage({
   limits: string[];
   next: { title: string; text: ReactNode }[];
   related: PageEntry[];
-  closing: { title: string; text: string; primary: { href: string; label: string } };
+  /** The headline above the free call. */
+  closing: string;
 }) {
   return (
     <>
@@ -45,8 +47,7 @@ export default function CalculatorPage({
         }}
       />
       <section className="wrap pt-8 md:pt-10 pb-14">
-        <Breadcrumbs trail={[resourcesHub, page]} />
-        <h1 className="h-page mt-10 max-w-[900px]">{title}</h1>
+        <h1 className="h-page mt-8 max-w-[900px]">{title}</h1>
         <p className="lead mt-6 max-w-[680px]">{lead}</p>
       </section>
       <section className="bg-snow px-3 md:px-6 py-14 md:py-20" aria-label={page.name}>
@@ -89,7 +90,7 @@ export default function CalculatorPage({
         </div>
       </section>
       <Related pages={related} />
-      <Closing {...closing} />
+      <CallScreen title={closing} />
     </>
   );
 }

@@ -4,12 +4,11 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import LeadForm, { SendButton } from "@/components/LeadForm";
-import { AvailabilityBadge } from "@/components/offers";
-import { ChevLink } from "@/components/ui";
-import type { Founder } from "@/data/founder";
+import { CALL, Pill } from "@/components/ui";
 import { ATTRIBUTION_KEYS, captureAttribution, hasAttribution, type Attribution } from "@/lib/attribution";
 import {
-  availabilityInfo,
+  AUTOMATION_PRICE,
+  AUTOMATION_PRICE_NOTE,
   contactOptions,
   getContactOption,
   listedOptions,
@@ -34,7 +33,7 @@ function ServiceLink({ onService }: { onService: (service: string | null) => voi
   return null;
 }
 
-export default function ContactForm({ status, booking }: { status: ProductStatus; booking: Founder["booking"] }) {
+export default function ContactForm({ status }: { status: ProductStatus }) {
   const [value, setValue] = useState<ContactSlug | "">("");
   const [fromAlias, setFromAlias] = useState<string>();
   // The link's service is applied to the form that's already on the page. Swapping in a new form instead would wipe
@@ -69,7 +68,6 @@ export default function ContactForm({ status, booking }: { status: ProductStatus
   const [phone, setPhone] = useState("");
   const [trade, setTrade] = useState("");
   const [software, setSoftware] = useState("");
-  const interestOnly = offer && offer.availability !== "available";
   // Campaign tags of the link that brought the visitor (src/lib/attribution.ts). Read after hydration, so the
   // prerendered form and a visit without tags send exactly the fields they always did.
   const [attribution, setAttribution] = useState<Attribution>({});
@@ -84,24 +82,14 @@ export default function ContactForm({ status, booking }: { status: ProductStatus
         <ServiceLink onService={applyService} />
       </Suspense>
       <div className="pt-2">
-        <h1 className="h-page">Start with one job.</h1>
-        <p className="subhead text-[19px] md:text-[21px] text-ink-2 mt-5 max-w-[440px]">
-          Tell us about the office job that takes too much time, or the website that needs work. We aim to reply by email within two business days.
-        </p>
-        <p
-          aria-live="polite"
-          className={`max-lg:hidden mt-6 max-w-[440px] rounded-2xl bg-white ring-1 ring-line px-4 py-3 text-[14px] leading-[1.45] text-ink-2 ${picked ? "" : "hidden"}`}
-          data-testid="picked-summary"
-        >
-          {picked && (
-            <>
-              You picked: <span className="font-semibold text-ink">{offer ? offer.name : (picked.display ?? picked.label)}</span>
-              {offer ? ` (${priceLine(offer)})` : ""}
-              {interestOnly ? `. ${availabilityInfo[offer.availability].status}.` : ""}
-              {product ? `. ${product.label}.` : ""}
-            </>
-          )}
-        </p>
+        <h1 className="h-page">Let&apos;s talk.</h1>
+        {/* Always here and labelled, so nothing jumps when a service is picked. */}
+        <div className="mt-8">
+          <p className="mb-4 text-[19px] leading-[1.45] md:text-[21px]">Automation for your contracting business? Pick a time.</p>
+          <Pill href={CALL.href}>{CALL.label}</Pill>
+          <p className="mt-3 text-[15px] text-ink-2">{CALL.note} Opens Calendly in a new tab.</p>
+        </div>
+        <p className="mt-8 max-w-[440px] text-[17px] leading-[1.5] text-ink-2">Or write to us, about automation or a website. We aim to reply by email within two business days.</p>
       </div>
 
       <LeadForm
@@ -113,7 +101,7 @@ export default function ContactForm({ status, booking }: { status: ProductStatus
           if (d.industry) setTrade((now) => now || d.industry);
           if (d.current_software) setSoftware((now) => now || d.current_software);
         }}
-        className="card-tile bg-white p-7 md:p-10 space-y-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)] lg:col-start-2 lg:row-start-1 lg:row-span-2"
+        className="rounded-[28px] bg-white p-6 md:p-10 space-y-5 lg:col-start-2 lg:row-start-1 lg:row-span-2"
       >
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_subject" value="New Project Inquiry - CapitalSites" />
@@ -166,15 +154,11 @@ export default function ContactForm({ status, booking }: { status: ProductStatus
           <div id="service-info" aria-live="polite" className={`mt-3 rounded-xl bg-snow px-4 py-3 ${picked ? "" : "hidden"}`}>
             {offer && (
               <>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <p className="text-[15px] font-semibold text-ink" data-testid="service-price">
-                    {offer.name}: {priceLine(offer)}
-                  </p>
-                  <AvailabilityBadge availability={offer.availability} label={offer.badge} />
-                </div>
+                <p className="text-[15px] font-semibold text-ink" data-testid="service-price">
+                  {offer.name}: {priceLine(offer)}
+                </p>
                 <p className="text-[14px] text-ink-2 mt-1.5 leading-[1.45]" data-testid="service-description">
-                  {offer.summary}
-                  {interestOnly ? ` ${availabilityInfo[offer.availability].note}` : ""}
+                  {offer.unlisted ? "If we've already quoted this for you, the quote still stands. Tell us about it below." : offer.summary}
                 </p>
                 {/* Website Fix's published pay-after-it-works terms, shown where the visitor decides to enquire. */}
                 {offer.slug === "fix" && offer.payment && (
@@ -187,11 +171,10 @@ export default function ContactForm({ status, booking }: { status: ProductStatus
             {picked?.slug === "custom-ai" && (
               <>
                 <p className="text-[15px] font-semibold text-ink" data-testid="service-price">
-                  Free first call, then quoted per project
+                  {AUTOMATION_PRICE}
                 </p>
                 <p className="text-[14px] text-ink-2 mt-1 leading-[1.45]" data-testid="service-description">
-                  The call takes 20 to 30 minutes. Noah, who would build it, reads your message.
-                  Asking doesn&apos;t commit you to anything.
+                  {AUTOMATION_PRICE_NOTE} The first call is free.
                 </p>
               </>
             )}
@@ -304,7 +287,7 @@ export default function ContactForm({ status, booking }: { status: ProductStatus
         {ATTRIBUTION_KEYS.map((k) =>
           attribution[k] ? <input key={k} type="hidden" name={k} value={attribution[k]} data-testid="attribution-field" /> : null,
         )}
-        <SendButton>{picked?.slug === "custom-ai" ? "Request my consultation" : "Send message"}</SendButton>
+        <SendButton>{picked?.slug === "custom-ai" ? "Request my free call" : "Send message"}</SendButton>
         <p className="text-center text-[13px] text-ink-2 leading-[1.5]">
           Your enquiry is sent through FormSubmit, a third-party form service, to our inbox.{" "}
           {tagged ? (
@@ -323,23 +306,6 @@ export default function ContactForm({ status, booking }: { status: ProductStatus
 
       {/* After the form, so on phones the form comes first; beside it from lg up. */}
       <div className="space-y-4 lg:col-start-1 lg:row-start-2">
-        {picked?.slug === "custom-ai" && (
-          <div className="max-w-[440px] pb-4" data-testid="next-steps">
-            <h2 className="text-[17px] font-semibold">What happens next</h2>
-            <ol className="mt-3 list-decimal pl-5 space-y-2 text-[17px] leading-[1.45] text-ink-2">
-              <li>Noah, who founded CapitalSites and builds each project, reads your message. We aim to reply by email within two business days.</li>
-              <li>If automation could help, we arrange a free call of 20 to 30 minutes.</li>
-              <li>You get a plain recommendation. If it&apos;s a fit, a written scope and quote follow, and nothing starts until you agree.</li>
-            </ol>
-            {/* Only here: an automation call, so never beside a website service or an AI product. */}
-            {booking && (
-              <div className="mt-6">
-                <p className="mb-2 text-[17px] leading-[1.45] text-ink-2">Rather pick a time now? {booking.note} Opens Calendly in a new tab.</p>
-                <ChevLink href={booking.url}>{booking.label}</ChevLink>
-              </div>
-            )}
-          </div>
-        )}
         <p className="text-[17px] text-ink-2">
           Prefer email?{" "}
           <a href="mailto:capitalsitesottawa@gmail.com" className="text-ink underline underline-offset-3 hover:text-red">

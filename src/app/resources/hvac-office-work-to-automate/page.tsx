@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { CONSULT } from "@/components/ai";
 import { Guide, H, H3, Message, Ol, Out, P, Ul } from "@/components/Guide";
-import { calculatorPages, contractorGuides, guidePages, hvacPage } from "@/data/pages";
+import { calculators, guides } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
-const page = contractorGuides.choose;
+const page = guides.choose;
 const description =
   "Four questions to pick the first contractor office job to automate, a one-week tally you can copy, six jobs compared and a list of the ones to leave alone.";
 export const metadata = pageMeta({ title: "Contractor Office Work Worth Automating | CapitalSites", description, path: page.path });
@@ -24,12 +23,8 @@ export default function ChooseFirstJobGuide() {
       page={page}
       description={description}
       lead="Most advice starts with the technology. Start with a tally sheet instead. In one week you'll know which job is worth it, and whether you need anyone's help."
-      related={[contractorGuides.software, calculatorPages.admin, guidePages.enquiries, hvacPage]}
-      closing={{
-        title: "Found the job?",
-        text: "Tell us what your week of notes showed. The first call is free, and we'll say so if a setting or a spreadsheet would do.",
-        primary: CONSULT,
-      }}
+      related={[guides.software, calculators.admin, guides.enquiries]}
+      closing="Found the job?"
     >
       <H>Keep a tally for one week</H>
       <P>
@@ -99,7 +94,7 @@ export default function ChooseFirstJobGuide() {
 
       <H>Then put a number on it</H>
       <P>
-        Multiply the weekly hours by what an hour costs you. Our <Link href={calculatorPages.admin.path} className="underline underline-offset-3 hover:text-red">admin cost calculator</Link> does
+        Multiply the weekly hours by what an hour costs you. Our <Link href={calculators.admin.path} className="underline underline-offset-3 hover:text-red">admin cost calculator</Link> does
         the sum and shows a payback time with your own numbers. If the job costs you less than the fix, keep doing it by hand. That&apos;s
         a good answer too.
       </P>

@@ -4,28 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { CALL } from "@/components/ui";
+import { aboutPage, contactPage, howPage, servicesPage } from "@/data/pages";
 
-/* The site speaks to every trade, so no trade has a top link. HVAC and website services sit in the smaller list and the footer.
-   The consultation button stays in reach at every width. */
-const links = [
-  { href: "/custom-ai", label: "What we can automate" },
-  { href: "/custom-ai/how-we-work", label: "How it works" },
-  { href: "/resources", label: "Guides" },
-  { href: "/about", label: "About" },
-];
-const more = [
-  { href: "/custom-ai/connect-your-software", label: "Your current software" },
-  { href: "/hvac-automation", label: "HVAC automation" },
-  { href: "/faq", label: "Questions" },
-  { href: "/services", label: "Website services" },
-  { href: "/contact", label: "Contact" },
-];
-const consult = { href: "/contact?service=custom-ai", label: "Request a free consultation", short: "Free consult" };
-/** The longest match wins, so "How it works" doesn't also light up its parent. */
-function isActive(pathname: string, href: string) {
-  const under = (h: string) => pathname === h || pathname.startsWith(`${h}/`);
-  return under(href) && !links.some((l) => l.href.length > href.length && under(l.href));
-}
+/* Four pages and one action. Websites, guides and privacy live in the footer. */
+const links = [servicesPage, howPage, aboutPage, contactPage];
 
 export default function Nav() {
   const pathname = usePathname();
@@ -45,7 +28,7 @@ export default function Nav() {
 
   return (
     <header
-      className="sticky top-0 z-50 bg-white border-b border-line text-ink"
+      className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl text-ink"
       // A link to the page you're on changes nothing the effect above can see, so close on the click itself.
       onClick={(e) => (e.target as Element).closest("a") && setOpen(false)}
       // Tabbing past the last link must not put focus underneath the open menu.
@@ -54,26 +37,26 @@ export default function Nav() {
       <nav aria-label="Main" className="wrap h-[68px] flex items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-2.5 min-h-11" aria-label="CapitalSites home">
           <Image src="/logo-mark.png" alt="" width={256} height={295} priority className="h-9 w-auto" />
-          <span className="font-[family-name:var(--font-display)] text-[20px] font-bold tracking-[-0.025em]">CapitalSites</span>
+          <span className="font-[family-name:var(--font-display)] text-[20px] font-bold tracking-[-0.025em] max-[339px]:sr-only">CapitalSites</span>
         </Link>
         <ul className="hidden lg:flex items-center gap-7 text-[15px] font-medium">
           {links.map((l) => (
-            <li key={l.href}>
+            <li key={l.path}>
               <Link
-                href={l.href}
-                aria-current={isActive(pathname, l.href) ? "page" : undefined}
+                href={l.path}
+                aria-current={pathname === l.path ? "page" : undefined}
                 className="inline-flex items-center min-h-11 underline-offset-[8px] decoration-2 decoration-red hover:underline aria-[current=page]:underline"
               >
-                {l.label}
+                {l.name}
               </Link>
             </li>
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <Link href={consult.href} data-cta="primary" className="pill pill-red pill-sm hidden! min-[360px]:inline-flex!">
-            <span className="sm:hidden">{consult.short}</span>
-            <span className="hidden sm:inline">{consult.label}</span>
-          </Link>
+          <a href={CALL.href} target="_blank" rel="noopener noreferrer" data-cta="primary" className="pill pill-ink pill-sm">
+            <span className="min-[440px]:hidden">Free call</span>
+            <span className="hidden min-[440px]:inline">{CALL.label}</span>
+          </a>
           <button
             ref={toggle}
             type="button"
@@ -94,22 +77,13 @@ export default function Nav() {
         <div className="wrap py-5">
           <ul>
             {links.map((l) => (
-              <li key={l.href}>
+              <li key={l.path}>
                 <Link
-                  href={l.href}
-                  aria-current={isActive(pathname, l.href) ? "page" : undefined}
-                  className="flex items-center min-h-[52px] font-[family-name:var(--font-display)] text-[26px] font-semibold tracking-[-0.02em] aria-[current=page]:text-red"
+                  href={l.path}
+                  aria-current={pathname === l.path ? "page" : undefined}
+                  className="flex items-center min-h-[60px] font-[family-name:var(--font-display)] text-[32px] font-semibold tracking-[-0.02em] aria-[current=page]:text-red"
                 >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <ul className="mt-4 pt-4 border-t border-line">
-            {more.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} className="flex items-center min-h-11 text-[17px] text-ink-2 aria-[current=page]:text-red">
-                  {l.label}
+                  {l.name}
                 </Link>
               </li>
             ))}

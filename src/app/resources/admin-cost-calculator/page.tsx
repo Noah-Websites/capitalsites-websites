@@ -1,10 +1,9 @@
 import AdminCostCalculator from "@/components/calculators/AdminCostCalculator";
 import CalculatorPage from "@/components/calculators/CalculatorPage";
-import { CONSULT } from "@/components/ai";
-import { calculatorPages, guidePages, servicePages } from "@/data/pages";
+import { calculators, guides } from "@/data/pages";
 import { pageMeta } from "@/lib/seo";
 
-const page = calculatorPages.admin;
+const page = calculators.admin;
 const description =
   "Work out what calls, scheduling, quotes and paperwork cost your small business in a year, using your own hours. Free, with nothing saved or sent.";
 export const metadata = pageMeta({ title: "Admin Cost Calculator for Small Business | CapitalSites", description, path: page.path });
@@ -34,12 +33,8 @@ export default function AdminCostPage() {
         { title: "Pick the biggest line.", text: "Don't fix four things at once. Start with the one that takes the most hours." },
         { title: "Try the free fix first.", text: "A saved reply or one shared calendar may be enough. Pay for something only if it isn't." },
       ]}
-      related={[calculatorPages.missed, guidePages.enquiries, guidePages.booking, servicePages.booking]}
-      closing={{
-        title: "Found a big number?",
-        text: "Tell us which job it is. On a free call we'll say whether automation could help, or whether software you already have could do it.",
-        primary: CONSULT,
-      }}
+      related={[calculators.missed, guides.enquiries]}
+      closing="Found a big number?"
     />
   );
 }
