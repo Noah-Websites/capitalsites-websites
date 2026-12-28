@@ -97,12 +97,12 @@ export default function Analytics() {
 
   // Ask on arrival, except on Home: there the box would cover the technician's note on a phone, so it waits for a scroll.
   useEffect(() => {
-    if (!active || readConsent() !== null) return;
+    if (!active || consent !== null || readConsent() !== null) return;
     if (pathname !== "/" || window.scrollY > 0) return setOpen(true);
     const ask = () => setOpen(true);
     window.addEventListener("scroll", ask, { once: true, passive: true });
     return () => window.removeEventListener("scroll", ask);
-  }, [active, pathname]);
+  }, [active, pathname, consent]);
 
   // A form was sent and FormSubmit brought the visitor here: count it once, or drop it if analytics is declined.
   useEffect(() => {

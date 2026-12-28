@@ -97,7 +97,7 @@ export function CallScreen({ title = "Which job keeps slipping through?" }: { ti
         <h2 id="call-title" className="h-sec mx-auto max-w-[900px]">
           {title}
         </h2>
-        <p className="mx-auto mt-5 max-w-[560px] text-balance text-[19px] leading-[1.45] md:text-[21px]">Book a free call. {CALL.note}</p>
+        <p className="mx-auto mt-5 max-w-[560px] text-balance text-[19px] leading-[1.45] md:text-[21px]">Book a free call. <span className="inline-block">{CALL.note}</span></p>
         <div className="mt-9">
           <CallButtons center variant="white" />
         </div>

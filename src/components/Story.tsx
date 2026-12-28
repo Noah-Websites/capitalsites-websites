@@ -67,7 +67,7 @@ export function Approve() {
       <p className="text-[17px] text-ink-2">{x.from}</p>
       <p className="mt-1 font-[family-name:var(--font-display)] text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-ink md:text-[42px]">{x.job}</p>
       <p className="mt-5 text-[19px] leading-[1.45] text-ink-2">“{x.quote}”</p>
-      <div className="mt-8 min-h-[116px] sm:min-h-[60px]">
+      <div className="mt-8 min-h-[116px] sm:min-h-[84px]">
         {/* Always on the page, so a screen reader hears it change. */}
         <p role="status" data-testid="decision" className={done ? "mb-1 text-[21px] font-semibold tracking-[-0.015em] text-ink" : "sr-only"}>
           {done === "yes" ? "Approved. You set the price." : done === "no" ? "Not quoted for now." : ""}
