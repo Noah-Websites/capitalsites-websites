@@ -22,6 +22,8 @@ export type PageEntry = {
   /** One line for cards. */
   blurb: string;
   priority: number;
+  /** First published, when that differs from `updated`. */
+  published?: string;
   updated: string;
 };
 
@@ -146,6 +148,7 @@ export const contractorGuides = {
     name: "Which office work is worth automating?",
     blurb: "A way to choose one job, and a list of the ones to leave alone.",
     priority: 0.8,
+    published: RELEASE_DATE,
     updated: ALL_TRADES_DATE,
   },
   software: {

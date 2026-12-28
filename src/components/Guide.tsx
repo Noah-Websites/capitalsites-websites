@@ -30,7 +30,7 @@ export function Guide({
           "@type": "Article",
           headline: page.name,
           description,
-          datePublished: page.updated,
+          datePublished: page.published ?? page.updated,
           dateModified: page.updated,
           inLanguage: "en-CA",
           mainEntityOfPage: `${SITE_URL}${page.path}`,

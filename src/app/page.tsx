@@ -60,7 +60,7 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Stage title="See one job go through." lead="Made-up examples from a heating company, a plumber and a deck builder. You make the last decision." show={["service-notes", "supplier-bill", "service-request"]} />
+      <Stage title="See one job go through." lead="Made-up examples from a plumber, a heating company and a deck builder. You make the last decision." show={["supplier-bill", "service-notes", "service-request"]} />
 
       <Section id="different" title="We check your software before we build anything." lead="Generic AI tools come ready-made, and your office has to fit around them. We start with how your office works now.">
         <ol className="grid gap-x-10 gap-y-10 md:grid-cols-3">

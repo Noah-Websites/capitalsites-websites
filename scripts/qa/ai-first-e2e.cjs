@@ -134,13 +134,13 @@ const ok = (v, m) => {
 
   await check("the example works by keyboard and sends nothing", async () => {
     await page.goto(BASE);
-    const approve = page.getByRole("button", { name: "Approve the draft" });
+    const approve = page.getByRole("button", { name: "Accept the bill" });
     await approve.focus();
     await page.keyboard.press("Enter");
-    ok((await page.getByTestId("verdict").innerText()).startsWith("Approved"), "no result shown");
+    ok((await page.getByTestId("verdict").innerText()).startsWith("Accepted"), "no result shown");
     ok(await page.evaluate(() => document.activeElement !== document.body), "focus was lost");
-    await page.getByRole("button", { name: "Supplier bill" }).click();
-    ok(await page.getByRole("button", { name: "Accept the bill" }).isVisible(), "example didn't switch");
+    await page.getByRole("button", { name: "Job notes" }).click();
+    ok(await page.getByRole("button", { name: "Approve the draft" }).isVisible(), "example didn't switch");
   });
 
   const sendState = (p) => p.evaluate(() => {

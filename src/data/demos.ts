@@ -38,7 +38,7 @@ export const DEMO_LABEL: Record<Exclude<DemoKind, "none">, { name: string; note:
 export const scenarios = {
   "service-notes": {
     id: "service-notes",
-    tab: "Service notes",
+    tab: "Job notes",
     source: {
       kind: "Technician's typed notes",
       from: "Furnace maintenance, Tran",
@@ -77,7 +77,7 @@ export const scenarios = {
       body: [
         ["Your order: ", { t: "PO-208", f: "order" }],
         ["Shut-off valve kit, 2 at 96.00: 192.00"],
-        ["Copper pipe, 4 at 38.50: 154.00"],
+        ["Copper pipe, 4 lengths at 38.50: 154.00"],
         ["Subtotal 346.00, HST 44.98"],
         [{ t: "Total 390.98 CAD", f: "difference" }],
       ],
@@ -96,7 +96,7 @@ export const scenarios = {
   },
   "service-request": {
     id: "service-request",
-    tab: "Service request",
+    tab: "Customer request",
     source: {
       kind: "Email",
       from: "Priya, homeowner",

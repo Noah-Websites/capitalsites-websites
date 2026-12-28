@@ -36,7 +36,7 @@ export const workflows: Workflow[] = [
     question: "When someone on site notes extra work a customer needs, who makes sure it gets quoted?",
     could: "Recommended work found in typed notes goes on one list, with the original words from the notes beside each item.",
     person: "You check the list against the notes and decide what to quote.",
-    sheet: { title: "To quote", rows: [["Tran, Tuesday", "Humidifier pad: “scaled up, should be replaced”"], ["Bouchard, Monday", "Gutter: “pulling away at the back corner, needs new brackets”"]], waiting: "Decide what to quote" },
+    sheet: { title: "To quote", rows: [["Tran, Tuesday", "Chimney flashing: “lifting on one side, should be replaced”"], ["Bouchard, Monday", "Gutter: “pulling away at the back corner, needs new brackets”"]], waiting: "Decide what to quote" },
     kind: "AI reads and drafts",
   },
   {
@@ -72,7 +72,7 @@ export const workflows: Workflow[] = [
     question: "Before the season starts, do you know which maintenance customers have no visit booked?",
     could: "Your maintenance list is compared with your calendar, and the customers without a visit are listed.",
     person: "You decide who to contact and when. Some contractor software already does this, so we check yours first.",
-    sheet: { title: "No visit booked", rows: [["Bouchard", "Furnace, last visit November 2025"], ["Singh", "Backup generator, last visit October 2025"], ["Marsh", "Roof inspection, last visit December 2025"]], waiting: "Choose who to call" },
+    sheet: { title: "No visit booked", rows: [["Bouchard", "Backup generator, last visit November 2025"], ["Singh", "Backup generator, last visit October 2025"], ["Marsh", "Backup generator, last visit December 2025"]], waiting: "Choose who to call" },
     kind: "Fixed rules, no AI needed",
   },
 ];
