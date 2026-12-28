@@ -258,7 +258,7 @@ const ok = (v, m) => {
     ok((await cost.innerText()) === "Check the numbers above" && (await page.locator("#cost-hours-error").isVisible()), "a word was accepted");
   });
 
-  await check("the form keeps typed text, refuses blanks and links to no booking page", async () => {
+  await check("the form keeps typed text, refuses blanks and offers the contractor call only with a consultation", async () => {
     await page.goto(`${BASE}/contact?service=fix`);
     await page.fill("#message", "Keep me");
     await page.getByRole("banner").getByRole("link", { name: /^(Request a free consultation|Free consult)$/ }).first().click();
@@ -274,6 +274,15 @@ const ok = (v, m) => {
       await page.waitForLoadState("networkidle");
       ok(!(await page.locator('main a[href*="calendly"]').count()), `booking link at /contact${q}`);
     }
+    // The contractor call sits beside the consultation, and leaves when another service is picked.
+    await page.goto(`${BASE}/contact?service=custom-ai`);
+    const call = page.locator('main a[href*="calendly"]');
+    await call.waitFor();
+    ok((await call.count()) === 1, "wrong number of booking links beside the consultation");
+    ok((await call.getAttribute("href")) === founder.booking.url && (await call.innerText()).trim() === founder.booking.label, "wrong booking link beside the consultation");
+    ok((await call.getAttribute("rel")).includes("noopener"), "booking link opens unsafely");
+    await page.selectOption("#package", { label: "Website Fix" });
+    await call.waitFor({ state: "detached" });
   });
 
   // The three enquiry forms: one send per message, clear feedback, and a button that always comes back.

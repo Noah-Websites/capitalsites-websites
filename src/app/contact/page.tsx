@@ -1,4 +1,5 @@
 import ContactForm, { type ProductStatus } from "@/components/ContactForm";
+import { founder } from "@/data/founder";
 import registry from "@/data/registry/products.json";
 import { resolveAll } from "@/lib/lifecycle";
 import { pageMeta } from "@/lib/seo";
@@ -16,7 +17,7 @@ const status: ProductStatus = Object.fromEntries(resolveAll(registry).map((p) =>
 export default function ContactPage() {
   return (
     <section className="bg-snow px-4 md:px-6 py-16 md:py-24">
-      <ContactForm status={status} />
+      <ContactForm status={status} booking={founder.booking} />
     </section>
   );
 }

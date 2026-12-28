@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import LeadForm, { SendButton } from "@/components/LeadForm";
 import { AvailabilityBadge } from "@/components/offers";
+import { ChevLink } from "@/components/ui";
+import type { Founder } from "@/data/founder";
 import { ATTRIBUTION_KEYS, captureAttribution, hasAttribution, type Attribution } from "@/lib/attribution";
 import {
   availabilityInfo,
@@ -32,7 +34,7 @@ function ServiceLink({ onService }: { onService: (service: string | null) => voi
   return null;
 }
 
-export default function ContactForm({ status }: { status: ProductStatus }) {
+export default function ContactForm({ status, booking }: { status: ProductStatus; booking: Founder["booking"] }) {
   const [value, setValue] = useState<ContactSlug | "">("");
   const [fromAlias, setFromAlias] = useState<string>();
   // The link's service is applied to the form that's already on the page. Swapping in a new form instead would wipe
@@ -329,6 +331,13 @@ export default function ContactForm({ status }: { status: ProductStatus }) {
               <li>If automation could help, we arrange a free call of 20 to 30 minutes.</li>
               <li>You get a plain recommendation. If it&apos;s a fit, a written scope and quote follow, and nothing starts until you agree.</li>
             </ol>
+            {/* Only here: an automation call, so never beside a website service or an AI product. */}
+            {booking && (
+              <div className="mt-6">
+                <p className="mb-2 text-[17px] leading-[1.45] text-ink-2">Rather pick a time now? {booking.note} Opens Calendly in a new tab.</p>
+                <ChevLink href={booking.url}>{booking.label}</ChevLink>
+              </div>
+            )}
           </div>
         )}
         <p className="text-[17px] text-ink-2">
